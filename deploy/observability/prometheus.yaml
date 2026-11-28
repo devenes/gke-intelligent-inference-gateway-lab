@@ -1,0 +1,117 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 5s
+      evaluation_interval: 5s
+    scrape_configs:
+      - job_name: 'llm-d-epp'
+        static_configs:
+          - targets: ['giigl-qwen-pool-epp.gke-intelligent-inference-gateway-lab.svc.cluster.local:9090']
+            labels:
+              component: 'epp'
+      - job_name: 'vllm-pod-a'
+        static_configs:
+          - targets: ['giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000']
+            labels:
+              component: 'vllm'
+              endpoint_id: 'pod-a'
+      - job_name: 'vllm-pod-b'
+        static_configs:
+          - targets: ['giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000']
+            labels:
+              component: 'vllm'
+              endpoint_id: 'pod-b'
+      - job_name: 'observer-api'
+        static_configs:
+          - targets: ['giigl-observer-api.gke-intelligent-inference-gateway-lab.svc.cluster.local:8080']
+            labels:
+              component: 'observer-api'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: prometheus
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+        app.kubernetes.io/name: prometheus
+        app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v2.54.1
+          args:
+            - "--config.file=/etc/prometheus/prometheus.yml"
+            - "--storage.tsdb.path=/prometheus"
+            - "--storage.tsdb.retention.time=6h"
+            - "--web.enable-lifecycle"
+          ports:
+            - name: http
+              containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9090
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: 9090
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 512Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus
+            - name: storage
+              mountPath: /prometheus
+      volumes:
+        - name: config
+          configMap:
+            name: prometheus-config
+        - name: storage
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: prometheus
+    app.kubernetes.io/name: prometheus
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: prometheus
+  ports:
+    - name: http
+      port: 9090
+      targetPort: 9090

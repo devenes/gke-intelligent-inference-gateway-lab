@@ -1,0 +1,72 @@
+=== Timestamp: 2026-10-27T19:04:32Z ===
+=== Active Account & Project ===
+user@example.com
+your-gcp-project-id
+{
+  "createTime": "2026-10-02T21:08:04.083Z",
+  "lifecycleState": "ACTIVE",
+  "name": "your-gcp-project-id",
+  "projectId": "your-gcp-project-id",
+  "projectNumber": "123456789012"
+}
+=== GCS Buckets ===
+=== GKE Clusters ===
+=== Compute Networks, Subnets, Routers, ForwardingRules, Addresses, Disks ===
+NAME     SUBNET_MODE  BGP_ROUTING_MODE  IPV4_RANGE  GATEWAY_IPV4  INTERNAL_IPV6_RANGE
+default  AUTO         REGIONAL
+NAME     REGION    NETWORK  RANGE          STACK_TYPE  IPV6_ACCESS_TYPE  INTERNAL_IPV6_PREFIX  EXTERNAL_IPV6_PREFIX  UTILIZATION_DETAILS
+default  us-west1  default  10.138.0.0/20  IPV4_ONLY
+=== Artifact Registry Repositories (us-west1) ===
+=== Service Accounts (giigl-*) ===
+=== Logging Metrics (giigl_*) ===
+=== Model Armor Templates (us-west1) ===
+{}
+
+=== Compute Region Quotas (us-west1) ===
+{
+  "limit": 100.0,
+  "metric": "CPUS",
+  "usage": 0.0
+}
+{
+  "limit": 4096.0,
+  "metric": "DISKS_TOTAL_GB",
+  "usage": 0.0
+}
+{
+  "limit": 8.0,
+  "metric": "IN_USE_ADDRESSES",
+  "usage": 0.0
+}
+{
+  "limit": 24.0,
+  "metric": "C3_CPUS",
+  "usage": 0.0
+}
+=== GCS Bucket giigl-tfstate-123456789012 Metadata & Objects ===
+{
+  "name": "giigl-tfstate-123456789012",
+  "location": "US-WEST1",
+  "storageClass": "STANDARD",
+  "versioning": {
+    "enabled": true
+  },
+  "iamConfiguration": {
+    "bucketPolicyOnly": {
+      "enabled": true,
+      "lockedTime": "2027-01-25T15:10:42.789Z"
+    },
+    "uniformBucketLevelAccess": {
+      "enabled": true,
+      "lockedTime": "2027-01-25T15:10:42.789Z"
+    },
+    "publicAccessPrevention": "enforced"
+  }
+}
+[
+  {
+    "name": "environments/lab/default.tfstate",
+    "size": "1428",
+    "updated": "2026-10-27T18:46:50.408Z"
+  }
+]

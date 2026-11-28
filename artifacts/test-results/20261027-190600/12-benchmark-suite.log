@@ -1,0 +1,19 @@
+=== Running Benchmark Suite Against http://127.0.0.1:18081 (Output: artifacts/benchmarks/bench-20261027-190600) ===
+[benchmark] Saved artifacts/benchmarks/bench-20261027-190600/adapter_comparison.json (3 groups)
+[benchmark] Suite complete. Summary: artifacts/benchmarks/bench-20261027-190600/benchmark-suite-summary.json, CSV: artifacts/benchmarks/bench-20261027-190600/samples.csv
+[benchmark] Saved artifacts/benchmarks/bench-20261027-190600/model_armor_overhead.json (2 groups)
+[benchmark] Suite complete. Summary: artifacts/benchmarks/bench-20261027-190600/benchmark-suite-summary.json, CSV: artifacts/benchmarks/bench-20261027-190600/samples.csv
+[benchmark] Saved artifacts/benchmarks/bench-20261027-190600/concurrent_lora_affinity.json (2 groups)
+[benchmark] Suite complete. Summary: artifacts/benchmarks/bench-20261027-190600/benchmark-suite-summary.json, CSV: artifacts/benchmarks/bench-20261027-190600/samples.csv
+[benchmark] Saved artifacts/benchmarks/bench-20261027-190600/security_matrix.json (6 groups)
+[benchmark] Suite complete. Summary: artifacts/benchmarks/bench-20261027-190600/benchmark-suite-summary.json, CSV: artifacts/benchmarks/bench-20261027-190600/samples.csv
+Generated artifacts/benchmarks/bench-20261027-190600/benchmark-suite-summary.json, artifacts/benchmarks/bench-20261027-190600/samples.csv, and artifacts/benchmarks/bench-20261027-190600/summary.md
+Benchmark artifacts saved in artifacts/benchmarks/bench-20261027-190600
+total 2976
+-rw-r--r--@ 1 enes  staff   304K Oct 27 22:41 adapter_comparison.json
+-rw-r--r--@ 1 enes  staff   744K Oct 27 22:45 benchmark-suite-summary.json
+-rw-r--r--@ 1 enes  staff   145K Oct 27 22:45 concurrent_lora_affinity.json
+-rw-r--r--@ 1 enes  staff   189K Oct 27 22:43 model_armor_overhead.json
+-rw-r--r--@ 1 enes  staff    27K Oct 27 22:45 samples.csv
+-rw-r--r--@ 1 enes  staff    34K Oct 27 22:45 security_matrix.json
+-rw-r--r--@ 1 enes  staff   3.7K Oct 27 22:45 summary.md

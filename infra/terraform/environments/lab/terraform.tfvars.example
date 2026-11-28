@@ -1,0 +1,9 @@
+project_id     = "your-gcp-project-id"
+project_number = "123456789012"
+region         = "us-west1"
+zone           = "us-west1-a"
+prefix         = "giigl"
+k8s_namespace  = "gke-intelligent-inference-gateway-lab"
+machine_type   = "c3-standard-8"
+node_count     = 1
+disk_size_gb   = 100

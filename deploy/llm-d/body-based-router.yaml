@@ -1,0 +1,177 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: giigl-body-based-router
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-body-based-router
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: giigl-body-based-router-configmap-reader
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-body-based-router
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: giigl-body-based-router-configmap-reader
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-body-based-router
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+subjects:
+  - kind: ServiceAccount
+    name: giigl-body-based-router
+    namespace: gke-intelligent-inference-gateway-lab
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: giigl-body-based-router-configmap-reader
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: giigl-body-based-router
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-body-based-router
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  selector:
+    app: giigl-body-based-router
+  ports:
+    - name: grpc-ext-proc
+      protocol: TCP
+      port: 9004
+      targetPort: 9004
+      appProtocol: HTTP2
+    - name: grpc-health
+      protocol: TCP
+      port: 9005
+      targetPort: 9005
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: giigl-body-based-router
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-body-based-router
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: giigl-body-based-router
+  template:
+    metadata:
+      labels:
+        app: giigl-body-based-router
+        app.kubernetes.io/name: giigl-body-based-router
+        app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    spec:
+      serviceAccountName: giigl-body-based-router
+      containers:
+        - name: bbr
+          image: registry.k8s.io/gateway-api-inference-extension/bbr:v1.5.0@sha256:7b7fc8739fab501f0fc9f73bc6d5be8a27f135f570e1555fae6914494298a24d
+          imagePullPolicy: IfNotPresent
+          args:
+            - "--streaming"
+            - "--v"
+            - "3"
+            - "--plugin"
+            - "body-field-to-header:model-extractor:{\"fieldName\":\"model\",\"headerName\":\"X-Gateway-Model-Name\"}"
+            - "--plugin"
+            - "body-field-to-header:objective-extractor:{\"fieldName\":\"model\",\"headerName\":\"x-gateway-inference-objective\"}"
+            - "--plugin"
+            - "base-model-to-header:base-model-mapper"
+            - "--tracing=false"
+          env:
+            - name: NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          ports:
+            - name: grpc
+              containerPort: 9004
+            - name: grpc-health
+              containerPort: 9005
+          livenessProbe:
+            grpc:
+              port: 9005
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            grpc:
+              port: 9005
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: networking.gke.io/v1
+kind: GCPRoutingExtension
+metadata:
+  name: giigl-body-based-router
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-body-based-router
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  targetRefs:
+    - group: "gateway.networking.k8s.io"
+      kind: Gateway
+      name: giigl-inference-gateway
+  extensionChains:
+    - name: bbr-chain
+      extensions:
+        - name: bbr-ext
+          authority: "giigl-bbr.local"
+          timeout: 2s
+          supportedEvents:
+            - RequestHeaders
+            - RequestBody
+            - RequestTrailers
+          requestBodySendMode: "FullDuplexStreamed"
+          backendRef:
+            group: ""
+            kind: Service
+            name: giigl-body-based-router
+            port: 9004
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: giigl-bbr-healthcheck
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-body-based-router
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  default:
+    logConfig:
+      enabled: true
+    config:
+      type: "GRPC"
+      grpcHealthCheck:
+        portSpecification: "USE_FIXED_PORT"
+        port: 9005
+  targetRef:
+    group: ""
+    kind: Service
+    name: giigl-body-based-router
+    namespace: gke-intelligent-inference-gateway-lab

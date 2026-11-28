@@ -1,0 +1,1367 @@
+{
+  "run_id": "exp-20261027-153111",
+  "experiment_type": "adapter_comparison",
+  "started_at": "2026-10-27T15:31:11Z",
+  "completed_at": "2026-10-27T15:31:42Z",
+  "duration_seconds": 30.7,
+  "region": "us-west1",
+  "node_machine_type": "c3-standard-8",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "warmup_count": 1,
+  "sample_count": 3,
+  "concurrency": 2,
+  "max_tokens": 48,
+  "temperature": 0,
+  "provenance": "measured",
+  "groups": [
+    {
+      "group_id": "base_qwen",
+      "label": "Base Model (Qwen2.5-0.5B-Instruct)",
+      "task_id": "general_chat",
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "security_mode": "model_armor_enforced",
+      "warmup_requests": 1,
+      "total_requests": 3,
+      "success_count": 3,
+      "blocked_count": 0,
+      "error_count": 0,
+      "ttft_ms": {
+        "sample_size": 3,
+        "min": 243.81,
+        "p50": 317.4,
+        "p95": 394.68,
+        "max": 394.68,
+        "mean": 318.63,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "itl_ms": {
+        "sample_size": 3,
+        "min": 52.9,
+        "p50": 53.2,
+        "p95": 59.95,
+        "max": 59.95,
+        "mean": 55.35,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "e2e_latency_ms": {
+        "sample_size": 3,
+        "min": 2744.41,
+        "p50": 2803.81,
+        "p95": 3213.39,
+        "max": 3213.39,
+        "mean": 2920.53,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "mean_throughput_tok_sec": 16.52,
+      "endpoint_distribution": {
+        "giigl-vllm-a-745654f49d-gfmfv": 2,
+        "giigl-vllm-b-df98b66d8-szcwc": 1
+      },
+      "armor_outcomes": {
+        "allowed": 3
+      },
+      "samples": [
+        {
+          "request_id": "req-7dc544f6d846f4c2",
+          "correlation_id": "req-7dc544f6d846f4c2",
+          "trace_id": "fa5c1aed3e91e59cbf472d32426c9562",
+          "span_id": "a8116297c251351a",
+          "traceparent": "00-fa5c1aed3e91e59cbf472d32426c9562-a8116297c251351a-01",
+          "timestamp": "2026-10-27T15:31:14.328844801Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "e77088352830eca7009c582a",
+          "prompt_length": 135,
+          "completion_text": "GKE Inference Gateway uses a separate pool routing algorithm for body-based requests, while EPP pods use endpoint picker scheduling to prioritize requests based on their location within the cluster. This approach allows for more efficient resource allocation and improved performance for specific",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "general_chat",
+            "mapped_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": false,
+            "adapter_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+            "bbr_header_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-a-745654f49d-gfmfv",
+            "selected_endpoint": "10.20.0.16:8000",
+            "selected_endpoint_id": "pod-a",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 2,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 317.136,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 317.399,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 2803.809,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 52.9,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 61.01,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 18.90275537823609,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 17.119568415680238,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 48,
+            "prompt_tokens": 49,
+            "itl_samples_ms": [
+              53.381,
+              50.937,
+              51.568,
+              51.677,
+              51.272,
+              52.188,
+              52.254,
+              51.262,
+              51.043,
+              52.083,
+              49.446,
+              56.806,
+              52.184,
+              54.62,
+              52.152,
+              52.706,
+              51.224,
+              66.565,
+              61.011,
+              59.281,
+              53.998,
+              52.266,
+              54.835,
+              47.625,
+              56.346,
+              49.391,
+              53.043,
+              52.127,
+              50.994,
+              53.117,
+              54.837,
+              50.851,
+              53.207,
+              53.299,
+              63.724,
+              40.358,
+              51.609,
+              50.885,
+              51.078,
+              52.904,
+              50.551,
+              52.911,
+              49.474,
+              50.141,
+              50.852,
+              51.587,
+              60.582
+            ]
+          }
+        },
+        {
+          "request_id": "req-b7c88d09514cc597",
+          "correlation_id": "req-b7c88d09514cc597",
+          "trace_id": "60062365c1c26f8a277b3a559ce63563",
+          "span_id": "0c74f4601e2ab557",
+          "traceparent": "00-60062365c1c26f8a277b3a559ce63563-0c74f4601e2ab557-01",
+          "timestamp": "2026-10-27T15:31:14.328832549Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "e77088352830eca7009c582a",
+          "prompt_length": 135,
+          "completion_text": "GKE Inference Gateway uses a separate pool routing algorithm for body-based requests, while EPP pods use endpoint picker scheduling to prioritize requests based on their location within the cluster. This approach allows for more efficient resource allocation and improved performance for specific",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "general_chat",
+            "mapped_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": false,
+            "adapter_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+            "bbr_header_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-a-745654f49d-gfmfv",
+            "selected_endpoint": "10.20.0.16:8000",
+            "selected_endpoint_id": "pod-a",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 1,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 243.741,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 243.805,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 2744.407,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 53.2,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 60.86,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 18.795474049848796,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 17.490117172853733,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 48,
+            "prompt_tokens": 49,
+            "itl_samples_ms": [
+              73.891,
+              53.787,
+              51.244,
+              57.099,
+              46.181,
+              51.711,
+              51.777,
+              51.882,
+              51.625,
+              51.036,
+              52.267,
+              49.567,
+              56.681,
+              51.741,
+              54.796,
+              51.976,
+              53.232,
+              50.842,
+              66.673,
+              60.863,
+              59.585,
+              53.671,
+              52.291,
+              53.079,
+              49.973,
+              54.721,
+              50.352,
+              53.172,
+              51.827,
+              51.029,
+              53.46,
+              56.858,
+              48.757,
+              55.472,
+              50.776,
+              53.329,
+              51.258,
+              51.203,
+              50.698,
+              51.37,
+              53.02,
+              50.596,
+              52.25,
+              50.002,
+              50.821,
+              49.846,
+              51.934
+            ]
+          }
+        },
+        {
+          "request_id": "req-b78bdc74e9e1175c",
+          "correlation_id": "req-b78bdc74e9e1175c",
+          "trace_id": "329513f03d0f4298eca5a0e34821507b",
+          "span_id": "a0912470c8e777d0",
+          "traceparent": "00-329513f03d0f4298eca5a0e34821507b-a0912470c8e777d0-01",
+          "timestamp": "2026-10-27T15:31:17.114241024Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "e77088352830eca7009c582a",
+          "prompt_length": 135,
+          "completion_text": "GKE Inference Gateway uses a separate pool routing algorithm for body-based requests, while EPP pods use endpoint picker scheduling to prioritize requests based on their location within the cluster. This approach allows for more efficient resource allocation and improved performance for specific",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "general_chat",
+            "mapped_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": false,
+            "adapter_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+            "bbr_header_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-b-df98b66d8-szcwc",
+            "selected_endpoint": "10.20.0.17:8000",
+            "selected_endpoint_id": "pod-b",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 2,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 393.176,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 394.677,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 3213.387,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 59.95,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 162.65,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 16.674294269364356,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 14.937509861090494,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 48,
+            "prompt_tokens": 49,
+            "itl_samples_ms": [
+              174.934,
+              167.284,
+              162.653,
+              133.105,
+              48.714,
+              52.071,
+              55.819,
+              48.237,
+              50.86,
+              49.294,
+              53.644,
+              50.291,
+              48.358,
+              48.714,
+              49.762,
+              50.522,
+              56.829,
+              50.989,
+              48.21,
+              51.941,
+              47.995,
+              50.495,
+              50.19,
+              49.635,
+              48.492,
+              52.739,
+              53.166,
+              50.53,
+              53.837,
+              49.161,
+              53.402,
+              50.877,
+              50.55,
+              48.361,
+              51.492,
+              49.555,
+              54.226,
+              50.025,
+              48.744,
+              49.483,
+              51.872,
+              47.245,
+              49.046,
+              48.313,
+              48.598,
+              52.794,
+              54.489
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "adapter_xsum",
+      "label": "LoRA Adapter A: xsum-lora (r=4)",
+      "task_id": "news_summarization",
+      "model_id": "xsum-lora",
+      "adapter_revision": "ad6fae3a05b54585de622291dda3eea45ed0c543",
+      "security_mode": "model_armor_enforced",
+      "warmup_requests": 1,
+      "total_requests": 3,
+      "success_count": 3,
+      "blocked_count": 0,
+      "error_count": 0,
+      "ttft_ms": {
+        "sample_size": 3,
+        "min": 258,
+        "p50": 278.66,
+        "p95": 392.64,
+        "max": 392.64,
+        "mean": 309.76,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "itl_ms": {
+        "sample_size": 3,
+        "min": 81.82,
+        "p50": 84.77,
+        "p95": 86.47,
+        "max": 86.47,
+        "mean": 84.35,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "e2e_latency_ms": {
+        "sample_size": 3,
+        "min": 2574.96,
+        "p50": 2687.81,
+        "p95": 2780.81,
+        "max": 2780.81,
+        "mean": 2681.19,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "mean_throughput_tok_sec": 10.83,
+      "endpoint_distribution": {
+        "giigl-vllm-b-df98b66d8-szcwc": 3
+      },
+      "armor_outcomes": {
+        "allowed": 3
+      },
+      "samples": [
+        {
+          "request_id": "req-b5be91ebce18bde3",
+          "correlation_id": "req-b5be91ebce18bde3",
+          "trace_id": "7f69413d758c425a256da9dfba4c3d4b",
+          "span_id": "2477a5b73bbb9a4e",
+          "traceparent": "00-7f69413d758c425a256da9dfba4c3d4b-2477a5b73bbb9a4e-01",
+          "timestamp": "2026-10-27T15:31:22.970284962Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "2f52eaa68a76c77acd7bec8e",
+          "prompt_length": 267,
+          "completion_text": "The U.S. power grid has been able to reduce its reliance on coal by more than half after wind and solar power supplies increased demand.",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "news_summarization",
+            "mapped_model_id": "xsum-lora",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": true,
+            "adapter_revision": "ad6fae3a05b54585de622291dda3eea45ed0c543",
+            "bbr_header_model": "xsum-lora",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-b-df98b66d8-szcwc",
+            "selected_endpoint": "10.20.0.17:8000",
+            "selected_endpoint_id": "pod-b",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 2,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 392.594,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 392.635,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 2780.808,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 84.77,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 90.58,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 11.724443748421912,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 10.428623623062075,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 29,
+            "prompt_tokens": 80,
+            "itl_samples_ms": [
+              86.755,
+              87.165,
+              81.186,
+              82.187,
+              86.451,
+              85.457,
+              84.412,
+              83.561,
+              84.689,
+              84.426,
+              90.577,
+              83.649,
+              82.523,
+              85.635,
+              83.171,
+              81.515,
+              87.707,
+              83.232,
+              82.022,
+              80.779,
+              82.849,
+              86.674,
+              87.194,
+              82.209,
+              84.448,
+              83.916,
+              94.451
+            ]
+          }
+        },
+        {
+          "request_id": "req-894aba6abc4c80e8",
+          "correlation_id": "req-894aba6abc4c80e8",
+          "trace_id": "49344abde9dd62584919ac19a1018d30",
+          "span_id": "a7ac77dc4048442b",
+          "traceparent": "00-49344abde9dd62584919ac19a1018d30-a7ac77dc4048442b-01",
+          "timestamp": "2026-10-27T15:31:22.970261327Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "2f52eaa68a76c77acd7bec8e",
+          "prompt_length": 267,
+          "completion_text": "The U.S. power grid has been able to reduce its reliance on coal by more than half after wind and solar power supplies increased demand.",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "news_summarization",
+            "mapped_model_id": "xsum-lora",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": true,
+            "adapter_revision": "ad6fae3a05b54585de622291dda3eea45ed0c543",
+            "bbr_header_model": "xsum-lora",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-b-df98b66d8-szcwc",
+            "selected_endpoint": "10.20.0.17:8000",
+            "selected_endpoint_id": "pod-b",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 1,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 257.931,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 257.999,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 2687.808,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 86.47,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 91.53,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 11.523539504545418,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 10.789461151987046,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 29,
+            "prompt_tokens": 80,
+            "itl_samples_ms": [
+              139.634,
+              86.976,
+              88.69,
+              80.041,
+              82.526,
+              87.235,
+              86.12,
+              83.769,
+              82.856,
+              84.701,
+              84.048,
+              91.01,
+              83.42,
+              83.477,
+              84.82,
+              82.648,
+              83.897,
+              86.364,
+              82.552,
+              82.279,
+              81.285,
+              82.143,
+              82.243,
+              91.534,
+              82.24,
+              84.58,
+              83.537
+            ]
+          }
+        },
+        {
+          "request_id": "req-3b10b56164babb3c",
+          "correlation_id": "req-3b10b56164babb3c",
+          "trace_id": "125ddd4edd9e11e4c703c2191da4e04f",
+          "span_id": "db84741025546c5b",
+          "traceparent": "00-125ddd4edd9e11e4c703c2191da4e04f-db84741025546c5b-01",
+          "timestamp": "2026-10-27T15:31:25.691189491Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "2f52eaa68a76c77acd7bec8e",
+          "prompt_length": 267,
+          "completion_text": "The U.S. power grid has been able to reduce its reliance on coal by more than half after wind and solar power supplies increased demand.",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "news_summarization",
+            "mapped_model_id": "xsum-lora",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": true,
+            "adapter_revision": "ad6fae3a05b54585de622291dda3eea45ed0c543",
+            "bbr_header_model": "xsum-lora",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-b-df98b66d8-szcwc",
+            "selected_endpoint": "10.20.0.17:8000",
+            "selected_endpoint_id": "pod-b",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 1
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: adapter currently active in running_lora_adapters (score 1.0)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 2,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 278.599,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 278.66,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 2574.96,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 81.82,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 91.25,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 12.193528720114967,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 11.262310870848479,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 29,
+            "prompt_tokens": 80,
+            "itl_samples_ms": [
+              82.47,
+              80.322,
+              79.247,
+              86.897,
+              79.455,
+              78.262,
+              80.428,
+              78.861,
+              81.831,
+              81.77,
+              82.163,
+              79.461,
+              78.777,
+              79.829,
+              78.9,
+              81.182,
+              84.627,
+              79.116,
+              79.973,
+              80.86,
+              78.445,
+              94.109,
+              86.094,
+              81.719,
+              81.853,
+              91.251,
+              81.127
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group_id": "adapter_receipt",
+      "label": "LoRA Adapter B: receipt-extractor (r=16)",
+      "task_id": "receipt_extraction",
+      "model_id": "receipt-extractor",
+      "adapter_revision": "804fa33114143abac0df50c9ec140ce5ce628318",
+      "security_mode": "model_armor_enforced",
+      "warmup_requests": 1,
+      "total_requests": 3,
+      "success_count": 3,
+      "blocked_count": 0,
+      "error_count": 0,
+      "ttft_ms": {
+        "sample_size": 3,
+        "min": 427.58,
+        "p50": 429.2,
+        "p95": 695.74,
+        "max": 695.74,
+        "mean": 517.51,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "itl_ms": {
+        "sample_size": 3,
+        "min": 82.68,
+        "p50": 87.49,
+        "p95": 91.32,
+        "max": 91.32,
+        "mean": 87.16,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "e2e_latency_ms": {
+        "sample_size": 3,
+        "min": 4315.41,
+        "p50": 4721.73,
+        "p95": 4808.98,
+        "max": 4808.98,
+        "mean": 4615.37,
+        "unit": "ms",
+        "provenance": "measured"
+      },
+      "mean_throughput_tok_sec": 10.42,
+      "endpoint_distribution": {
+        "giigl-vllm-a-745654f49d-gfmfv": 3
+      },
+      "armor_outcomes": {
+        "allowed": 3
+      },
+      "samples": [
+        {
+          "request_id": "req-3e3a9909c33f5a54",
+          "correlation_id": "req-3e3a9909c33f5a54",
+          "trace_id": "af7bcc099b5504ce37e88665c7232f4e",
+          "span_id": "0f11e5eb3dba3668",
+          "traceparent": "00-af7bcc099b5504ce37e88665c7232f4e-0f11e5eb3dba3668-01",
+          "timestamp": "2026-10-27T15:31:33.148353739Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "0e7d3e1493e5277e8d0f9005",
+          "prompt_length": 224,
+          "completion_text": "{\"merchant\": \"CASCADE COFFEE ROASTERS\", \"date\": \"2026-10-24\", \"items\": [{\"item\": \"Oat Cortado\", \"quantity\": 1.0}, {\"",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "receipt_extraction",
+            "mapped_model_id": "receipt-extractor",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": true,
+            "adapter_revision": "804fa33114143abac0df50c9ec140ce5ce628318",
+            "bbr_header_model": "receipt-extractor",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-a-745654f49d-gfmfv",
+            "selected_endpoint": "10.20.0.16:8000",
+            "selected_endpoint_id": "pod-a",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 2,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 695.421,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 695.736,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 4808.975,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 87.49,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 92.51,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 11.426518128414127,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 9.981336979293923,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 48,
+            "prompt_tokens": 122,
+            "itl_samples_ms": [
+              84.403,
+              88.293,
+              87.597,
+              83.176,
+              88.733,
+              90.877,
+              84.956,
+              87.036,
+              84.819,
+              84.948,
+              90.903,
+              88.828,
+              83.985,
+              83.831,
+              86.543,
+              83.89,
+              87.742,
+              88.565,
+              84.12,
+              91.218,
+              90.001,
+              98.886,
+              88.553,
+              84.657,
+              86.111,
+              86.552,
+              87.159,
+              92.505,
+              86.027,
+              88.239,
+              84.649,
+              84.764,
+              86.246,
+              87.239,
+              85.889,
+              84.97,
+              85.468,
+              87.085,
+              89.015,
+              90.777,
+              86.406,
+              87.936,
+              85.021,
+              87.554,
+              92.342,
+              90.869,
+              92.729
+            ]
+          }
+        },
+        {
+          "request_id": "req-56b645efd43838b0",
+          "correlation_id": "req-56b645efd43838b0",
+          "trace_id": "6b00593457a61ecbbe0064cd095428d3",
+          "span_id": "566f8744a9c3018d",
+          "traceparent": "00-6b00593457a61ecbbe0064cd095428d3-566f8744a9c3018d-01",
+          "timestamp": "2026-10-27T15:31:33.148321412Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "0e7d3e1493e5277e8d0f9005",
+          "prompt_length": 224,
+          "completion_text": "{\"merchant\": \"CASCADE COFFEE ROASTERS\", \"date\": \"2026-10-24\", \"items\": [{\"item\": \"Oat Cortado\", \"quantity\": 1.0}, {\"",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "receipt_extraction",
+            "mapped_model_id": "receipt-extractor",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": true,
+            "adapter_revision": "804fa33114143abac0df50c9ec140ce5ce628318",
+            "bbr_header_model": "receipt-extractor",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-a-745654f49d-gfmfv",
+            "selected_endpoint": "10.20.0.16:8000",
+            "selected_endpoint_id": "pod-a",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 0.8,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 1,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 429.128,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 429.204,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 4721.735,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 91.32,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 92.46,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 10.949251152758126,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 10.165754749048814,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 48,
+            "prompt_tokens": 122,
+            "itl_samples_ms": [
+              273.609,
+              84.279,
+              87.839,
+              87.771,
+              83.716,
+              88.26,
+              91.118,
+              84.54,
+              87.704,
+              84.68,
+              84.468,
+              90.881,
+              88.852,
+              84.195,
+              83.739,
+              86.785,
+              83.378,
+              87.798,
+              88.403,
+              83.988,
+              91.997,
+              89.767,
+              98.325,
+              88.324,
+              85.682,
+              86.238,
+              85.894,
+              86.964,
+              92.442,
+              86.469,
+              86.922,
+              85.931,
+              84.951,
+              85.742,
+              87.354,
+              85.941,
+              85.485,
+              85.289,
+              86.718,
+              89.189,
+              90.971,
+              86.133,
+              89.004,
+              83.81,
+              87.501,
+              92.455,
+              90.463
+            ]
+          }
+        },
+        {
+          "request_id": "req-854a980853d947db",
+          "correlation_id": "req-854a980853d947db",
+          "trace_id": "fa9e3e9dedd0771747f849fffbef7b78",
+          "span_id": "d899a336020170df",
+          "traceparent": "00-fa9e3e9dedd0771747f849fffbef7b78-d899a336020170df-01",
+          "timestamp": "2026-10-27T15:31:37.899866424Z",
+          "status": "completed",
+          "http_status": 200,
+          "prompt_hash": "0e7d3e1493e5277e8d0f9005",
+          "prompt_length": 224,
+          "completion_text": "{\"merchant\": \"CASCADE COFFEE ROASTERS\", \"date\": \"2026-10-24\", \"items\": [{\"item\": \"Oat Cortado\", \"quantity\": 1.0}, {\"",
+          "provenance": "observed",
+          "routing": {
+            "application_task_id": "receipt_extraction",
+            "mapped_model_id": "receipt-extractor",
+            "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+            "is_lora_adapter": true,
+            "adapter_revision": "804fa33114143abac0df50c9ec140ce5ce628318",
+            "bbr_header_model": "receipt-extractor",
+            "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+            "gateway_name": "giigl-inference-gateway",
+            "gateway_route_path": "/v1/chat/completions",
+            "target_inference_pool": "giigl-qwen-pool",
+            "selected_pod": "giigl-vllm-a-745654f49d-gfmfv",
+            "selected_endpoint": "10.20.0.16:8000",
+            "selected_endpoint_id": "pod-a",
+            "endpoint_provenance": "observed",
+            "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+            "candidate_lora_scores": {
+              "pod-a": 1,
+              "pod-b": 0.8
+            },
+            "candidate_scores_provenance": "derived",
+            "candidate_scores_explanation": "pod-a: adapter currently active in running_lora_adapters (score 1.0); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+          },
+          "security": {
+            "protected": true,
+            "security_mode": "model_armor_enforced",
+            "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+            "input_outcome": "allowed",
+            "output_outcome": "allowed",
+            "overall_outcome": "allowed",
+            "backend_invoked": true,
+            "backend_delta_count": 2,
+            "http_status": 200,
+            "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+            "provenance": "observed"
+          },
+          "timings": {
+            "upstream_headers_ms": {
+              "value": 427.178,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "ttft_ms": {
+              "value": 427.583,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "total_duration_ms": {
+              "value": 4315.406,
+              "unit": "ms",
+              "provenance": "measured"
+            },
+            "mean_itl_ms": {
+              "value": 82.68,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "p95_itl_ms": {
+              "value": 89.91,
+              "unit": "ms",
+              "provenance": "derived"
+            },
+            "decode_tokens_per_sec": {
+              "value": 12.089027715510712,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "e2e_tokens_per_sec": {
+              "value": 11.122939533383416,
+              "unit": "tok/s",
+              "provenance": "derived"
+            },
+            "output_tokens": 48,
+            "prompt_tokens": 122,
+            "itl_samples_ms": [
+              81.649,
+              84.121,
+              84.048,
+              77.165,
+              79.553,
+              82.822,
+              80.196,
+              81.332,
+              79.08,
+              81.715,
+              81.997,
+              85.897,
+              79.028,
+              82.491,
+              86.381,
+              80.808,
+              81.892,
+              81.359,
+              82.145,
+              80.654,
+              82.014,
+              81.305,
+              79.406,
+              83.82,
+              86.627,
+              95.318,
+              82.676,
+              89.913,
+              79.722,
+              83.346,
+              85.479,
+              81.624,
+              82.362,
+              82.321,
+              90.762,
+              86.554,
+              81.583,
+              81.513,
+              83.562,
+              80.482,
+              80.225,
+              83.857,
+              84.816,
+              77.274,
+              79.74,
+              80.518,
+              84.678
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

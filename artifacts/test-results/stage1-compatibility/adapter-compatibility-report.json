@@ -1,0 +1,58 @@
+{
+  "base_model": {
+    "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "hidden_size": 896,
+    "num_hidden_layers": 24,
+    "vocab_size": 151936,
+    "torch_dtype": "bfloat16"
+  },
+  "adapters": [
+    {
+      "adapter_id": "xsum-lora",
+      "task": "summarization",
+      "repo_id": "MarkFirst/qwen2.5-0.5b-instruct-xsum-lora-r4",
+      "revision": "ad6fae3a05b54585de622291dda3eea45ed0c543",
+      "base_model_name_or_path": "Qwen/Qwen2.5-0.5B-Instruct",
+      "peft_type": "LORA",
+      "task_type": "CAUSAL_LM",
+      "r": 4,
+      "lora_alpha": 32,
+      "target_modules": [
+        "o_proj",
+        "q_proj",
+        "k_proj",
+        "v_proj"
+      ],
+      "use_dora": false,
+      "compatible": true
+    },
+    {
+      "adapter_id": "receipt-extractor",
+      "task": "receipt_extraction",
+      "repo_id": "avatar63/qwen-receipt-extractor",
+      "revision": "804fa33114143abac0df50c9ec140ce5ce628318",
+      "base_model_name_or_path": "Qwen/Qwen2.5-0.5B-Instruct",
+      "peft_type": "LORA",
+      "task_type": "CAUSAL_LM",
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "gate_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "q_proj",
+        "down_proj",
+        "up_proj"
+      ],
+      "use_dora": false,
+      "compatible": true
+    }
+  ],
+  "max_lora_rank_required": 16
+}

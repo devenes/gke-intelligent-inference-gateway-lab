@@ -1,0 +1,33 @@
+{
+  "status": "success",
+  "activeTargets": [
+    {
+      "job": "llm-d-epp",
+      "instance": "giigl-qwen-pool-epp.gke-intelligent-inference-gateway-lab.svc.cluster.local:9090",
+      "health": "up",
+      "lastScrape": "2026-10-27T19:34:54.585217983Z",
+      "lastError": ""
+    },
+    {
+      "job": "observer-api",
+      "instance": "giigl-observer-api.gke-intelligent-inference-gateway-lab.svc.cluster.local:8080",
+      "health": "up",
+      "lastScrape": "2026-10-27T19:34:59.014610747Z",
+      "lastError": ""
+    },
+    {
+      "job": "vllm-pod-a",
+      "instance": "giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+      "health": "up",
+      "lastScrape": "2026-10-27T19:34:57.512202013Z",
+      "lastError": ""
+    },
+    {
+      "job": "vllm-pod-b",
+      "instance": "giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+      "health": "up",
+      "lastScrape": "2026-10-27T19:34:58.648233717Z",
+      "lastError": ""
+    }
+  ]
+}

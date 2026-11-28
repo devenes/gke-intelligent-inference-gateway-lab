@@ -1,0 +1,583 @@
+{
+  "affinity_matrix": [
+    {
+      "endpoint_id": "pod-a",
+      "pod_name": "giigl-vllm-a-6bcf4b4d89-vz88c",
+      "scores": {
+        "Qwen/Qwen2.5-0.5B-Instruct": 0,
+        "receipt-extractor": 1,
+        "xsum-lora": 0
+      },
+      "notes": {
+        "Qwen/Qwen2.5-0.5B-Instruct": "pod active LoRA slot(s) occupied by another adapter at max_lora capacity (score 0.0)",
+        "receipt-extractor": "adapter currently active in running_lora_adapters (score 1.0)",
+        "xsum-lora": "pod active LoRA slot(s) occupied by another adapter at max_lora capacity (score 0.0)"
+      },
+      "provenance": "derived"
+    },
+    {
+      "endpoint_id": "pod-b",
+      "pod_name": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "scores": {
+        "Qwen/Qwen2.5-0.5B-Instruct": 0,
+        "receipt-extractor": 0,
+        "xsum-lora": 1
+      },
+      "notes": {
+        "Qwen/Qwen2.5-0.5B-Instruct": "pod active LoRA slot(s) occupied by another adapter at max_lora capacity (score 0.0)",
+        "receipt-extractor": "pod active LoRA slot(s) occupied by another adapter at max_lora capacity (score 0.0)",
+        "xsum-lora": "adapter currently active in running_lora_adapters (score 1.0)"
+      },
+      "provenance": "derived"
+    }
+  ],
+  "cluster": {
+    "in_cluster": true,
+    "namespace": "gke-intelligent-inference-gateway-lab",
+    "gateway_vip": "10.10.0.5",
+    "provenance": "observed",
+    "checked_at": "2026-10-27T19:43:48Z",
+    "resources": [
+      {
+        "kind": "Gateway",
+        "name": "giigl-inference-gateway",
+        "api_version": "gateway.networking.k8s.io/v1",
+        "address": "10.10.0.5",
+        "conditions": [
+          {
+            "type": "Scheduled",
+            "status": "True",
+            "reason": "Scheduled",
+            "message": "The OSS Gateway API has deprecated this condition, do not depend on it."
+          },
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          },
+          {
+            "type": "Programmed",
+            "status": "True",
+            "reason": "Programmed",
+            "message": ""
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "Ready",
+            "message": "The OSS Gateway API has altered the \"Ready\" condition semantics and reserved it for future use.  GKE Gateway will stop emitting it in a future update, use \"Programmed\" instead."
+          },
+          {
+            "type": "networking.gke.io/GatewayHealthy",
+            "status": "True",
+            "reason": "Healthy",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      },
+      {
+        "kind": "HTTPRoute",
+        "name": "giigl-inference-route",
+        "api_version": "gateway.networking.k8s.io/v1",
+        "conditions": [
+          {
+            "type": "ResolvedRefs",
+            "status": "True",
+            "reason": "ResolvedRefs",
+            "message": ""
+          },
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          },
+          {
+            "type": "Reconciled",
+            "status": "True",
+            "reason": "ReconciliationSucceeded",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      },
+      {
+        "kind": "InferencePool",
+        "name": "giigl-qwen-pool",
+        "api_version": "inference.networking.k8s.io/v1",
+        "conditions": [
+          {
+            "type": "ResolvedRefs",
+            "status": "True",
+            "reason": "ResolvedRefs",
+            "message": ""
+          },
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      },
+      {
+        "kind": "GCPTrafficExtension",
+        "name": "giigl-model-armor-extension",
+        "api_version": "networking.gke.io/v1",
+        "conditions": [
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          },
+          {
+            "type": "ResolvedRefs",
+            "status": "True",
+            "reason": "ResolvedRefs",
+            "message": ""
+          },
+          {
+            "type": "Programmed",
+            "status": "True",
+            "reason": "ProgrammingSucceeded",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      },
+      {
+        "kind": "GCPRoutingExtension",
+        "name": "giigl-body-based-router",
+        "api_version": "networking.gke.io/v1",
+        "conditions": [
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          },
+          {
+            "type": "ResolvedRefs",
+            "status": "True",
+            "reason": "ResolvedRefs",
+            "message": ""
+          },
+          {
+            "type": "Programmed",
+            "status": "True",
+            "reason": "ProgrammingSucceeded",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      }
+    ],
+    "pods": [
+      {
+        "pod_name": "giigl-body-based-router-575674dc4d-w7p2l",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.19",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-observer-api-5f458b5bc9-pv89q",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.22",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-qwen-pool-epp-5cf48bb7c7-8tjqp",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.18",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-vllm-a-6bcf4b4d89-vz88c",
+        "endpoint_id": "pod-a",
+        "pod_ip": "10.20.0.16",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-vllm-b-6fd8776fc5-mpj25",
+        "endpoint_id": "pod-b",
+        "pod_ip": "10.20.0.17",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-web-7c6b49d778-wst59",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.21",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "jaeger-67689dcb59-twqqh",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.15",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "otel-collector-7bd9b46464-wbl2p",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.14",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "prometheus-5f569886b4-wt7xd",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.13",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj",
+        "phase": "Running",
+        "ready": true
+      }
+    ],
+    "recent_epp_logs": [
+      {
+        "timestamp": "2026-10-27T19:43:44.467951244Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Calculated score",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.467951244Z\",\"caller\":\"scheduling/scheduler_profile.go:256\",\"body\":\"Calculated score\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"queue-scorer/queue-scorer\",\"endpoint\":{\"name\":\"giigl-vllm-b-6fd8776fc5-mpj25-rank-0\",\"namespace\":\"gke-intelligent-inference-gateway-lab\"},\"score\":0,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.467960743Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Calculated score",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.467960743Z\",\"caller\":\"scheduling/scheduler_profile.go:256\",\"body\":\"Calculated score\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"queue-scorer/queue-scorer\",\"endpoint\":{\"name\":\"giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\",\"namespace\":\"gke-intelligent-inference-gateway-lab\"},\"score\":1,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.467967522Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running scorer plugin successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.467967522Z\",\"caller\":\"scheduling/scheduler_profile.go:261\",\"body\":\"Completed running scorer plugin successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"queue-scorer/queue-scorer\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.467975778Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Running scorer plugin",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.467975778Z\",\"caller\":\"scheduling/scheduler_profile.go:251\",\"body\":\"Running scorer plugin\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"kv-cache-utilization-scorer/kv-cache-utilization-scorer\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.467988535Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Calculated score",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.467988535Z\",\"caller\":\"scheduling/scheduler_profile.go:256\",\"body\":\"Calculated score\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"kv-cache-utilization-scorer/kv-cache-utilization-scorer\",\"endpoint\":{\"name\":\"giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\",\"namespace\":\"gke-intelligent-inference-gateway-lab\"},\"score\":1,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.467996182Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Calculated score",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.467996182Z\",\"caller\":\"scheduling/scheduler_profile.go:256\",\"body\":\"Calculated score\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"kv-cache-utilization-scorer/kv-cache-utilization-scorer\",\"endpoint\":{\"name\":\"giigl-vllm-b-6fd8776fc5-mpj25-rank-0\",\"namespace\":\"gke-intelligent-inference-gateway-lab\"},\"score\":0.9989006962257237,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468002438Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running scorer plugin successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468002438Z\",\"caller\":\"scheduling/scheduler_profile.go:261\",\"body\":\"Completed running scorer plugin successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"kv-cache-utilization-scorer/kv-cache-utilization-scorer\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468007805Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Running scorer plugin",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468007805Z\",\"caller\":\"scheduling/scheduler_profile.go:251\",\"body\":\"Running scorer plugin\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"prefix-cache-scorer/prefix-cache-scorer\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468021631Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Calculated score",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468021631Z\",\"caller\":\"scheduling/scheduler_profile.go:256\",\"body\":\"Calculated score\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"prefix-cache-scorer/prefix-cache-scorer\",\"endpoint\":{\"name\":\"giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\",\"namespace\":\"gke-intelligent-inference-gateway-lab\"},\"score\":1,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468030345Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Calculated score",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468030345Z\",\"caller\":\"scheduling/scheduler_profile.go:256\",\"body\":\"Calculated score\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"prefix-cache-scorer/prefix-cache-scorer\",\"endpoint\":{\"name\":\"giigl-vllm-b-6fd8776fc5-mpj25-rank-0\",\"namespace\":\"gke-intelligent-inference-gateway-lab\"},\"score\":1,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468036609Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running scorer plugin successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468036609Z\",\"caller\":\"scheduling/scheduler_profile.go:261\",\"body\":\"Completed running scorer plugin successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"prefix-cache-scorer/prefix-cache-scorer\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468102986Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running scorer plugins successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468102986Z\",\"caller\":\"scheduling/scheduler_profile.go:265\",\"body\":\"Completed running scorer plugins successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468136962Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Running picker plugin",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468136962Z\",\"caller\":\"scheduling/scheduler_profile.go:365\",\"body\":\"Running picker plugin\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"max-score-picker/max-score-picker\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.4681572Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Candidate pods for picking",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.4681572Z\",\"caller\":\"scheduling/scheduler_profile.go:368\",\"body\":\"Candidate pods for picking\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"endpoints-weighted-score\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"gke-intelligent-inference-gateway-lab\",\"Name\":\"giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\"},\"Name\":\"giigl-vllm-a-6bcf4b4d89-vz88c\",\"Address\":\"10.20.0.16\",\"NodeAddress\":\"10.10.0.4\",\"Port\":\"8000\",\"MetricsHost\":\"10.20.0.16:8000\",\"Labels\":{\"app\":\"giigl-vllm-a\",\"app.kubernetes.io/name\":\"giigl-vllm-a\",\"app.kubernetes.io/part-of\":\"gke-intelligent-inference-gateway-lab\",\"giigl.io/endpoint-id\":\"pod-a\",\"giigl.io/inference-pool\":\"giigl-qwen-pool\",\"pod-template-hash\":\"6bcf4b4d89\",\"topology.kubernetes.io/region\":\"us-west1\",\"topology.kubernetes.io/zone\":\"us-west1-a\"},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":64,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":2730,\"UpdateTime\":\"2026-10-27T19:43:44.108238923Z\",\"AttributeMap\":{}},\"Score\":9.2},{\"Endpoint\":{\"ID\":{\"Namespace\":\"gke-intelligent-inference-gateway-lab\",\"Name\":\"giigl-vllm-b-6fd8776fc5-mpj25-rank-0\"},\"Name\":\"giigl-vllm-b-6fd8776fc5-mpj25\",\"Address\":\"10.20.0.17\",\"NodeAddress\":\"10.10.0.4\",\"Port\":\"8000\",\"MetricsHost\":\"10.20.0.17:8000\",\"Labels\":{\"app\":\"giigl-vllm-b\",\"app.kubernetes.io/name\":\"giigl-vllm-b\",\"app.kubernetes.io/part-of\":\"gke-intelligent-inference-gateway-lab\",\"giigl.io/endpoint-id\":\"pod-b\",\"giigl.io/inference-pool\":\"giigl-qwen-pool\",\"pod-template-hash\":\"6fd8776fc5\",\"topology.kubernetes.io/region\":\"us-west1\",\"topology.kubernetes.io/zone\":\"us-west1-a\"},\"RankIndex\":0,\"ActiveModels\":{\"receipt-extractor\":0},\"WaitingModels\":{\"receipt-extractor\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":1,\"WaitingQueueSize\":1,\"KVCacheUsagePercent\":0.0010993037742762501,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":64,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":2730,\"UpdateTime\":\"2026-10-27T19:43:44.012167374Z\",\"AttributeMap\":{}},\"Score\":7.997801392451447}],\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468230558Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Selecting endpoints from candidates sorted by max score",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468230558Z\",\"caller\":\"maxscore/picker.go:91\",\"body\":\"Selecting endpoints from candidates sorted by max score\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"max-num-of-endpoints\":1,\"num-of-candidates\":2,\"scored-endpoints\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"gke-intelligent-inference-gateway-lab\",\"Name\":\"giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\"},\"Name\":\"giigl-vllm-a-6bcf4b4d89-vz88c\",\"Address\":\"10.20.0.16\",\"NodeAddress\":\"10.10.0.4\",\"Port\":\"8000\",\"MetricsHost\":\"10.20.0.16:8000\",\"Labels\":{\"app\":\"giigl-vllm-a\",\"app.kubernetes.io/name\":\"giigl-vllm-a\",\"app.kubernetes.io/part-of\":\"gke-intelligent-inference-gateway-lab\",\"giigl.io/endpoint-id\":\"pod-a\",\"giigl.io/inference-pool\":\"giigl-qwen-pool\",\"pod-template-hash\":\"6bcf4b4d89\",\"topology.kubernetes.io/region\":\"us-west1\",\"topology.kubernetes.io/zone\":\"us-west1-a\"},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":64,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":2730,\"UpdateTime\":\"2026-10-27T19:43:44.108238923Z\",\"AttributeMap\":{}},\"Score\":9.2},{\"Endpoint\":{\"ID\":{\"Namespace\":\"gke-intelligent-inference-gateway-lab\",\"Name\":\"giigl-vllm-b-6fd8776fc5-mpj25-rank-0\"},\"Name\":\"giigl-vllm-b-6fd8776fc5-mpj25\",\"Address\":\"10.20.0.17\",\"NodeAddress\":\"10.10.0.4\",\"Port\":\"8000\",\"MetricsHost\":\"10.20.0.17:8000\",\"Labels\":{\"app\":\"giigl-vllm-b\",\"app.kubernetes.io/name\":\"giigl-vllm-b\",\"app.kubernetes.io/part-of\":\"gke-intelligent-inference-gateway-lab\",\"giigl.io/endpoint-id\":\"pod-b\",\"giigl.io/inference-pool\":\"giigl-qwen-pool\",\"pod-template-hash\":\"6fd8776fc5\",\"topology.kubernetes.io/region\":\"us-west1\",\"topology.kubernetes.io/zone\":\"us-west1-a\"},\"RankIndex\":0,\"ActiveModels\":{\"receipt-extractor\":0},\"WaitingModels\":{\"receipt-extractor\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":1,\"WaitingQueueSize\":1,\"KVCacheUsagePercent\":0.0010993037742762501,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":64,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":2730,\"UpdateTime\":\"2026-10-27T19:43:44.012167374Z\",\"AttributeMap\":{}},\"Score\":7.997801392451447}],\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468268009Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running picker plugin successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468268009Z\",\"caller\":\"scheduling/scheduler_profile.go:396\",\"body\":\"Completed running picker plugin successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"max-score-picker/max-score-picker\",\"result\":{\"TargetEndpoints\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"gke-intelligent-inference-gateway-lab\",\"Name\":\"giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\"},\"Name\":\"giigl-vllm-a-6bcf4b4d89-vz88c\",\"Address\":\"10.20.0.16\",\"NodeAddress\":\"10.10.0.4\",\"Port\":\"8000\",\"MetricsHost\":\"10.20.0.16:8000\",\"Labels\":{\"app\":\"giigl-vllm-a\",\"app.kubernetes.io/name\":\"giigl-vllm-a\",\"app.kubernetes.io/part-of\":\"gke-intelligent-inference-gateway-lab\",\"giigl.io/endpoint-id\":\"pod-a\",\"giigl.io/inference-pool\":\"giigl-qwen-pool\",\"pod-template-hash\":\"6bcf4b4d89\",\"topology.kubernetes.io/region\":\"us-west1\",\"topology.kubernetes.io/zone\":\"us-west1-a\"},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":64,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":2730,\"UpdateTime\":\"2026-10-27T19:43:44.108238923Z\",\"AttributeMap\":{}},\"Score\":9.2}],\"ScoredCandidates\":null},\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468399053Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running scheduler profile successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468399053Z\",\"caller\":\"scheduling/scheduler.go:116\",\"body\":\"Completed running scheduler profile successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"profile\":\"default\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468421842Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Running profile handler, Pick profiles",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468421842Z\",\"caller\":\"scheduling/scheduler.go:83\",\"body\":\"Running profile handler, Pick profiles\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"single-profile-handler/single-profile-handler\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468467285Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running profile handler Pick profiles successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468467285Z\",\"caller\":\"scheduling/scheduler.go:94\",\"body\":\"Completed running profile handler Pick profiles successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"single-profile-handler/single-profile-handler\",\"result\":{},\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468477861Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Running profile handler, ProcessResults",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468477861Z\",\"caller\":\"scheduling/scheduler.go:131\",\"body\":\"Running profile handler, ProcessResults\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"single-profile-handler/single-profile-handler\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.46848594Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running profile handler ProcessResults successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.46848594Z\",\"caller\":\"scheduling/scheduler.go:141\",\"body\":\"Completed running profile handler ProcessResults successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"single-profile-handler/single-profile-handler\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468539568Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Request handled",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468539568Z\",\"caller\":\"requestcontrol/director.go:508\",\"body\":\"Request handled\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModel\":\"receipt-extractor\",\"endpoint\":\"10.20.0.16:8000\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468559452Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Running PreRequest plugin",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468559452Z\",\"caller\":\"requestcontrol/director.go:702\",\"body\":\"Running PreRequest plugin\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"approx-prefix-cache-producer/approx-prefix-cache-producer\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468655056Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "Completed running PreRequest plugin successfully",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468655056Z\",\"caller\":\"requestcontrol/director.go:719\",\"body\":\"Completed running PreRequest plugin successfully\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"objectiveKey\":\"receipt-extractor\",\"incomingModelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"priority\":0,\"plugin\":\"approx-prefix-cache-producer/approx-prefix-cache-producer\",\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T19:43:44.468871725Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "EPP sent request body response(s) to proxy",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T19:43:44.468871725Z\",\"caller\":\"handlers/server.go:882\",\"body\":\"EPP sent request body response(s) to proxy\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-5807c19db58fcdeb\",\"eppRequestID\":\"41f78aa8-51cb-482c-9de7-76b2a7a1497f\",\"trace_id\":\"5237d03bd8cdd30374f268471909d8dd\",\"span_id\":\"fc7ce3fa5b98c54b\",\"modelName\":\"receipt-extractor\",\"targetModelName\":\"receipt-extractor\",\"severity_number\":5}"
+      }
+    ]
+  },
+  "epp": {
+    "reachable": true,
+    "provenance": "aggregate",
+    "scraped_at": "2026-10-27T19:43:49Z",
+    "ready_endpoints": 2,
+    "total_decisions": 161,
+    "raw_metric_samples": {
+      "llm_d_epp_average_kv_cache_utilization": 0,
+      "llm_d_epp_average_queue_size": 0,
+      "llm_d_epp_average_running_requests": 1,
+      "llm_d_epp_extproc_stream_duration_seconds_bucket": 1180,
+      "llm_d_epp_extproc_stream_duration_seconds_count": 147,
+      "llm_d_epp_extproc_stream_duration_seconds_sum": 608.3076851820002,
+      "llm_d_epp_extproc_streams_inflight": 2,
+      "llm_d_epp_extproc_streams_total": 147,
+      "llm_d_epp_info": 1,
+      "llm_d_epp_per_endpoint_queue_size": 0,
+      "llm_d_epp_plugin_duration_seconds_bucket": 81054,
+      "llm_d_epp_plugin_duration_seconds_count": 7369,
+      "llm_d_epp_plugin_duration_seconds_sum": 0.062135777999999996,
+      "llm_d_epp_prefix_best_available_cached_tokens_bucket": 2317,
+      "llm_d_epp_prefix_best_available_cached_tokens_count": 149,
+      "llm_d_epp_prefix_best_available_cached_tokens_sum": 11518,
+      "llm_d_epp_prefix_best_predicted_cached_tokens_bucket": 2326,
+      "llm_d_epp_prefix_best_predicted_cached_tokens_count": 149,
+      "llm_d_epp_prefix_best_predicted_cached_tokens_sum": 11373,
+      "llm_d_epp_prefix_indexer_hit_bytes_bucket": 1446,
+      "llm_d_epp_prefix_indexer_hit_bytes_count": 149,
+      "llm_d_epp_prefix_indexer_hit_bytes_sum": 62720,
+      "llm_d_epp_prefix_indexer_hit_ratio_bucket": 428,
+      "llm_d_epp_prefix_indexer_hit_ratio_count": 149,
+      "llm_d_epp_prefix_indexer_hit_ratio_sum": 136,
+      "llm_d_epp_prefix_indexer_size": 20,
+      "llm_d_epp_prefix_predicted_cached_tokens_bucket": 2331,
+      "llm_d_epp_prefix_predicted_cached_tokens_count": 149,
+      "llm_d_epp_prefix_predicted_cached_tokens_sum": 11289,
+      "llm_d_epp_prefix_prompt_tokens_bucket": 2276,
+      "llm_d_epp_prefix_prompt_tokens_count": 149,
+      "llm_d_epp_prefix_prompt_tokens_sum": 12115,
+      "llm_d_epp_ready_endpoints": 2,
+      "llm_d_epp_request_duration_seconds_bucket": 3440,
+      "llm_d_epp_request_duration_seconds_count": 145,
+      "llm_d_epp_request_duration_seconds_sum": 488.45740009099995,
+      "llm_d_epp_request_error_total": 3,
+      "llm_d_epp_request_input_tokens_bucket": 2128,
+      "llm_d_epp_request_input_tokens_count": 140,
+      "llm_d_epp_request_input_tokens_sum": 11652,
+      "llm_d_epp_request_ntpot_seconds_bucket": 1081,
+      "llm_d_epp_request_ntpot_seconds_count": 140,
+      "llm_d_epp_request_ntpot_seconds_sum": 16.856846480298532,
+      "llm_d_epp_request_output_tokens_bucket": 1356,
+      "llm_d_epp_request_output_tokens_count": 140,
+      "llm_d_epp_request_output_tokens_sum": 4993,
+      "llm_d_epp_request_processing_duration_seconds_bucket": 2374,
+      "llm_d_epp_request_processing_duration_seconds_count": 149,
+      "llm_d_epp_request_processing_duration_seconds_sum": 0.13377723600000005,
+      "llm_d_epp_request_running": 2,
+      "llm_d_epp_request_size_bytes_bucket": 3356,
+      "llm_d_epp_request_size_bytes_count": 149,
+      "llm_d_epp_request_size_bytes_sum": 73945,
+      "llm_d_epp_request_streaming_itl_seconds_bucket": 51255,
+      "llm_d_epp_request_streaming_itl_seconds_count": 5150,
+      "llm_d_epp_request_streaming_itl_seconds_sum": 391.6806029959999,
+      "llm_d_epp_request_streaming_tpot_seconds_bucket": 1617,
+      "llm_d_epp_request_streaming_tpot_seconds_count": 132,
+      "llm_d_epp_request_streaming_tpot_seconds_sum": 10.677936740095568,
+      "llm_d_epp_request_total": 149,
+      "llm_d_epp_request_ttft_seconds_bucket": 2898,
+      "llm_d_epp_request_ttft_seconds_count": 145,
+      "llm_d_epp_request_ttft_seconds_sum": 105.23584592799999,
+      "llm_d_epp_response_processing_duration_seconds_bucket": 1699,
+      "llm_d_epp_response_processing_duration_seconds_count": 147,
+      "llm_d_epp_response_processing_duration_seconds_sum": 0.42292982,
+      "llm_d_epp_response_size_bytes_bucket": 710,
+      "llm_d_epp_response_size_bytes_count": 145,
+      "llm_d_epp_response_size_bytes_sum": 1227627,
+      "llm_d_epp_scheduler_attempts_total": 149,
+      "llm_d_epp_scheduler_e2e_duration_seconds_bucket": 1676,
+      "llm_d_epp_scheduler_e2e_duration_seconds_count": 149,
+      "llm_d_epp_scheduler_e2e_duration_seconds_sum": 0.08247917700000001,
+      "llm_d_epp_std_dev_kv_cache_utilization": 0,
+      "llm_d_epp_std_dev_queue_size": 0,
+      "llm_d_epp_std_dev_running_requests": 0
+    }
+  },
+  "mock_mode": false,
+  "provenance": "aggregate",
+  "scraped_at": "2026-10-27T19:43:49Z",
+  "vllm_pods": [
+    {
+      "endpoint_id": "pod-a",
+      "pod_name": "giigl-vllm-a-6bcf4b4d89-vz88c",
+      "target_url": "http://giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+      "reachable": true,
+      "provenance": "aggregate",
+      "scraped_at": "2026-10-27T19:43:49Z",
+      "registered_models": [
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "xsum-lora",
+        "receipt-extractor"
+      ],
+      "models_provenance": "observed",
+      "requests_running": 1,
+      "requests_waiting": 0,
+      "kv_cache_usage_perc": 0.0010993037742762501,
+      "request_success_total": 71,
+      "lora_requests_info": {
+        "metric_present": true,
+        "provenance": "aggregate",
+        "max_lora": 1,
+        "running_lora_adapters": [
+          "receipt-extractor"
+        ],
+        "waiting_lora_adapters": [
+          "receipt-extractor"
+        ],
+        "last_updated_unix": 1793130228.9627566,
+        "raw_series_count": 3
+      }
+    },
+    {
+      "endpoint_id": "pod-b",
+      "pod_name": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "target_url": "http://giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+      "reachable": true,
+      "provenance": "aggregate",
+      "scraped_at": "2026-10-27T19:43:49Z",
+      "registered_models": [
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "xsum-lora",
+        "receipt-extractor"
+      ],
+      "models_provenance": "observed",
+      "requests_running": 1,
+      "requests_waiting": 0,
+      "kv_cache_usage_perc": 0.0007328691828508704,
+      "request_success_total": 72,
+      "lora_requests_info": {
+        "metric_present": true,
+        "provenance": "aggregate",
+        "max_lora": 1,
+        "running_lora_adapters": [
+          "xsum-lora"
+        ],
+        "waiting_lora_adapters": [
+          "xsum-lora"
+        ],
+        "last_updated_unix": 1793130228.9187384,
+        "raw_series_count": 3
+      }
+    }
+  ]
+}

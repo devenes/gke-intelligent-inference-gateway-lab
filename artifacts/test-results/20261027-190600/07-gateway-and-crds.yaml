@@ -1,0 +1,512 @@
+apiVersion: v1
+items:
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: Gateway
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"Gateway","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-inference-gateway","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-inference-gateway","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"gatewayClassName":"gke-l7-rilb","listeners":[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]}}
+      networking.gke.io/addresses: /projects/123456789012/regions/us-west1/addresses/gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-j47ok8uihj2j
+      networking.gke.io/backend-services: /projects/123456789012/regions/us-west1/backendServices/gkegw1-pm19-gke-intelligent-in-giigl-qwen-po-54321-gjcdf4tx2ett,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-pm19-gke-intelligent-infe-giigl-body-b-9004-8o0t6cma7gxv,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-pm19-gke-intelligent-infere-giigl-qwen-9002-v4y6ixy1z00k,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-pm19-gke-intelligent-inference-g-gw-serv-80-0p28maz4un1u,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-pm19-gke-intelligent-inference-g-gw-serv-80-wn4frwdv1j8n
+      networking.gke.io/firewalls: /projects/123456789012/global/firewalls/gkegw1-pm19-l7-giigl-vpc-us-west1
+      networking.gke.io/forwarding-rules: /projects/123456789012/regions/us-west1/forwardingRules/gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-1ejva49bj609
+      networking.gke.io/health-checks: /projects/123456789012/regions/us-west1/healthChecks/gkegw1-pm19-gke-intelligent-in-giigl-qwen-po-54321-gjcdf4tx2ett,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-pm19-gke-intelligent-infe-giigl-body-b-9004-8o0t6cma7gxv,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-pm19-gke-intelligent-infere-giigl-qwen-9002-v4y6ixy1z00k,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-pm19-gke-intelligent-inference-g-gw-serv-80-0p28maz4un1u,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-pm19-gke-intelligent-inference-g-gw-serv-80-wn4frwdv1j8n
+      networking.gke.io/last-reconcile-time: "2026-10-27T19:24:19Z"
+      networking.gke.io/lb-edge-extensions: ""
+      networking.gke.io/lb-route-extensions: projects/123456789012/locations/us-west1/lbRouteExtensions/gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-srbyer6e1xro
+      networking.gke.io/lb-traffic-extensions: projects/123456789012/locations/us-west1/lbTrafficExtensions/gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-li44zlif248z,
+        projects/123456789012/locations/us-west1/lbTrafficExtensions/gkegw1-pm19-gke-intelligent-inferen-trf-ext-giigl--10cm6fom81he
+      networking.gke.io/service-lb-policies: ""
+      networking.gke.io/ssl-certificates: ""
+      networking.gke.io/target-http-proxies: /projects/123456789012/regions/us-west1/targetHttpProxies/gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-t4w40ne3g3yp
+      networking.gke.io/target-https-proxies: ""
+      networking.gke.io/target-tcp-proxies: ""
+      networking.gke.io/url-maps: /projects/123456789012/regions/us-west1/urlMaps/gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-t4w40ne3g3yp
+      networking.gke.io/wasm-plugin-versions: ""
+      networking.gke.io/wasm-plugins: ""
+    creationTimestamp: "2026-10-27T19:21:48Z"
+    finalizers:
+    - gateway.finalizer.networking.gke.io
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-inference-gateway
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-inference-gateway
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793129059523647000"
+    uid: 9dd7a703-98f3-4478-a034-8494cb2f16f4
+  spec:
+    gatewayClassName: gke-l7-rilb
+    listeners:
+    - allowedRoutes:
+        namespaces:
+          from: Same
+      name: http
+      port: 80
+      protocol: HTTP
+  status:
+    addresses:
+    - type: IPAddress
+      value: 10.10.0.5
+    conditions:
+    - lastTransitionTime: "2026-10-27T19:22:26Z"
+      message: The OSS Gateway API has deprecated this condition, do not depend on
+        it.
+      observedGeneration: 1
+      reason: Scheduled
+      status: "True"
+      type: Scheduled
+    - lastTransitionTime: "2026-10-27T19:22:26Z"
+      message: ""
+      observedGeneration: 1
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    listeners:
+    - attachedRoutes: 1
+      conditions:
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      name: http
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-inference-route","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-inference-route","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"parentRefs":[{"group":"gateway.networking.k8s.io","kind":"Gateway","name":"giigl-inference-gateway"}],"rules":[{"backendRefs":[{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool","weight":1}],"matches":[{"headers":[{"name":"X-Gateway-Model-Name","type":"Exact","value":"Qwen/Qwen2.5-0.5B-Instruct"}],"path":{"type":"PathPrefix","value":"/v1"}},{"headers":[{"name":"X-Gateway-Model-Name","type":"Exact","value":"xsum-lora"}],"path":{"type":"PathPrefix","value":"/v1"}},{"headers":[{"name":"X-Gateway-Model-Name","type":"Exact","value":"receipt-extractor"}],"path":{"type":"PathPrefix","value":"/v1"}}]},{"backendRefs":[{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool","weight":1}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/v1","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/benchmark-no-armor/v1"}}]},{"backendRefs":[{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool","weight":1}],"matches":[{"path":{"type":"PathPrefix","value":"/v1"}}]}]}}
+    creationTimestamp: "2026-10-27T19:21:49Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-inference-route
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-inference-route
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793129059591887022"
+    uid: 7fc5fcc6-f60f-4283-99dc-15817d79f7e7
+  spec:
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: giigl-inference-gateway
+    rules:
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: giigl-qwen-pool
+        weight: 1
+      matches:
+      - headers:
+        - name: X-Gateway-Model-Name
+          type: Exact
+          value: Qwen/Qwen2.5-0.5B-Instruct
+        path:
+          type: PathPrefix
+          value: /v1
+      - headers:
+        - name: X-Gateway-Model-Name
+          type: Exact
+          value: xsum-lora
+        path:
+          type: PathPrefix
+          value: /v1
+      - headers:
+        - name: X-Gateway-Model-Name
+          type: Exact
+          value: receipt-extractor
+        path:
+          type: PathPrefix
+          value: /v1
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: giigl-qwen-pool
+        weight: 1
+      filters:
+      - type: URLRewrite
+        urlRewrite:
+          path:
+            replacePrefixMatch: /v1
+            type: ReplacePrefixMatch
+      matches:
+      - path:
+          type: PathPrefix
+          value: /benchmark-no-armor/v1
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: giigl-qwen-pool
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /v1
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      controllerName: networking.gke.io/gateway
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+- apiVersion: inference.networking.k8s.io/v1
+  kind: InferencePool
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.k8s.io/v1","kind":"InferencePool","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-qwen-pool-epp","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-qwen-pool","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"appProtocol":"http","endpointPickerRef":{"failureMode":"FailOpen","name":"giigl-qwen-pool-epp","port":{"number":9002}},"selector":{"matchLabels":{"giigl.io/inference-pool":"giigl-qwen-pool"}},"targetPorts":[{"number":8000}]}}
+    creationTimestamp: "2026-10-27T19:21:36Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-qwen-pool-epp
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-qwen-pool
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793128946827839002"
+    uid: 8e23aac1-6507-4cd3-9fbd-8cb70bfbd95c
+  spec:
+    appProtocol: http
+    endpointPickerRef:
+      failureMode: FailOpen
+      group: ""
+      kind: Service
+      name: giigl-qwen-pool-epp
+      port:
+        number: 9002
+    selector:
+      matchLabels:
+        giigl.io/inference-pool: giigl-qwen-pool
+    targetPorts:
+    - number: 8000
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+        namespace: gke-intelligent-inference-gateway-lab
+- apiVersion: inference.networking.x-k8s.io/v1alpha2
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.x-k8s.io/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"qwen-base-objective","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"poolRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"},"priority":10}}
+    creationTimestamp: "2026-10-27T19:21:44Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: qwen-base-objective
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793128904540495009"
+    uid: d5be32df-692d-41d0-a6a1-50fbb334d2dd
+  spec:
+    poolRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+    priority: 10
+- apiVersion: inference.networking.x-k8s.io/v1alpha2
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.x-k8s.io/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"receipt-extractor","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"poolRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"},"priority":20}}
+    creationTimestamp: "2026-10-27T19:21:45Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: receipt-extractor
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793128905816783002"
+    uid: b9c312f9-4390-4783-8261-d0645d0e4814
+  spec:
+    poolRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+    priority: 20
+- apiVersion: inference.networking.x-k8s.io/v1alpha2
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.x-k8s.io/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"xsum-lora","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"poolRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"},"priority":20}}
+    creationTimestamp: "2026-10-27T19:21:45Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: xsum-lora
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793128905176351005"
+    uid: b1168d6a-d7f0-4488-affb-e29acef2a64f
+  spec:
+    poolRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+    priority: 20
+- apiVersion: networking.gke.io/v1
+  kind: GCPTrafficExtension
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.gke.io/v1","kind":"GCPTrafficExtension","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-model-armor-extension","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-model-armor-extension","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"extensionChains":[{"extensions":[{"failOpen":false,"googleAPIServiceName":"modelarmor.us-west1.rep.googleapis.com","metadata":{"model_armor_settings":"[{\"model\":\"Qwen/Qwen2.5-0.5B-Instruct\",\"user_prompt_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\",\"model_response_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\"},{\"model\":\"xsum-lora\",\"user_prompt_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\",\"model_response_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\"},{\"model\":\"receipt-extractor\",\"user_prompt_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\",\"model_response_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\"}]"},"name":"giigl-model-armor-service","supportedEvents":["RequestHeaders","RequestBody","RequestTrailers","ResponseHeaders","ResponseBody","ResponseTrailers"],"timeout":"5s"}],"matchCondition":{"celExpressions":[{"celMatcher":"request.path.startsWith(\"/v1/\")"}]},"name":"giigl-model-armor-chain"}],"targetRefs":[{"group":"gateway.networking.k8s.io","kind":"Gateway","name":"giigl-inference-gateway"}]}}
+    creationTimestamp: "2026-10-27T19:21:51Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-model-armor-extension
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-model-armor-extension
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793129059668447021"
+    uid: 32f4d53f-5847-4b3a-bd37-6e02aaf3b61e
+  spec:
+    extensionChains:
+    - extensions:
+      - failOpen: false
+        googleAPIServiceName: modelarmor.us-west1.rep.googleapis.com
+        metadata:
+          model_armor_settings: '[{"model":"Qwen/Qwen2.5-0.5B-Instruct","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"},{"model":"xsum-lora","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"},{"model":"receipt-extractor","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"}]'
+        name: giigl-model-armor-service
+        supportedEvents:
+        - RequestHeaders
+        - RequestBody
+        - RequestTrailers
+        - ResponseHeaders
+        - ResponseBody
+        - ResponseTrailers
+        timeout: 5s
+      matchCondition:
+        celExpressions:
+        - celMatcher: request.path.startsWith("/v1/")
+      name: giigl-model-armor-chain
+    targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: giigl-inference-gateway
+  status:
+    ancestors:
+    - ancestorRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+        namespace: gke-intelligent-inference-gateway-lab
+      conditions:
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      controllerName: networking.gke.io/gateway
+- apiVersion: networking.gke.io/v1
+  kind: GCPRoutingExtension
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.gke.io/v1","kind":"GCPRoutingExtension","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-body-based-router","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-body-based-router","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"extensionChains":[{"extensions":[{"authority":"giigl-bbr.local","backendRef":{"group":"","kind":"Service","name":"giigl-body-based-router","port":9004},"name":"bbr-ext","requestBodySendMode":"FullDuplexStreamed","supportedEvents":["RequestHeaders","RequestBody","RequestTrailers"],"timeout":"2s"}],"name":"bbr-chain"}],"targetRefs":[{"group":"gateway.networking.k8s.io","kind":"Gateway","name":"giigl-inference-gateway"}]}}
+    creationTimestamp: "2026-10-27T19:21:41Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-body-based-router
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-body-based-router
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793129059736127007"
+    uid: da1081f6-18e7-4c4b-b5c1-994114b4fc46
+  spec:
+    extensionChains:
+    - extensions:
+      - authority: giigl-bbr.local
+        backendRef:
+          group: ""
+          kind: Service
+          name: giigl-body-based-router
+          port: 9004
+        name: bbr-ext
+        requestBodySendMode: FullDuplexStreamed
+        supportedEvents:
+        - RequestHeaders
+        - RequestBody
+        - RequestTrailers
+        timeout: 2s
+      name: bbr-chain
+    targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: giigl-inference-gateway
+  status:
+    ancestors:
+    - ancestorRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+        namespace: gke-intelligent-inference-gateway-lab
+      conditions:
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-10-27T19:22:26Z"
+        message: ""
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      controllerName: networking.gke.io/gateway
+- apiVersion: networking.gke.io/v1
+  kind: GCPBackendPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.gke.io/v1","kind":"GCPBackendPolicy","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-qwen-pool-epp","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-qwen-pool","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"default":{"logging":{"enabled":true},"timeoutSec":300},"targetRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"}}}
+    creationTimestamp: "2026-10-27T19:21:35Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-qwen-pool-epp
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-qwen-pool
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793128946452511013"
+    uid: 291fed5c-c5d6-46c9-93de-d2643abd95d6
+  spec:
+    default:
+      logging:
+        enabled: true
+      timeoutSec: 300
+    targetRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-27T19:22:26Z"
+      message: ""
+      reason: Attached
+      status: "True"
+      type: Attached
+- apiVersion: networking.gke.io/v1
+  kind: HealthCheckPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.gke.io/v1","kind":"HealthCheckPolicy","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-body-based-router","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-bbr-healthcheck","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"default":{"config":{"grpcHealthCheck":{"port":9005,"portSpecification":"USE_FIXED_PORT"},"type":"GRPC"},"logConfig":{"enabled":true}},"targetRef":{"group":"","kind":"Service","name":"giigl-body-based-router","namespace":"gke-intelligent-inference-gateway-lab"}}}
+    creationTimestamp: "2026-10-27T19:21:42Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-body-based-router
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-bbr-healthcheck
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793128946590799004"
+    uid: 0acfb845-1945-40cf-a340-1ceb5b6892fd
+  spec:
+    default:
+      config:
+        grpcHealthCheck:
+          port: 9005
+          portSpecification: USE_FIXED_PORT
+        type: GRPC
+      logConfig:
+        enabled: true
+    targetRef:
+      group: ""
+      kind: Service
+      name: giigl-body-based-router
+      namespace: gke-intelligent-inference-gateway-lab
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-27T19:22:26Z"
+      message: ""
+      reason: Attached
+      status: "True"
+      type: Attached
+- apiVersion: networking.gke.io/v1
+  kind: HealthCheckPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.gke.io/v1","kind":"HealthCheckPolicy","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-qwen-pool-epp","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-qwen-pool","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"default":{"checkIntervalSec":5,"config":{"httpHealthCheck":{"port":8000,"requestPath":"/health"},"type":"HTTP"},"timeoutSec":5},"targetRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"}}}
+    creationTimestamp: "2026-10-27T19:21:36Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-qwen-pool-epp
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-qwen-pool
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793128946525887013"
+    uid: a145fe0d-27af-46ee-9a61-f81932121e22
+  spec:
+    default:
+      checkIntervalSec: 5
+      config:
+        httpHealthCheck:
+          port: 8000
+          requestPath: /health
+        type: HTTP
+      timeoutSec: 5
+    targetRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+  status:
+    conditions:
+    - lastTransitionTime: "2026-10-27T19:22:26Z"
+      message: ""
+      reason: Attached
+      status: "True"
+      type: Attached
+kind: List
+metadata:
+  resourceVersion: ""

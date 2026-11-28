@@ -1,0 +1,536 @@
+{
+  "affinity_matrix": [
+    {
+      "endpoint_id": "pod-a",
+      "pod_name": "giigl-vllm-a-745654f49d-gfmfv",
+      "scores": {
+        "Qwen/Qwen2.5-0.5B-Instruct": 0.8,
+        "receipt-extractor": 0.8,
+        "xsum-lora": 0.8
+      },
+      "notes": {
+        "Qwen/Qwen2.5-0.5B-Instruct": "pod has free active LoRA slot below max_lora (score 0.8)",
+        "receipt-extractor": "pod has free active LoRA slot below max_lora (score 0.8)",
+        "xsum-lora": "pod has free active LoRA slot below max_lora (score 0.8)"
+      },
+      "provenance": "derived"
+    },
+    {
+      "endpoint_id": "pod-b",
+      "pod_name": "giigl-vllm-b-df98b66d8-szcwc",
+      "scores": {
+        "Qwen/Qwen2.5-0.5B-Instruct": 0.8,
+        "receipt-extractor": 0.8,
+        "xsum-lora": 0.8
+      },
+      "notes": {
+        "Qwen/Qwen2.5-0.5B-Instruct": "pod has free active LoRA slot below max_lora (score 0.8)",
+        "receipt-extractor": "pod has free active LoRA slot below max_lora (score 0.8)",
+        "xsum-lora": "pod has free active LoRA slot below max_lora (score 0.8)"
+      },
+      "provenance": "derived"
+    }
+  ],
+  "cluster": {
+    "in_cluster": true,
+    "namespace": "gke-intelligent-inference-gateway-lab",
+    "gateway_vip": "10.10.0.5",
+    "provenance": "observed",
+    "checked_at": "2026-10-27T15:30:18Z",
+    "resources": [
+      {
+        "kind": "Gateway",
+        "name": "giigl-inference-gateway",
+        "api_version": "gateway.networking.k8s.io/v1",
+        "address": "10.10.0.5",
+        "conditions": [
+          {
+            "type": "Scheduled",
+            "status": "True",
+            "reason": "Scheduled",
+            "message": "The OSS Gateway API has deprecated this condition, do not depend on it."
+          },
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          },
+          {
+            "type": "Programmed",
+            "status": "True",
+            "reason": "Programmed",
+            "message": ""
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "Ready",
+            "message": "The OSS Gateway API has altered the \"Ready\" condition semantics and reserved it for future use.  GKE Gateway will stop emitting it in a future update, use \"Programmed\" instead."
+          },
+          {
+            "type": "networking.gke.io/GatewayHealthy",
+            "status": "True",
+            "reason": "Healthy",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      },
+      {
+        "kind": "HTTPRoute",
+        "name": "giigl-inference-route",
+        "api_version": "gateway.networking.k8s.io/v1",
+        "conditions": [
+          {
+            "type": "ResolvedRefs",
+            "status": "True",
+            "reason": "ResolvedRefs",
+            "message": ""
+          },
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          },
+          {
+            "type": "Reconciled",
+            "status": "True",
+            "reason": "ReconciliationSucceeded",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      },
+      {
+        "kind": "InferencePool",
+        "name": "giigl-qwen-pool",
+        "api_version": "inference.networking.k8s.io/v1",
+        "conditions": [
+          {
+            "type": "ResolvedRefs",
+            "status": "True",
+            "reason": "ResolvedRefs",
+            "message": ""
+          },
+          {
+            "type": "Accepted",
+            "status": "True",
+            "reason": "Accepted",
+            "message": ""
+          }
+        ],
+        "provenance": "observed"
+      },
+      {
+        "kind": "GCPTrafficExtension",
+        "name": "giigl-model-armor-extension",
+        "api_version": "networking.gke.io/v1",
+        "conditions": [],
+        "provenance": "observed"
+      },
+      {
+        "kind": "GCPRoutingExtension",
+        "name": "giigl-body-based-router",
+        "api_version": "networking.gke.io/v1",
+        "conditions": [],
+        "provenance": "observed"
+      }
+    ],
+    "pods": [
+      {
+        "pod_name": "giigl-body-based-router-575674dc4d-wrzms",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.19",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-observer-api-84845dd9f6-lbxh8",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.20",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-qwen-pool-epp-5cf48bb7c7-gdrx4",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.18",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-vllm-a-745654f49d-gfmfv",
+        "endpoint_id": "pod-a",
+        "pod_ip": "10.20.0.16",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-vllm-b-df98b66d8-szcwc",
+        "endpoint_id": "pod-b",
+        "pod_ip": "10.20.0.17",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "giigl-web-7c6b49d778-w5rrl",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.21",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "jaeger-67689dcb59-7pcpf",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.15",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "otel-collector-7bd9b46464-f5hbw",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.14",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "pod_name": "prometheus-5f569886b4-nw4mz",
+        "endpoint_id": "",
+        "pod_ip": "10.20.0.13",
+        "node_name": "gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl",
+        "phase": "Running",
+        "ready": true
+      }
+    ],
+    "recent_epp_logs": [
+      {
+        "timestamp": "2026-10-27T15:30:13.741944275Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:13.741944275Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:13.826082828Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:13.826082828Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":234,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:13.907964673Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:13.907964673Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:13.990581143Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:13.990581143Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":234,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.071621046Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.071621046Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":233,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.15681154Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.15681154Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.239750776Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.239750776Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.327361484Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.327361484Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":230,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.409543816Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.409543816Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":231,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.492300966Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.492300966Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":234,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.574131608Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.574131608Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.65585837Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.65585837Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.737169173Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.737169173Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.820390938Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.820390938Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":237,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.903146285Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.903146285Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":232,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:14.987621017Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:14.987621017Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":230,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.068592863Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.068592863Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":230,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.149564688Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.149564688Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":230,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.2310796Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.2310796Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":230,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.318692596Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.318692596Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":231,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.401010933Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.401010933Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":256,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.401090015Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.401090015Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":257,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.401139802Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.401139802Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":14,\"endOfStream\":false,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.401261724Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "HandleResponseBody is triggered",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.401261724Z\",\"caller\":\"handlers/response.go:55\",\"body\":\"HandleResponseBody is triggered\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"len(responseBytes)\":0,\"endOfStream\":true,\"severity_number\":5}"
+      },
+      {
+        "timestamp": "2026-10-27T15:30:15.401310829Z",
+        "severity": "DEBUG",
+        "logger": "",
+        "body": "EPP sent response body back to proxy",
+        "raw_json": "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-10-27T15:30:15.401310829Z\",\"caller\":\"handlers/server.go:905\",\"body\":\"EPP sent response body back to proxy\",\"service.name\":\"giigl-epp\",\"x-request-id\":\"req-12949b30cb085097\",\"eppRequestID\":\"e25ebc6c-fa9e-4b7e-9f38-1f19108e9786\",\"trace_id\":\"77e67bf4503bcedae356590806a1eed4\",\"span_id\":\"cae074c3b725ba25\",\"severity_number\":5}"
+      }
+    ]
+  },
+  "epp": {
+    "reachable": true,
+    "provenance": "aggregate",
+    "scraped_at": "2026-10-27T15:30:18Z",
+    "ready_endpoints": null,
+    "total_decisions": 21,
+    "raw_metric_samples": {
+      "llm_d_epp_average_kv_cache_utilization": 0,
+      "llm_d_epp_average_queue_size": 0,
+      "llm_d_epp_average_running_requests": 0.5,
+      "llm_d_epp_extproc_stream_duration_seconds_bucket": 85,
+      "llm_d_epp_extproc_stream_duration_seconds_count": 12,
+      "llm_d_epp_extproc_stream_duration_seconds_sum": 187.46392404000002,
+      "llm_d_epp_extproc_streams_inflight": 0,
+      "llm_d_epp_extproc_streams_total": 12,
+      "llm_d_epp_info": 1,
+      "llm_d_epp_per_endpoint_queue_size": 0,
+      "llm_d_epp_plugin_duration_seconds_bucket": 7248,
+      "llm_d_epp_plugin_duration_seconds_count": 659,
+      "llm_d_epp_plugin_duration_seconds_sum": 0.005089578000000003,
+      "llm_d_epp_prefix_best_available_cached_tokens_bucket": 197,
+      "llm_d_epp_prefix_best_available_cached_tokens_count": 12,
+      "llm_d_epp_prefix_best_available_cached_tokens_sum": 722,
+      "llm_d_epp_prefix_best_predicted_cached_tokens_bucket": 197,
+      "llm_d_epp_prefix_best_predicted_cached_tokens_count": 12,
+      "llm_d_epp_prefix_best_predicted_cached_tokens_sum": 722,
+      "llm_d_epp_prefix_indexer_hit_bytes_bucket": 128,
+      "llm_d_epp_prefix_indexer_hit_bytes_count": 12,
+      "llm_d_epp_prefix_indexer_hit_bytes_sum": 4096,
+      "llm_d_epp_prefix_indexer_hit_ratio_bucket": 54,
+      "llm_d_epp_prefix_indexer_hit_ratio_count": 12,
+      "llm_d_epp_prefix_indexer_hit_ratio_sum": 9,
+      "llm_d_epp_prefix_indexer_size": 5,
+      "llm_d_epp_prefix_predicted_cached_tokens_bucket": 197,
+      "llm_d_epp_prefix_predicted_cached_tokens_count": 12,
+      "llm_d_epp_prefix_predicted_cached_tokens_sum": 722,
+      "llm_d_epp_prefix_prompt_tokens_bucket": 183,
+      "llm_d_epp_prefix_prompt_tokens_count": 12,
+      "llm_d_epp_prefix_prompt_tokens_sum": 951,
+      "llm_d_epp_ready_endpoints": 2,
+      "llm_d_epp_request_duration_seconds_bucket": 221,
+      "llm_d_epp_request_duration_seconds_count": 10,
+      "llm_d_epp_request_duration_seconds_sum": 67.680931659,
+      "llm_d_epp_request_input_tokens_bucket": 152,
+      "llm_d_epp_request_input_tokens_count": 10,
+      "llm_d_epp_request_input_tokens_sum": 948,
+      "llm_d_epp_request_ntpot_seconds_bucket": 77,
+      "llm_d_epp_request_ntpot_seconds_count": 10,
+      "llm_d_epp_request_ntpot_seconds_sum": 1.269461558982579,
+      "llm_d_epp_request_output_tokens_bucket": 93,
+      "llm_d_epp_request_output_tokens_count": 10,
+      "llm_d_epp_request_output_tokens_sum": 471,
+      "llm_d_epp_request_processing_duration_seconds_bucket": 191,
+      "llm_d_epp_request_processing_duration_seconds_count": 12,
+      "llm_d_epp_request_processing_duration_seconds_sum": 0.010593756,
+      "llm_d_epp_request_running": 0,
+      "llm_d_epp_request_size_bytes_bucket": 272,
+      "llm_d_epp_request_size_bytes_count": 12,
+      "llm_d_epp_request_size_bytes_sum": 5921,
+      "llm_d_epp_request_streaming_itl_seconds_bucket": 4560,
+      "llm_d_epp_request_streaming_itl_seconds_count": 483,
+      "llm_d_epp_request_streaming_itl_seconds_sum": 45.60207340400002,
+      "llm_d_epp_request_streaming_tpot_seconds_bucket": 120,
+      "llm_d_epp_request_streaming_tpot_seconds_count": 10,
+      "llm_d_epp_request_streaming_tpot_seconds_sum": 0.9283977238993582,
+      "llm_d_epp_request_total": 12,
+      "llm_d_epp_request_ttft_seconds_bucket": 191,
+      "llm_d_epp_request_ttft_seconds_count": 10,
+      "llm_d_epp_request_ttft_seconds_sum": 22.078469688000006,
+      "llm_d_epp_response_processing_duration_seconds_bucket": 144,
+      "llm_d_epp_response_processing_duration_seconds_count": 12,
+      "llm_d_epp_response_processing_duration_seconds_sum": 0.036880469,
+      "llm_d_epp_response_size_bytes_bucket": 43,
+      "llm_d_epp_response_size_bytes_count": 10,
+      "llm_d_epp_response_size_bytes_sum": 115491,
+      "llm_d_epp_scheduler_attempts_total": 12,
+      "llm_d_epp_scheduler_e2e_duration_seconds_bucket": 133,
+      "llm_d_epp_scheduler_e2e_duration_seconds_count": 12,
+      "llm_d_epp_scheduler_e2e_duration_seconds_sum": 0.0067324030000000005,
+      "llm_d_epp_std_dev_kv_cache_utilization": 0,
+      "llm_d_epp_std_dev_queue_size": 0,
+      "llm_d_epp_std_dev_running_requests": 0.71
+    }
+  },
+  "mock_mode": false,
+  "provenance": "aggregate",
+  "scraped_at": "2026-10-27T15:30:18Z",
+  "vllm_pods": [
+    {
+      "endpoint_id": "pod-a",
+      "pod_name": "giigl-vllm-a-745654f49d-gfmfv",
+      "target_url": "http://giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+      "reachable": true,
+      "provenance": "aggregate",
+      "scraped_at": "2026-10-27T15:30:18Z",
+      "registered_models": [
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "xsum-lora",
+        "receipt-extractor"
+      ],
+      "models_provenance": "observed",
+      "requests_running": 0,
+      "requests_waiting": 0,
+      "kv_cache_usage_perc": 0,
+      "request_success_total": 7,
+      "lora_requests_info": {
+        "metric_present": true,
+        "provenance": "aggregate",
+        "max_lora": 1,
+        "running_lora_adapters": [],
+        "waiting_lora_adapters": [],
+        "last_updated_unix": 1793115015.4009986,
+        "raw_series_count": 2
+      }
+    },
+    {
+      "endpoint_id": "pod-b",
+      "pod_name": "giigl-vllm-b-df98b66d8-szcwc",
+      "target_url": "http://giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+      "reachable": true,
+      "provenance": "aggregate",
+      "scraped_at": "2026-10-27T15:30:18Z",
+      "registered_models": [
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "xsum-lora",
+        "receipt-extractor"
+      ],
+      "models_provenance": "observed",
+      "requests_running": 0,
+      "requests_waiting": 0,
+      "kv_cache_usage_perc": 0,
+      "request_success_total": 3,
+      "lora_requests_info": {
+        "metric_present": true,
+        "provenance": "aggregate",
+        "max_lora": 1,
+        "running_lora_adapters": [],
+        "waiting_lora_adapters": [],
+        "last_updated_unix": 1793115010.3302982,
+        "raw_series_count": 2
+      }
+    }
+  ]
+}

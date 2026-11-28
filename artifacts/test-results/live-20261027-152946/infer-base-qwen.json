@@ -1,0 +1,139 @@
+{
+  "request_id": "req-28638b430fa5fa86",
+  "correlation_id": "req-28638b430fa5fa86",
+  "trace_id": "03402b92fcd2e535cad56456b28b1cb1",
+  "span_id": "2e3abcab9950ffaa",
+  "traceparent": "00-03402b92fcd2e535cad56456b28b1cb1-2e3abcab9950ffaa-01",
+  "timestamp": "2026-10-27T15:29:54.13726059Z",
+  "status": "completed",
+  "http_status": 200,
+  "prompt_hash": "e77088352830eca7009c582a",
+  "prompt_length": 135,
+  "completion_text": "GKE Inference Gateway uses a separate pool routing algorithm for body-based requests, while EPP pods use endpoint picker scheduling to prioritize requests based on their location within the cluster. This approach allows for more efficient resource allocation and improved performance for specific",
+  "provenance": "observed",
+  "routing": {
+    "application_task_id": "general_chat",
+    "mapped_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "is_lora_adapter": false,
+    "adapter_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "bbr_header_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "gateway_name": "giigl-inference-gateway",
+    "gateway_route_path": "/v1/chat/completions",
+    "target_inference_pool": "giigl-qwen-pool",
+    "selected_pod": "giigl-vllm-a-745654f49d-gfmfv",
+    "selected_endpoint": "10.20.0.16:8000",
+    "selected_endpoint_id": "pod-a",
+    "endpoint_provenance": "observed",
+    "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+    "candidate_lora_scores": {
+      "pod-a": 0.8,
+      "pod-b": 0.8
+    },
+    "candidate_scores_provenance": "derived",
+    "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+  },
+  "security": {
+    "protected": true,
+    "security_mode": "model_armor_enforced",
+    "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+    "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+    "input_outcome": "allowed",
+    "output_outcome": "allowed",
+    "overall_outcome": "allowed",
+    "backend_invoked": true,
+    "backend_delta_count": 1,
+    "http_status": 200,
+    "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+    "provenance": "observed"
+  },
+  "timings": {
+    "upstream_headers_ms": {
+      "value": 247.093,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "ttft_ms": {
+      "value": 247.169,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "total_duration_ms": {
+      "value": 2687.85,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "mean_itl_ms": {
+      "value": 51.92,
+      "unit": "ms",
+      "provenance": "derived"
+    },
+    "p95_itl_ms": {
+      "value": 56.57,
+      "unit": "ms",
+      "provenance": "derived"
+    },
+    "decode_tokens_per_sec": {
+      "value": 19.256920507022425,
+      "unit": "tok/s",
+      "provenance": "derived"
+    },
+    "e2e_tokens_per_sec": {
+      "value": 17.85813940510073,
+      "unit": "tok/s",
+      "provenance": "derived"
+    },
+    "output_tokens": 48,
+    "prompt_tokens": 49,
+    "itl_samples_ms": [
+      51.569,
+      50.17,
+      53.583,
+      53.794,
+      47.717,
+      50.029,
+      49.549,
+      53.656,
+      73.584,
+      61.494,
+      51.029,
+      49.398,
+      49.658,
+      50.266,
+      49.5,
+      50.009,
+      52.971,
+      50.357,
+      52.791,
+      49.829,
+      50.39,
+      49.289,
+      56.568,
+      56.405,
+      56.487,
+      51.907,
+      54.061,
+      47.592,
+      50.887,
+      49.167,
+      50.593,
+      48.572,
+      50.072,
+      51.494,
+      49.634,
+      54.149,
+      52.63,
+      49.06,
+      50.318,
+      49.922,
+      52.822,
+      52.082,
+      50.823,
+      51.232,
+      49.362,
+      52.114,
+      51.628
+    ]
+  }
+}

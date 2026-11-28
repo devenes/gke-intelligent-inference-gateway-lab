@@ -1,0 +1,85 @@
+=== Phase 13 Live GCP & K8s Operational/Security/Cost Audit (2026-10-27T19:47:10Z) ===
+--- GKE Clusters ---
+NAME           LOCATION    MASTER_VERSION      MASTER_IP      MACHINE_TYPE   NODE_VERSION        NUM_NODES  STATUS   STACK_TYPE
+giigl-cluster  us-west1-a  1.36.4-gke.2046003  34.105.113.47  c3-standard-8  1.36.4-gke.2046003  1          RUNNING  IPV4
+--- Compute Instances ---
+NAME                                            ZONE        MACHINE_TYPE   PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
+gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj  us-west1-a  c3-standard-8               10.10.0.4    136.86.204.218  RUNNING
+--- Compute Disks ---
+NAME                                            LOCATION    LOCATION_SCOPE  SIZE_GB  TYPE         STATUS
+gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj  us-west1-a  zone            100      pd-balanced  READY
+--- Forwarding Rules (Load Balancers) ---
+NAME                                                             REGION    IP_ADDRESS  IP_PROTOCOL  TARGET
+gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-1ejva49bj609  us-west1  10.10.0.5   TCP          us-west1/targetHttpProxies/gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-t4w40ne3g3yp
+--- Reserved Addresses ---
+NAME                                                             ADDRESS/RANGE  TYPE      PURPOSE                  NETWORK  REGION    SUBNET              STATUS
+gkegw1-pm19-gke-intelligent-inferen-giigl-inferenc-j47ok8uihj2j  10.10.0.5      INTERNAL  SHARED_LOADBALANCER_VIP           us-west1  giigl-nodes-subnet  IN_USE
+nat-auto-ip-35418099-4-1793128385779284                          136.87.3.61    EXTERNAL  NAT_AUTO                          us-west1                      IN_USE
+--- VPC Networks & Subnets ---
+NAME       SUBNET_MODE  BGP_ROUTING_MODE  IPV4_RANGE  GATEWAY_IPV4  INTERNAL_IPV6_RANGE
+default    AUTO         REGIONAL
+giigl-vpc  CUSTOM       REGIONAL
+NAME                REGION    NETWORK    RANGE         STACK_TYPE  IPV6_ACCESS_TYPE  INTERNAL_IPV6_PREFIX  EXTERNAL_IPV6_PREFIX  UTILIZATION_DETAILS
+giigl-nodes-subnet  us-west1  giigl-vpc  10.10.0.0/24  IPV4_ONLY
+giigl-proxy-only    us-west1  giigl-vpc  10.10.1.0/24
+--- Cloud Routers ---
+NAME          REGION    NETWORK
+giigl-router  us-west1  giigl-vpc
+--- Artifact Registry Repositories & Images ---
+                                                                                                                                                   ARTIFACT_REGISTRY
+REPOSITORY  FORMAT  MODE                 DESCRIPTION                                                  LOCATION  LABELS                                                                                                                          ENCRYPTION          CREATE_TIME          UPDATE_TIME          SIZE (MB)
+giigl-repo  DOCKER  STANDARD_REPOSITORY  Docker repository for GKE Intelligent Inference Gateway Lab  us-west1  environment=lab,goog-terraform-provisioned=true,managed-by=terraform,project=gke-intelligent-inference-gateway-lab,stack=giigl  Google-managed key  2026-10-27T22:06:48  2026-10-27T22:32:57  35.562
+IMAGE                                                            DIGEST                                                                   TAGS    CREATE_TIME          UPDATE_TIME          SIZE
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api  sha256:04e829af142d1a9377d161f2d2b9549f48d9af9e1b8630ce88355769578816ae          2026-10-27T22:20:28  2026-10-27T22:32:57  None
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api  sha256:31027dff18459231821e607f365dadd5568f5f1d2689ed4c0b2a7b1d6d1b8202          2026-10-27T22:32:57  2026-10-27T22:32:57  1804
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api  sha256:53f0e167572f26eeccb16de1b91aeb1e5bd9b41c35ecce36122ada466c49fab8          2026-10-27T22:20:27  2026-10-27T22:20:27  1804
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api  sha256:9026338d97bce60b86138a35241e69eef986ac86c03186a39a2fd8326f3322bd          2026-10-27T22:20:26  2026-10-27T22:20:26  10038732
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api  sha256:c12095343cf14184d1b458f9b0768ee52039c6e9e947438265ff913cf1d237bd          2026-10-27T22:32:55  2026-10-27T22:32:55  10039239
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api  sha256:d82bc240f36622935a45f966cf927db61195c60ecbd23d8ccd4cce8c0d562dab  v0.1.0  2026-10-27T22:32:57  2026-10-27T22:32:57  None
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web           sha256:61837dd9d09e6195a1eade4bf7ccfd654241b518331cad014c09c8bfbe5b52ac          2026-10-27T22:21:00  2026-10-27T22:21:00  1824
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web           sha256:d80be1d8044db1984ef2c745e93868a29935e066253b0763d80b9c4c17317f46  v0.1.0  2026-10-27T22:21:01  2026-10-27T22:21:01  None
+us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web           sha256:ea0749fc9c743dce013652a54f5af975e023b0727cd8d2f2ca041777cdbe0a12          2026-10-27T22:20:58  2026-10-27T22:20:58  21066075
+--- Kubernetes Pods, Services, Gateway ---
+NAME                                           READY   STATUS    RESTARTS   AGE   IP           NODE                                             NOMINATED NODE   READINESS GATES
+pod/giigl-body-based-router-575674dc4d-w7p2l   1/1     Running   0          25m   10.20.0.19   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-observer-api-5f458b5bc9-pv89q        1/1     Running   0          14m   10.20.0.22   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-qwen-pool-epp-5cf48bb7c7-8tjqp       1/1     Running   0          25m   10.20.0.18   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-vllm-a-6bcf4b4d89-vz88c              1/1     Running   0          26m   10.20.0.16   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-vllm-b-6fd8776fc5-mpj25              1/1     Running   0          26m   10.20.0.17   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-web-7c6b49d778-wst59                 1/1     Running   0          25m   10.20.0.21   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/jaeger-67689dcb59-twqqh                    1/1     Running   0          26m   10.20.0.15   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/otel-collector-7bd9b46464-wbl2p            1/1     Running   0          26m   10.20.0.14   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/prometheus-5f569886b4-wt7xd                1/1     Running   0          26m   10.20.0.13   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+
+NAME                                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)                       AGE   SELECTOR
+service/giigl-body-based-router        ClusterIP   10.30.7.44     <none>        9004/TCP,9005/TCP             25m   app=giigl-body-based-router
+service/giigl-observer-api             ClusterIP   10.30.6.229    <none>        8080/TCP                      25m   app=giigl-observer-api
+service/giigl-qwen-pool-epp            ClusterIP   10.30.6.54     <none>        9002/TCP,9003/TCP,9090/TCP    25m   app.kubernetes.io/name=giigl-qwen-pool-epp
+service/giigl-qwen-pool-ips-1c20ed3c   ClusterIP   None           <none>        54321/TCP                     25m   giigl.io/inference-pool=giigl-qwen-pool
+service/giigl-vllm-a                   ClusterIP   10.30.7.13     <none>        8000/TCP                      26m   app=giigl-vllm-a
+service/giigl-vllm-b                   ClusterIP   10.30.14.18    <none>        8000/TCP                      26m   app=giigl-vllm-b
+service/giigl-vllm-headless            ClusterIP   None           <none>        8000/TCP                      26m   giigl.io/inference-pool=giigl-qwen-pool
+service/giigl-web                      ClusterIP   10.30.1.56     <none>        8080/TCP                      25m   app=giigl-web
+service/jaeger                         ClusterIP   10.30.11.211   <none>        4317/TCP,4318/TCP,16686/TCP   26m   app=jaeger
+service/otel-collector                 ClusterIP   10.30.5.71     <none>        4317/TCP,4318/TCP             26m   app=otel-collector
+service/prometheus                     ClusterIP   10.30.15.137   <none>        9090/TCP                      26m   app=prometheus
+
+NAME                                                        CLASS         ADDRESS     PROGRAMMED   AGE
+gateway.gateway.networking.k8s.io/giigl-inference-gateway   gke-l7-rilb   10.10.0.5   True         25m
+
+NAME                                                        HOSTNAMES   AGE
+httproute.gateway.networking.k8s.io/giigl-inference-route               25m
+
+NAME                                                        AGE
+inferencepool.inference.networking.k8s.io/giigl-qwen-pool   25m
+
+NAME                                                                   INFERENCE POOL    PRIORITY   AGE
+inferenceobjective.inference.networking.x-k8s.io/qwen-base-objective   giigl-qwen-pool   10         25m
+inferenceobjective.inference.networking.x-k8s.io/receipt-extractor     giigl-qwen-pool   20         25m
+inferenceobjective.inference.networking.x-k8s.io/xsum-lora             giigl-qwen-pool   20         25m
+
+NAME                                                                AGE
+gcptrafficextension.networking.gke.io/giigl-model-armor-extension   25m
+
+NAME                                                            AGE
+gcproutingextension.networking.gke.io/giigl-body-based-router   25m

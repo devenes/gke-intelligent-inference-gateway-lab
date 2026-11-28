@@ -1,0 +1,32 @@
+apiVersion: networking.gke.io/v1
+kind: GCPTrafficExtension
+metadata:
+  name: giigl-model-armor-extension
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-model-armor-extension
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  targetRefs:
+    - group: "gateway.networking.k8s.io"
+      kind: Gateway
+      name: giigl-inference-gateway
+  extensionChains:
+    - name: giigl-model-armor-chain
+      matchCondition:
+        celExpressions:
+          - celMatcher: request.path.startsWith("/v1/")
+      extensions:
+        - name: giigl-model-armor-service
+          supportedEvents:
+            - RequestHeaders
+            - RequestBody
+            - RequestTrailers
+            - ResponseHeaders
+            - ResponseBody
+            - ResponseTrailers
+          timeout: 5s
+          failOpen: false
+          googleAPIServiceName: "modelarmor.us-west1.rep.googleapis.com"
+          metadata:
+            model_armor_settings: '[{"model":"Qwen/Qwen2.5-0.5B-Instruct","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"},{"model":"xsum-lora","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"},{"model":"receipt-extractor","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"}]'

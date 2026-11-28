@@ -1,0 +1,69 @@
+=== AUDIT TIMESTAMP ===
+2026-10-27T20:04:30Z
+
+=== GCP PROJECT & ACTIVE IDENTITY ===
+your-gcp-project-id
+     Credentialed Accounts
+ACTIVE  ACCOUNT
+*       user@example.com
+
+=== GKE CLUSTER STATUS ===
+addonsConfig:
+  dnsCacheConfig:
+    enabled: true
+  gcePersistentDiskCsiDriverConfig:
+    enabled: true
+  gcpFilestoreCsiDriverConfig:
+    enabled: true
+  horizontalPodAutoscaling: {}
+  httpLoadBalancing: {}
+  kubernetesDashboard:
+    disabled: true
+  networkPolicyConfig:
+    disabled: true
+  nodeReadinessConfig: {}
+currentMasterVersion: 1.36.4-gke.2046003
+currentNodeCount: 1
+currentNodeVersion: 1.36.4-gke.2046003
+endpoint: 34.105.113.47
+location: us-west1-a
+name: giigl-cluster
+networkConfig:
+  defaultSnatStatus: {}
+  gatewayApiConfig:
+    channel: CHANNEL_STANDARD
+  network: projects/your-gcp-project-id/global/networks/giigl-vpc
+  serviceExternalIpsConfig: {}
+  subnetwork: projects/your-gcp-project-id/regions/us-west1/subnetworks/giigl-nodes-subnet
+releaseChannel:
+  channel: REGULAR
+status: RUNNING
+workloadIdentityConfig:
+  workloadPool: your-gcp-project-id.svc.id.goog
+
+=== GKE NODE POOL & CPU-ONLY CONFIGURATION ===
+config:
+  diskSizeGb: 100
+  diskType: pd-balanced
+  machineType: c3-standard-8
+  serviceAccount: giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com
+initialNodeCount: 1
+name: giigl-cpu-pool
+status: RUNNING
+version: 1.36.4-gke.2046003
+
+=== KUBERNETES NODES ===
+NAME                                             STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   Ready    <none>   51m   v1.36.4-gke.2046003   10.10.0.4     136.86.204.218   Container-Optimized OS from Google   6.12.105+ (amd64)   containerd://2.2.7
+
+=== KUBERNETES PODS (READINESS & RESTART COUNTS) ===
+NAME                                       READY   STATUS    RESTARTS   AGE   IP           NODE                                             NOMINATED NODE   READINESS GATES
+giigl-body-based-router-575674dc4d-w7p2l   1/1     Running   0          42m   10.20.0.19   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+giigl-observer-api-5f458b5bc9-pv89q        1/1     Running   0          31m   10.20.0.22   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+giigl-qwen-pool-epp-5cf48bb7c7-8tjqp       1/1     Running   0          43m   10.20.0.18   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+giigl-vllm-a-6bcf4b4d89-vz88c              1/1     Running   0          43m   10.20.0.16   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+giigl-vllm-b-6fd8776fc5-mpj25              1/1     Running   0          43m   10.20.0.17   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+giigl-web-7c6b49d778-wst59                 1/1     Running   0          42m   10.20.0.21   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+jaeger-67689dcb59-twqqh                    1/1     Running   0          43m   10.20.0.15   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+otel-collector-7bd9b46464-wbl2p            1/1     Running   0          43m   10.20.0.14   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+prometheus-5f569886b4-wt7xd                1/1     Running   0          43m   10.20.0.13   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>

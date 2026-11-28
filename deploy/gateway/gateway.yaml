@@ -1,0 +1,17 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: giigl-inference-gateway
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-inference-gateway
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  gatewayClassName: gke-l7-rilb
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same

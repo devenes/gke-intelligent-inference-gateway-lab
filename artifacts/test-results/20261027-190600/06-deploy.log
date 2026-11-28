@@ -1,0 +1,111 @@
+=== 1. Installing Gateway API Inference Extension CRDs (v1.5.0) ===
+customresourcedefinition.apiextensions.k8s.io/inferencemodelrewrites.inference.networking.x-k8s.io created
+customresourcedefinition.apiextensions.k8s.io/inferenceobjectives.inference.networking.x-k8s.io created
+customresourcedefinition.apiextensions.k8s.io/inferencepoolimports.inference.networking.x-k8s.io created
+Warning: resource customresourcedefinitions/inferencepools.inference.networking.k8s.io is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+customresourcedefinition.apiextensions.k8s.io/inferencepools.inference.networking.k8s.io configured
+=== 2. Applying Namespace & Observability Stack ===
+namespace/gke-intelligent-inference-gateway-lab created
+configmap/prometheus-config created
+deployment.apps/prometheus created
+service/prometheus created
+configmap/otel-collector-config created
+deployment.apps/otel-collector created
+service/otel-collector created
+deployment.apps/jaeger created
+service/jaeger created
+networkpolicy.networking.k8s.io/giigl-vllm-internal-only created
+=== 3. Applying vLLM CPU Pods & Adapter ConfigMaps ===
+configmap/giigl-qwen-adapters created
+deployment.apps/giigl-vllm-a created
+service/giigl-vllm-a created
+service/giigl-vllm-headless created
+deployment.apps/giigl-vllm-b created
+service/giigl-vllm-b created
+=== 4. Applying llm-d InferencePool, EPP, Body-Based Router, & InferenceObjectives ===
+clusterrole.rbac.authorization.k8s.io/giigl-epp-metrics-reader created
+clusterrolebinding.rbac.authorization.k8s.io/giigl-epp-metrics-reader created
+serviceaccount/giigl-qwen-pool-epp created
+role.rbac.authorization.k8s.io/giigl-qwen-pool-epp created
+rolebinding.rbac.authorization.k8s.io/giigl-qwen-pool-epp created
+configmap/giigl-qwen-pool-epp created
+service/giigl-qwen-pool-epp created
+deployment.apps/giigl-qwen-pool-epp created
+gcpbackendpolicy.networking.gke.io/giigl-qwen-pool created
+healthcheckpolicy.networking.gke.io/giigl-qwen-pool created
+inferencepool.inference.networking.k8s.io/giigl-qwen-pool created
+serviceaccount/giigl-body-based-router created
+role.rbac.authorization.k8s.io/giigl-body-based-router-configmap-reader created
+rolebinding.rbac.authorization.k8s.io/giigl-body-based-router-configmap-reader created
+service/giigl-body-based-router created
+deployment.apps/giigl-body-based-router created
+gcproutingextension.networking.gke.io/giigl-body-based-router created
+healthcheckpolicy.networking.gke.io/giigl-bbr-healthcheck created
+inferenceobjective.inference.networking.x-k8s.io/qwen-base-objective created
+inferenceobjective.inference.networking.x-k8s.io/xsum-lora created
+inferenceobjective.inference.networking.x-k8s.io/receipt-extractor created
+=== 5. Applying GKE Inference Gateway, HTTPRoute, & Model Armor GCPTrafficExtension ===
+gateway.gateway.networking.k8s.io/giigl-inference-gateway created
+httproute.gateway.networking.k8s.io/giigl-inference-route created
+gcptrafficextension.networking.gke.io/giigl-model-armor-extension created
+=== 6. Applying Observer API & Web UI ===
+serviceaccount/giigl-observer-api created
+role.rbac.authorization.k8s.io/giigl-observer-api-reader created
+rolebinding.rbac.authorization.k8s.io/giigl-observer-api-reader created
+deployment.apps/giigl-observer-api created
+service/giigl-observer-api created
+deployment.apps/giigl-web created
+service/giigl-web created
+=== 7. Waiting for Core Deployments to Become Available ===
+deployment "prometheus" successfully rolled out
+deployment "otel-collector" successfully rolled out
+deployment "jaeger" successfully rolled out
+deployment "giigl-qwen-pool-epp" successfully rolled out
+deployment "giigl-body-based-router" successfully rolled out
+Waiting for deployment "giigl-observer-api" rollout to finish: 0 of 1 updated replicas are available...
+deployment "giigl-observer-api" successfully rolled out
+Waiting for deployment "giigl-web" rollout to finish: 0 of 1 updated replicas are available...
+deployment "giigl-web" successfully rolled out
+Waiting for deployment "giigl-vllm-a" rollout to finish: 0 of 1 updated replicas are available...
+deployment "giigl-vllm-a" successfully rolled out
+Waiting for deployment "giigl-vllm-b" rollout to finish: 0 of 1 updated replicas are available...
+deployment "giigl-vllm-b" successfully rolled out
+=== Deployment Status ===
+NAME                                           READY   STATUS    RESTARTS   AGE     IP           NODE                                             NOMINATED NODE   READINESS GATES
+pod/giigl-body-based-router-575674dc4d-w7p2l   1/1     Running   0          107s    10.20.0.19   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-observer-api-84845dd9f6-bmcmr        1/1     Running   0          93s     10.20.0.20   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-qwen-pool-epp-5cf48bb7c7-8tjqp       1/1     Running   0          113s    10.20.0.18   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-vllm-a-6bcf4b4d89-vz88c              1/1     Running   0          2m5s    10.20.0.16   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-vllm-b-6fd8776fc5-mpj25              1/1     Running   0          2m2s    10.20.0.17   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/giigl-web-7c6b49d778-wst59                 1/1     Running   0          90s     10.20.0.21   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/jaeger-67689dcb59-twqqh                    1/1     Running   0          2m11s   10.20.0.15   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/otel-collector-7bd9b46464-wbl2p            1/1     Running   0          2m13s   10.20.0.14   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+pod/prometheus-5f569886b4-wt7xd                1/1     Running   0          2m16s   10.20.0.13   gke-giigl-cluster-giigl-cpu-pool-aa518733-dstj   <none>           <none>
+
+NAME                                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)                       AGE     SELECTOR
+service/giigl-body-based-router        ClusterIP   10.30.7.44     <none>        9004/TCP,9005/TCP             107s    app=giigl-body-based-router
+service/giigl-observer-api             ClusterIP   10.30.6.229    <none>        8080/TCP                      92s     app=giigl-observer-api
+service/giigl-qwen-pool-epp            ClusterIP   10.30.6.54     <none>        9002/TCP,9003/TCP,9090/TCP    113s    app.kubernetes.io/name=giigl-qwen-pool-epp
+service/giigl-qwen-pool-ips-1c20ed3c   ClusterIP   None           <none>        54321/TCP                     108s    giigl.io/inference-pool=giigl-qwen-pool
+service/giigl-vllm-a                   ClusterIP   10.30.7.13     <none>        8000/TCP                      2m4s    app=giigl-vllm-a
+service/giigl-vllm-b                   ClusterIP   10.30.14.18    <none>        8000/TCP                      2m1s    app=giigl-vllm-b
+service/giigl-vllm-headless            ClusterIP   None           <none>        8000/TCP                      2m4s    giigl.io/inference-pool=giigl-qwen-pool
+service/giigl-web                      ClusterIP   10.30.1.56     <none>        8080/TCP                      90s     app=giigl-web
+service/jaeger                         ClusterIP   10.30.11.211   <none>        4317/TCP,4318/TCP,16686/TCP   2m10s   app=jaeger
+service/otel-collector                 ClusterIP   10.30.5.71     <none>        4317/TCP,4318/TCP             2m13s   app=otel-collector
+service/prometheus                     ClusterIP   10.30.15.137   <none>        9090/TCP                      2m16s   app=prometheus
+
+NAME                                                        CLASS         ADDRESS   PROGRAMMED   AGE
+gateway.gateway.networking.k8s.io/giigl-inference-gateway   gke-l7-rilb                          99s
+
+NAME                                                        HOSTNAMES   AGE
+httproute.gateway.networking.k8s.io/giigl-inference-route               98s
+
+NAME                                                        AGE
+inferencepool.inference.networking.k8s.io/giigl-qwen-pool   112s
+
+NAME                                                                AGE
+gcptrafficextension.networking.gke.io/giigl-model-armor-extension   97s
+
+NAME                                                            AGE
+gcproutingextension.networking.gke.io/giigl-body-based-router   107s

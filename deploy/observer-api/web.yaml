@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: giigl-web
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: giigl-web
+    app.kubernetes.io/name: giigl-web
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: giigl-web
+  template:
+    metadata:
+      labels:
+        app: giigl-web
+        app.kubernetes.io/name: giigl-web
+        app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+      containers:
+        - name: web
+          image: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web:v0.1.0
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: giigl-web
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: giigl-web
+    app.kubernetes.io/name: giigl-web
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: giigl-web
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

@@ -1,0 +1,3117 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:20:47Z"
+    generateName: giigl-body-based-router-575674dc4d-
+    generation: 1
+    labels:
+      app: giigl-body-based-router
+      app.kubernetes.io/name: giigl-body-based-router
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      pod-template-hash: 575674dc4d
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: giigl-body-based-router-575674dc4d-wrzms
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: giigl-body-based-router-575674dc4d
+      uid: 872b7ae3-54dc-4360-92da-43e931d5ffa5
+    resourceVersion: "1793114457636559016"
+    uid: fd39766c-efbc-4ba7-b34b-ed19e0ef23cd
+  spec:
+    containers:
+    - args:
+      - --streaming
+      - --v
+      - "3"
+      - --plugin
+      - body-field-to-header:model-extractor:{"fieldName":"model","headerName":"X-Gateway-Model-Name"}
+      - --plugin
+      - body-field-to-header:objective-extractor:{"fieldName":"model","headerName":"x-gateway-inference-objective"}
+      - --plugin
+      - base-model-to-header:base-model-mapper
+      - --tracing=false
+      env:
+      - name: NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      image: registry.k8s.io/gateway-api-inference-extension/bbr:v1.5.0@sha256:7b7fc8739fab501f0fc9f73bc6d5be8a27f135f570e1555fae6914494298a24d
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        grpc:
+          port: 9005
+          service: ""
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: bbr
+      ports:
+      - containerPort: 9004
+        name: grpc
+        protocol: TCP
+      - containerPort: 9005
+        name: grpc-health
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        grpc:
+          port: 9005
+          service: ""
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 250m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-89n9q
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: giigl-body-based-router
+    serviceAccountName: giigl-body-based-router
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-89n9q
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 128Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:57Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:57Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:47Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 128Mi
+      containerID: containerd://919c1c8fa6678e7e1bc47d343b9e7cb569d0071685ca32f16268821848e24243
+      image: sha256:089b008cb6a5f0c37570e58c2c99489601a89d0ecd531e57da0693ca0382763d
+      imageID: registry.k8s.io/gateway-api-inference-extension/bbr@sha256:7b7fc8739fab501f0fc9f73bc6d5be8a27f135f570e1555fae6914494298a24d
+      lastState: {}
+      name: bbr
+      ready: true
+      resources:
+        limits:
+          cpu: 250m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:20:56Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-89n9q
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.19
+    podIPs:
+    - ip: 10.20.0.19
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 250m
+        memory: 256Mi
+      requests:
+        cpu: 28m
+        memory: 128Mi
+    startTime: "2026-10-27T15:20:47Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:22:11Z"
+    generateName: giigl-observer-api-84845dd9f6-
+    generation: 1
+    labels:
+      app: giigl-observer-api
+      app.kubernetes.io/name: giigl-observer-api
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      pod-template-hash: 84845dd9f6
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: giigl-observer-api-84845dd9f6-lbxh8
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: giigl-observer-api-84845dd9f6
+      uid: f090dab6-4e6b-4ccf-8c34-e123207c76a9
+    resourceVersion: "1793114539075343014"
+    uid: 418084cd-8907-406b-bcb4-4b5f7310a935
+  spec:
+    containers:
+    - env:
+      - name: OBSERVER_LISTEN_ADDR
+        value: :8080
+      - name: OBSERVER_MOCK_MODE
+        value: "false"
+      - name: K8S_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: GCP_PROJECT_ID
+        value: your-gcp-project-id
+      - name: GCP_REGION
+        value: us-west1
+      - name: OBSERVER_GATEWAY_NAME
+        value: giigl-inference-gateway
+      - name: OBSERVER_INFERENCE_POOL_NAME
+        value: giigl-qwen-pool
+      - name: OBSERVER_MODEL_ARMOR_TEMPLATE_ID
+        value: projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety
+      - name: OBSERVER_PROMETHEUS_URL
+        value: http://prometheus.gke-intelligent-inference-gateway-lab.svc.cluster.local:9090
+      - name: OBSERVER_EPP_METRICS_URL
+        value: http://giigl-qwen-pool-epp.gke-intelligent-inference-gateway-lab.svc.cluster.local:9090/metrics
+      - name: OBSERVER_VLLM_POD_A_URL
+        value: http://giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000
+      - name: OBSERVER_VLLM_POD_B_URL
+        value: http://giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000
+      - name: OBSERVER_JAEGER_URL
+        value: http://jaeger.gke-intelligent-inference-gateway-lab.svc.cluster.local:16686
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: http://otel-collector.gke-intelligent-inference-gateway-lab.svc.cluster.local:4318
+      image: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api:v0.1.0
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /healthz
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: observer-api
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /readyz
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 2
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 300m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-v4qgc
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      runAsGroup: 65532
+      runAsNonRoot: true
+      runAsUser: 65532
+    serviceAccount: giigl-observer-api
+    serviceAccountName: giigl-observer-api
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-v4qgc
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:12Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:11Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:19Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:19Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:11Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 64Mi
+      containerID: containerd://0ff772a7067c5cd9cf3b6dd66df3d0198b01a62dd5a1460c596963a48d6296b3
+      image: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api:v0.1.0
+      imageID: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api@sha256:e89278138310f6f7c44b9c080f2e02b5968fcb64586b762c20c56b96ba4a5e5e
+      lastState: {}
+      name: observer-api
+      ready: true
+      resources:
+        limits:
+          cpu: 300m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:22:13Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-v4qgc
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.20
+    podIPs:
+    - ip: 10.20.0.20
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 300m
+        memory: 256Mi
+      requests:
+        cpu: 28m
+        memory: 64Mi
+    startTime: "2026-10-27T15:22:11Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:20:41Z"
+    generateName: giigl-qwen-pool-epp-5cf48bb7c7-
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-qwen-pool-epp
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      inferencepool: giigl-qwen-pool-epp
+      pod-template-hash: 5cf48bb7c7
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: giigl-qwen-pool-epp-5cf48bb7c7-gdrx4
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: giigl-qwen-pool-epp-5cf48bb7c7
+      uid: 20c91e45-32de-4ac6-afa4-65a5a35f3ef5
+    resourceVersion: "1793114455628127000"
+    uid: a9af583f-2408-43d5-91e2-7c64398c4b3c
+  spec:
+    containers:
+    - args:
+      - --pool-name=giigl-qwen-pool
+      - --pool-namespace=gke-intelligent-inference-gateway-lab
+      - --pool-group=inference.networking.k8s.io
+      - --config-file=/config/lora-affinity-plugins.yaml
+      - --grpc-port=9002
+      - --grpc-health-port=9003
+      - --metrics-port=9090
+      - --metrics-endpoint-auth=false
+      - --refresh-metrics-interval=500ms
+      - --metrics-staleness-threshold=15s
+      - --emit-endpoint-scores=true
+      - --enable-grpc-stream-metrics=true
+      - --ha-enable-leader-election=false
+      - --zap-encoder=json
+      - --v=4
+      - --tracing=true
+      env:
+      - name: NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: OTEL_SERVICE_NAME
+        value: giigl-epp
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: http://otel-collector.gke-intelligent-inference-gateway-lab.svc.cluster.local:4317
+      - name: OTEL_TRACES_EXPORTER
+        value: otlp
+      - name: OTEL_TRACES_SAMPLER
+        value: parentbased_traceidratio
+      - name: OTEL_TRACES_SAMPLER_ARG
+        value: "1.0"
+      image: ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        grpc:
+          port: 9003
+          service: liveness
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: epp
+      ports:
+      - containerPort: 9002
+        name: grpc
+        protocol: TCP
+      - containerPort: 9003
+        name: grpc-health
+        protocol: TCP
+      - containerPort: 9090
+        name: metrics
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        grpc:
+          port: 9003
+          service: readiness
+        periodSeconds: 2
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 500m
+          memory: 512Mi
+        requests:
+          cpu: 100m
+          memory: 256Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /config
+        name: plugins-config-volume
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-scgtp
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: giigl-qwen-pool-epp
+    serviceAccountName: giigl-qwen-pool-epp
+    terminationGracePeriodSeconds: 60
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: giigl-qwen-pool-epp
+      name: plugins-config-volume
+    - name: kube-api-access-scgtp
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 100m
+      memory: 256Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:42Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:55Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:55Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 100m
+        memory: 256Mi
+      containerID: containerd://13eafe7d09b25f028f2604ee0576ad0331ee3313817d3b875541a0df8b246fea
+      image: sha256:5e4353ff49007f3a7e862b89515b53f2b3a857e2a1edcddba4f5b22c9d69522b
+      imageID: ghcr.io/llm-d/llm-d-router-endpoint-picker@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c
+      lastState: {}
+      name: epp
+      ready: true
+      resources:
+        limits:
+          cpu: 500m
+          memory: 512Mi
+        requests:
+          cpu: 100m
+          memory: 256Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:20:54Z"
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          uid: 65532
+      volumeMounts:
+      - mountPath: /config
+        name: plugins-config-volume
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-scgtp
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.18
+    podIPs:
+    - ip: 10.20.0.18
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 79m
+        memory: 256Mi
+    startTime: "2026-10-27T15:20:42Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:20:28Z"
+    generateName: giigl-vllm-a-745654f49d-
+    generation: 1
+    labels:
+      app: giigl-vllm-a
+      app.kubernetes.io/name: giigl-vllm-a
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      giigl.io/endpoint-id: pod-a
+      giigl.io/inference-pool: giigl-qwen-pool
+      pod-template-hash: 745654f49d
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: giigl-vllm-a-745654f49d-gfmfv
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: giigl-vllm-a-745654f49d
+      uid: 65c7cafe-8fc5-40b9-8e2b-c14538a93aff
+    resourceVersion: "1793114559274031008"
+    uid: 34a3dae0-f82b-4987-b0f5-0882a4c411ca
+  spec:
+    containers:
+    - args:
+      - /var/cache/huggingface/models/Qwen2.5-0.5B-Instruct
+      - --served-model-name
+      - Qwen/Qwen2.5-0.5B-Instruct
+      - --enable-lora
+      - --max-loras=1
+      - --max-cpu-loras=2
+      - --max-lora-rank=16
+      - --lora-modules
+      - xsum-lora=/var/cache/huggingface/adapters/xsum-lora
+      - receipt-extractor=/var/cache/huggingface/adapters/receipt-extractor
+      - --max-model-len=2048
+      - --block-size=64
+      - --dtype=bfloat16
+      - --enable-prefix-caching
+      - --disable-hybrid-kv-cache-manager
+      - --disable-access-log-for-endpoints=/health,/metrics,/v1/models
+      - --middleware
+      - pod_header_middleware.PodHeaderMiddleware
+      - --port=8000
+      command:
+      - vllm
+      - serve
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_IP
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: status.podIP
+      - name: POD_PORT
+        value: "8000"
+      - name: ENDPOINT_ID
+        value: pod-a
+      - name: PYTHONPATH
+        value: /var/cache/huggingface
+      - name: HF_HOME
+        value: /var/cache/huggingface
+      - name: DO_NOT_TRACK
+        value: "1"
+      - name: VLLM_CPU_KVCACHE_SPACE
+        value: "2"
+      - name: VLLM_CPU_NUM_OF_RESERVED_CPU
+        value: "1"
+      - name: OTEL_SERVICE_NAME
+        value: giigl-vllm-a
+      image: docker.io/vllm/vllm-openai-cpu:v0.31.0@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      imagePullPolicy: IfNotPresent
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /bin/sleep
+            - "10"
+      livenessProbe:
+        failureThreshold: 6
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: vllm
+      ports:
+      - containerPort: 8000
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /v1/models
+          port: 8000
+          scheme: HTTP
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        limits:
+          cpu: "4"
+          memory: 10Gi
+        requests:
+          cpu: 2500m
+          memory: 6Gi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - SYS_NICE
+        seccompProfile:
+          type: Unconfined
+      startupProbe:
+        failureThreshold: 90
+        httpGet:
+          path: /v1/models
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /dev/shm
+        name: shm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-pz5cm
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - |
+        import fcntl, json, os, pathlib
+        from huggingface_hub import snapshot_download
+
+        root = pathlib.Path("/var/cache/huggingface")
+        root.mkdir(parents=True, exist_ok=True)
+        lock_file = open(root / ".download.lock", "w")
+        print("[bootstrap] Acquiring node-level Hugging Face download lock...", flush=True)
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+
+        mw_code = '''import os
+
+        class PodHeaderMiddleware:
+            def __init__(self, app):
+                self.app = app
+                self.pod_name = os.environ.get("POD_NAME", "unknown").encode("utf-8")
+                self.endpoint = f"{os.environ.get('POD_IP', 'unknown')}:{os.environ.get('POD_PORT', '8000')}".encode("utf-8")
+                self.endpoint_id = os.environ.get("ENDPOINT_ID", "pod-a").encode("utf-8")
+
+            async def __call__(self, scope, receive, send):
+                if scope.get("type") != "http":
+                    await self.app(scope, receive, send)
+                    return
+
+                async def send_wrapper(message):
+                    if message.get("type") == "http.response.start":
+                        headers = list(message.get("headers", []))
+                        headers.append((b"x-giigl-served-by-pod", self.pod_name))
+                        headers.append((b"x-giigl-served-by-endpoint", self.endpoint))
+                        headers.append((b"x-giigl-endpoint-id", self.endpoint_id))
+                        headers.append((b"x-gateway-destination-endpoint", self.endpoint))
+                        message["headers"] = headers
+                    await send(message)
+
+                await self.app(scope, receive, send_wrapper)
+        '''
+        (root / "pod_header_middleware.py").write_text(mw_code)
+
+        base_dir = root / "models" / "Qwen2.5-0.5B-Instruct"
+        base_rev = "7ae557604adf67be50417f59c2c2f167def9a775"
+        if not (base_dir / ".ready").exists():
+            print(f"[bootstrap] Downloading Qwen/Qwen2.5-0.5B-Instruct@{base_rev}...", flush=True)
+            snapshot_download(
+                repo_id="Qwen/Qwen2.5-0.5B-Instruct",
+                revision=base_rev,
+                local_dir=str(base_dir),
+                ignore_patterns=["*.msgpack", "*.h5", "*.ot"],
+            )
+            (base_dir / ".ready").write_text(base_rev)
+
+        adapters = [
+            ("xsum-lora", "MarkFirst/qwen2.5-0.5b-instruct-xsum-lora-r4", "ad6fae3a05b54585de622291dda3eea45ed0c543"),
+            ("receipt-extractor", "avatar63/qwen-receipt-extractor", "804fa33114143abac0df50c9ec140ce5ce628318"),
+        ]
+        for name, repo_id, rev in adapters:
+            adir = root / "adapters" / name
+            if not (adir / ".ready").exists():
+                print(f"[bootstrap] Downloading adapter {name} ({repo_id}@{rev})...", flush=True)
+                snapshot_download(
+                    repo_id=repo_id,
+                    revision=rev,
+                    local_dir=str(adir),
+                    allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
+                )
+                (adir / ".ready").write_text(rev)
+
+        print("[bootstrap] Model and LoRA adapters verified ready.", flush=True)
+        fcntl.flock(lock_file, fcntl.LOCK_UN)
+      command:
+      - /opt/venv/bin/python
+      - -c
+      image: docker.io/vllm/vllm-openai-cpu:v0.31.0@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      imagePullPolicy: IfNotPresent
+      name: model-and-adapter-bootstrap
+      resources:
+        limits:
+          cpu: "1"
+          memory: 2Gi
+        requests:
+          cpu: 200m
+          memory: 512Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-pz5cm
+        readOnly: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    nodeSelector:
+      giigl.io/node-pool: cpu-inference
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 60
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /var/cache/huggingface
+        type: DirectoryOrCreate
+      name: hf-cache
+    - emptyDir:
+        medium: Memory
+        sizeLimit: 2Gi
+      name: shm
+    - name: kube-api-access-pz5cm
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 2500m
+      memory: 6Gi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:29Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:21:34Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:28Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 2500m
+        memory: 6Gi
+      containerID: containerd://edfcb411e5681df4079fd139b803ff07b05c46e2573d992f81d0b11d5be07b3d
+      image: sha256:6aa6cc8e006aae4f26206d526507c6fbf177085aceac8196c6356205af277ad3
+      imageID: docker.io/vllm/vllm-openai-cpu@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      lastState: {}
+      name: vllm
+      ready: true
+      resources:
+        limits:
+          cpu: "4"
+          memory: 10Gi
+        requests:
+          cpu: 2500m
+          memory: 6Gi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:21:34Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /dev/shm
+        name: shm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-pz5cm
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    initContainerStatuses:
+    - allocatedResources:
+        cpu: 200m
+        memory: 512Mi
+      containerID: containerd://271fd532a572157266ccaac5470a40b19bcc0db3571364bb3116e738eb105059
+      image: sha256:6aa6cc8e006aae4f26206d526507c6fbf177085aceac8196c6356205af277ad3
+      imageID: docker.io/vllm/vllm-openai-cpu@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      lastState: {}
+      name: model-and-adapter-bootstrap
+      ready: true
+      resources:
+        limits:
+          cpu: "1"
+          memory: 2Gi
+        requests:
+          cpu: 200m
+          memory: 512Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://271fd532a572157266ccaac5470a40b19bcc0db3571364bb3116e738eb105059
+          exitCode: 0
+          finishedAt: "2026-10-27T15:21:28Z"
+          reason: Completed
+          startedAt: "2026-10-27T15:21:10Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-pz5cm
+        readOnly: true
+        recursiveReadOnly: Disabled
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.16
+    podIPs:
+    - ip: 10.20.0.16
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "4"
+        memory: 10Gi
+      requests:
+        cpu: 2486m
+        memory: 6Gi
+    startTime: "2026-10-27T15:20:28Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:20:30Z"
+    generateName: giigl-vllm-b-df98b66d8-
+    generation: 1
+    labels:
+      app: giigl-vllm-b
+      app.kubernetes.io/name: giigl-vllm-b
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      giigl.io/endpoint-id: pod-b
+      giigl.io/inference-pool: giigl-qwen-pool
+      pod-template-hash: df98b66d8
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: giigl-vllm-b-df98b66d8-szcwc
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: giigl-vllm-b-df98b66d8
+      uid: 55281a36-6e85-4c16-afd1-ae2be5c4253a
+    resourceVersion: "1793114561207551017"
+    uid: cc3c3919-bd37-42ed-be16-05ec6bb12a8a
+  spec:
+    containers:
+    - args:
+      - /var/cache/huggingface/models/Qwen2.5-0.5B-Instruct
+      - --served-model-name
+      - Qwen/Qwen2.5-0.5B-Instruct
+      - --enable-lora
+      - --max-loras=1
+      - --max-cpu-loras=2
+      - --max-lora-rank=16
+      - --lora-modules
+      - xsum-lora=/var/cache/huggingface/adapters/xsum-lora
+      - receipt-extractor=/var/cache/huggingface/adapters/receipt-extractor
+      - --max-model-len=2048
+      - --block-size=64
+      - --dtype=bfloat16
+      - --enable-prefix-caching
+      - --disable-hybrid-kv-cache-manager
+      - --disable-access-log-for-endpoints=/health,/metrics,/v1/models
+      - --middleware
+      - pod_header_middleware.PodHeaderMiddleware
+      - --port=8000
+      command:
+      - vllm
+      - serve
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_IP
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: status.podIP
+      - name: POD_PORT
+        value: "8000"
+      - name: ENDPOINT_ID
+        value: pod-b
+      - name: PYTHONPATH
+        value: /var/cache/huggingface
+      - name: HF_HOME
+        value: /var/cache/huggingface
+      - name: DO_NOT_TRACK
+        value: "1"
+      - name: VLLM_CPU_KVCACHE_SPACE
+        value: "2"
+      - name: VLLM_CPU_NUM_OF_RESERVED_CPU
+        value: "1"
+      - name: OTEL_SERVICE_NAME
+        value: giigl-vllm-b
+      image: docker.io/vllm/vllm-openai-cpu:v0.31.0@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      imagePullPolicy: IfNotPresent
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /bin/sleep
+            - "10"
+      livenessProbe:
+        failureThreshold: 6
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: vllm
+      ports:
+      - containerPort: 8000
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /v1/models
+          port: 8000
+          scheme: HTTP
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 5
+      resources:
+        limits:
+          cpu: "4"
+          memory: 10Gi
+        requests:
+          cpu: 2500m
+          memory: 6Gi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - SYS_NICE
+        seccompProfile:
+          type: Unconfined
+      startupProbe:
+        failureThreshold: 90
+        httpGet:
+          path: /v1/models
+          port: 8000
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /dev/shm
+        name: shm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lvq2v
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    initContainers:
+    - args:
+      - |
+        import fcntl, pathlib
+        from huggingface_hub import snapshot_download
+
+        root = pathlib.Path("/var/cache/huggingface")
+        root.mkdir(parents=True, exist_ok=True)
+        lock_file = open(root / ".download.lock", "w")
+        print("[bootstrap] Acquiring node-level Hugging Face download lock...", flush=True)
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+
+        mw_code = '''import os
+
+        class PodHeaderMiddleware:
+            def __init__(self, app):
+                self.app = app
+                self.pod_name = os.environ.get("POD_NAME", "unknown").encode("utf-8")
+                self.endpoint = f"{os.environ.get('POD_IP', 'unknown')}:{os.environ.get('POD_PORT', '8000')}".encode("utf-8")
+                self.endpoint_id = os.environ.get("ENDPOINT_ID", "pod-b").encode("utf-8")
+
+            async def __call__(self, scope, receive, send):
+                if scope.get("type") != "http":
+                    await self.app(scope, receive, send)
+                    return
+
+                async def send_wrapper(message):
+                    if message.get("type") == "http.response.start":
+                        headers = list(message.get("headers", []))
+                        headers.append((b"x-giigl-served-by-pod", self.pod_name))
+                        headers.append((b"x-giigl-served-by-endpoint", self.endpoint))
+                        headers.append((b"x-giigl-endpoint-id", self.endpoint_id))
+                        headers.append((b"x-gateway-destination-endpoint", self.endpoint))
+                        message["headers"] = headers
+                    await send(message)
+
+                await self.app(scope, receive, send_wrapper)
+        '''
+        (root / "pod_header_middleware.py").write_text(mw_code)
+
+        base_dir = root / "models" / "Qwen2.5-0.5B-Instruct"
+        base_rev = "7ae557604adf67be50417f59c2c2f167def9a775"
+        if not (base_dir / ".ready").exists():
+            snapshot_download(
+                repo_id="Qwen/Qwen2.5-0.5B-Instruct",
+                revision=base_rev,
+                local_dir=str(base_dir),
+                ignore_patterns=["*.msgpack", "*.h5", "*.ot"],
+            )
+            (base_dir / ".ready").write_text(base_rev)
+
+        adapters = [
+            ("xsum-lora", "MarkFirst/qwen2.5-0.5b-instruct-xsum-lora-r4", "ad6fae3a05b54585de622291dda3eea45ed0c543"),
+            ("receipt-extractor", "avatar63/qwen-receipt-extractor", "804fa33114143abac0df50c9ec140ce5ce628318"),
+        ]
+        for name, repo_id, rev in adapters:
+            adir = root / "adapters" / name
+            if not (adir / ".ready").exists():
+                snapshot_download(
+                    repo_id=repo_id,
+                    revision=rev,
+                    local_dir=str(adir),
+                    allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
+                )
+                (adir / ".ready").write_text(rev)
+
+        print("[bootstrap] Model and LoRA adapters verified ready for Pod B.", flush=True)
+        fcntl.flock(lock_file, fcntl.LOCK_UN)
+      command:
+      - /opt/venv/bin/python
+      - -c
+      image: docker.io/vllm/vllm-openai-cpu:v0.31.0@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      imagePullPolicy: IfNotPresent
+      name: model-and-adapter-bootstrap
+      resources:
+        limits:
+          cpu: "1"
+          memory: 2Gi
+        requests:
+          cpu: 200m
+          memory: 512Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lvq2v
+        readOnly: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    nodeSelector:
+      giigl.io/node-pool: cpu-inference
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 60
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /var/cache/huggingface
+        type: DirectoryOrCreate
+      name: hf-cache
+    - emptyDir:
+        medium: Memory
+        sizeLimit: 2Gi
+      name: shm
+    - name: kube-api-access-lvq2v
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 2500m
+      memory: 6Gi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:31Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:21:34Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:41Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:30Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 2500m
+        memory: 6Gi
+      containerID: containerd://59316f5cca68bf98765df45888edf64af6cc4bc121e7067e5e90c75ae4cc23c9
+      image: sha256:6aa6cc8e006aae4f26206d526507c6fbf177085aceac8196c6356205af277ad3
+      imageID: docker.io/vllm/vllm-openai-cpu@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      lastState: {}
+      name: vllm
+      ready: true
+      resources:
+        limits:
+          cpu: "4"
+          memory: 10Gi
+        requests:
+          cpu: 2500m
+          memory: 6Gi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:21:34Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /dev/shm
+        name: shm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lvq2v
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    initContainerStatuses:
+    - allocatedResources:
+        cpu: 200m
+        memory: 512Mi
+      containerID: containerd://ccdb4b0eb552e1cde8c3ab06a8aa9cd41e273e6aea42b5d315209dcba296aa00
+      image: sha256:6aa6cc8e006aae4f26206d526507c6fbf177085aceac8196c6356205af277ad3
+      imageID: docker.io/vllm/vllm-openai-cpu@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+      lastState: {}
+      name: model-and-adapter-bootstrap
+      ready: true
+      resources:
+        limits:
+          cpu: "1"
+          memory: 2Gi
+        requests:
+          cpu: 200m
+          memory: 512Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://ccdb4b0eb552e1cde8c3ab06a8aa9cd41e273e6aea42b5d315209dcba296aa00
+          exitCode: 0
+          finishedAt: "2026-10-27T15:21:28Z"
+          reason: Completed
+          startedAt: "2026-10-27T15:21:10Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /var/cache/huggingface
+        name: hf-cache
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-lvq2v
+        readOnly: true
+        recursiveReadOnly: Disabled
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.17
+    podIPs:
+    - ip: 10.20.0.17
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "4"
+        memory: 10Gi
+      requests:
+        cpu: 2486m
+        memory: 6Gi
+    startTime: "2026-10-27T15:20:30Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:22:13Z"
+    generateName: giigl-web-7c6b49d778-
+    generation: 1
+    labels:
+      app: giigl-web
+      app.kubernetes.io/name: giigl-web
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      pod-template-hash: 7c6b49d778
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: giigl-web-7c6b49d778-w5rrl
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: giigl-web-7c6b49d778
+      uid: d4333929-78ab-46ed-95d2-bec5d5948700
+    resourceVersion: "1793114540981839005"
+    uid: 81817bfb-46a2-4ad9-bc1d-74431b42d258
+  spec:
+    containers:
+    - image: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web:v0.1.0
+      imagePullPolicy: Always
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: web
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 2
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-ld7nv
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      runAsGroup: 101
+      runAsNonRoot: true
+      runAsUser: 101
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-ld7nv
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:13Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:13Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:22:13Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 64Mi
+      containerID: containerd://b373a265428358b72841a82a61650b27d3222001b9f1c46edb2007f5bd456486
+      image: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web:v0.1.0
+      imageID: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web@sha256:d772dbc0f31f7686e0c617d117895a2bab40790468045107780e1c5a5c9e59ef
+      lastState: {}
+      name: web
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:22:15Z"
+      user:
+        linux:
+          gid: 101
+          supplementalGroups:
+          - 101
+          uid: 101
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-ld7nv
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.21
+    podIPs:
+    - ip: 10.20.0.21
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 28m
+        memory: 64Mi
+    startTime: "2026-10-27T15:22:13Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:20:25Z"
+    generateName: jaeger-67689dcb59-
+    generation: 1
+    labels:
+      app: jaeger
+      app.kubernetes.io/name: jaeger
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      pod-template-hash: 67689dcb59
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: jaeger-67689dcb59-7pcpf
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: jaeger-67689dcb59
+      uid: 6411db4a-b182-4ed1-8a56-fe9779866174
+    resourceVersion: "1793114436580015001"
+    uid: 927c6d39-dc9c-45fb-a5e6-d1ca2794a507
+  spec:
+    containers:
+    - env:
+      - name: COLLECTOR_OTLP_ENABLED
+        value: "true"
+      - name: MEMORY_MAX_TRACES
+        value: "2000"
+      image: jaegertracing/all-in-one:1.62.0
+      imagePullPolicy: IfNotPresent
+      name: jaeger
+      ports:
+      - containerPort: 4317
+        name: otlp-grpc
+        protocol: TCP
+      - containerPort: 4318
+        name: otlp-http
+        protocol: TCP
+      - containerPort: 16686
+        name: query-http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /
+          port: 16686
+          scheme: HTTP
+        initialDelaySeconds: 3
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 250m
+          memory: 512Mi
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-f8k7s
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-f8k7s
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 128Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:25Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:25Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:36Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:25Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 128Mi
+      containerID: containerd://953f6e7f929226f7801466001da482532468fcb0b03774bd938ba63c950925b9
+      image: docker.io/jaegertracing/all-in-one:1.62.0
+      imageID: docker.io/jaegertracing/all-in-one@sha256:836e9b69c88afbedf7683ea7162e179de63b1f981662e83f5ebb68badadc710f
+      lastState: {}
+      name: jaeger
+      ready: true
+      resources:
+        limits:
+          cpu: 250m
+          memory: 512Mi
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:20:30Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-f8k7s
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.15
+    podIPs:
+    - ip: 10.20.0.15
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 250m
+        memory: 512Mi
+      requests:
+        cpu: 28m
+        memory: 128Mi
+    startTime: "2026-10-27T15:20:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:20:23Z"
+    generateName: otel-collector-7bd9b46464-
+    generation: 1
+    labels:
+      app: otel-collector
+      app.kubernetes.io/name: otel-collector
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      pod-template-hash: 7bd9b46464
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: otel-collector-7bd9b46464-f5hbw
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: otel-collector-7bd9b46464
+      uid: f85b87df-2de5-4327-abd4-87ca48c6ede8
+    resourceVersion: "1793114509104159023"
+    uid: 49bff330-9585-4af9-87c5-9f9be61e1755
+  spec:
+    containers:
+    - args:
+      - --config=/etc/otelcol/config.yaml
+      image: otel/opentelemetry-collector-contrib:0.114.0
+      imagePullPolicy: IfNotPresent
+      name: otel-collector
+      ports:
+      - containerPort: 4317
+        name: otlp-grpc
+        protocol: TCP
+      - containerPort: 4318
+        name: otlp-http
+        protocol: TCP
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/otelcol
+        name: config
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-l48g4
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: otel-collector-config
+      name: config
+    - name: kube-api-access-l48g4
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:24Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:24Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:30Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:30Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:24Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 64Mi
+      containerID: containerd://b071c7c3fdde852863ab3512285ee14181fc31a1e7cab5fb0ab02f5f544897ec
+      image: docker.io/otel/opentelemetry-collector-contrib:0.114.0
+      imageID: docker.io/otel/opentelemetry-collector-contrib@sha256:37fa87091cfaaec7234a27e4e395a40c31c2bfaea97a349a4afef6d9e9681197
+      lastState: {}
+      name: otel-collector
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:20:30Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /etc/otelcol
+        name: config
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-l48g4
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.14
+    podIPs:
+    - ip: 10.20.0.14
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 28m
+        memory: 64Mi
+    startTime: "2026-10-27T15:20:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-10-27T15:20:22Z"
+    generateName: prometheus-5f569886b4-
+    generation: 1
+    labels:
+      app: prometheus
+      app.kubernetes.io/name: prometheus
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      pod-template-hash: 5f569886b4
+      topology.kubernetes.io/region: us-west1
+      topology.kubernetes.io/zone: us-west1-a
+    name: prometheus-5f569886b4-nw4mz
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: prometheus-5f569886b4
+      uid: 18453a2f-adbe-4a29-8404-715bc8e99b42
+    resourceVersion: "1793114433578975016"
+    uid: 6adf09d4-8d73-46a4-9d06-f245e8a3d1b1
+  spec:
+    containers:
+    - args:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=6h
+      - --web.enable-lifecycle
+      image: prom/prometheus:v2.54.1
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /-/healthy
+          port: 9090
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: prometheus
+      ports:
+      - containerPort: 9090
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /-/ready
+          port: 9090
+          scheme: HTTP
+        initialDelaySeconds: 5
+        periodSeconds: 5
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          cpu: 250m
+          memory: 512Mi
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/prometheus
+        name: config
+      - mountPath: /prometheus
+        name: storage
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-44kf6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: gke-giigl-cluster-giigl-cpu-pool-74b61822-jnhl
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: prometheus-config
+      name: config
+    - emptyDir: {}
+      name: storage
+    - name: kube-api-access-44kf6
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 50m
+      memory: 128Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:22Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:22Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:33Z"
+      observedGeneration: 1
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-10-27T15:20:22Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 128Mi
+      containerID: containerd://0b05daa9d00c30308840965b4c3ccfcded11346d0403a44bc7a198d4a25c2ea7
+      image: docker.io/prom/prometheus:v2.54.1
+      imageID: docker.io/prom/prometheus@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94
+      lastState: {}
+      name: prometheus
+      ready: true
+      resources:
+        limits:
+          cpu: 250m
+          memory: 512Mi
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-10-27T15:20:27Z"
+      user:
+        linux:
+          gid: 65534
+          supplementalGroups:
+          - 65534
+          uid: 65534
+      volumeMounts:
+      - mountPath: /etc/prometheus
+        name: config
+      - mountPath: /prometheus
+        name: storage
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-44kf6
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 10.10.0.4
+    hostIPs:
+    - ip: 10.10.0.4
+    observedGeneration: 1
+    phase: Running
+    podIP: 10.20.0.13
+    podIPs:
+    - ip: 10.20.0.13
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: 250m
+        memory: 512Mi
+      requests:
+        cpu: 28m
+        memory: 128Mi
+    startTime: "2026-10-27T15:20:22Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"exposed_ports":{"9004":{}}}'
+      cloud.google.com/neg-status: '{"network_endpoint_groups":{"9004":"k8s1-ebb601d8-gke-intelligent-infere-giigl-body-bas-90-a6c10557"},"zones":["us-west1-a"]}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-body-based-router","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-body-based-router","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"appProtocol":"HTTP2","name":"grpc-ext-proc","port":9004,"protocol":"TCP","targetPort":9004},{"name":"grpc-health","port":9005,"protocol":"TCP","targetPort":9005}],"selector":{"app":"giigl-body-based-router"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:20:46Z"
+    labels:
+      app.kubernetes.io/name: giigl-body-based-router
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-body-based-router
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114453405551007"
+    uid: 9c44a77c-1ffd-444d-9ce6-33d02f5e6707
+  spec:
+    clusterIP: 10.30.10.25
+    clusterIPs:
+    - 10.30.10.25
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - appProtocol: HTTP2
+      name: grpc-ext-proc
+      port: 9004
+      protocol: TCP
+      targetPort: 9004
+    - name: grpc-health
+      port: 9005
+      protocol: TCP
+      targetPort: 9005
+    selector:
+      app: giigl-body-based-router
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"giigl-observer-api","app.kubernetes.io/name":"giigl-observer-api","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-observer-api","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"giigl-observer-api"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:22:12Z"
+    labels:
+      app: giigl-observer-api
+      app.kubernetes.io/name: giigl-observer-api
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-observer-api
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114532372655002"
+    uid: f4693673-a5d2-4e50-806f-08b3f4346e52
+  spec:
+    clusterIP: 10.30.5.215
+    clusterIPs:
+    - 10.30.5.215
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: giigl-observer-api
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"exposed_ports":{"9002":{}}}'
+      cloud.google.com/neg-status: '{"network_endpoint_groups":{"9002":"k8s1-ebb601d8-gke-intelligent-inferenc-giigl-qwen-p-90-501f39b5"},"zones":["us-west1-a"]}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-qwen-pool-epp","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-qwen-pool-epp","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"grpc-ext-proc","port":9002,"protocol":"TCP","targetPort":9002},{"name":"grpc-health","port":9003,"protocol":"TCP","targetPort":9003},{"name":"http-metrics","port":9090,"protocol":"TCP","targetPort":9090}],"selector":{"app.kubernetes.io/name":"giigl-qwen-pool-epp"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:20:41Z"
+    labels:
+      app.kubernetes.io/name: giigl-qwen-pool-epp
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-qwen-pool-epp
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114454066991003"
+    uid: 1fdaf1d3-caec-4942-8daa-026a184014c5
+  spec:
+    clusterIP: 10.30.4.6
+    clusterIPs:
+    - 10.30.4.6
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: grpc-ext-proc
+      port: 9002
+      protocol: TCP
+      targetPort: 9002
+    - name: grpc-health
+      port: 9003
+      protocol: TCP
+      targetPort: 9003
+    - name: http-metrics
+      port: 9090
+      protocol: TCP
+      targetPort: 9090
+    selector:
+      app.kubernetes.io/name: giigl-qwen-pool-epp
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"exposed_ports":{"54321":{}}}'
+      cloud.google.com/neg-status: '{"network_endpoint_groups":{"54321":"k8s1-ebb601d8-gke-intelligent-infer-giigl-qwen-pool-54-1e6300f8"},"zones":["us-west1-a"]}'
+      networking.gke.io/inference-extension-failure-mode: FailOpen
+      networking.gke.io/inference-extension-port-number: "9002"
+      networking.gke.io/inference-extension-ref-group: ""
+      networking.gke.io/inference-extension-ref-kind: Service
+      networking.gke.io/inference-extension-ref-name: giigl-qwen-pool-epp
+    creationTimestamp: "2026-10-27T15:20:47Z"
+    labels:
+      networking.gke.io/inference-pool-group: inference.networking.k8s.io
+      networking.gke.io/inference-pool-name: giigl-qwen-pool
+    name: giigl-qwen-pool-ips-1c20ed3c
+    namespace: gke-intelligent-inference-gateway-lab
+    ownerReferences:
+    - apiVersion: inference.networking.k8s.io/v1
+      kind: InferencePool
+      name: giigl-qwen-pool
+      uid: 15aa47f0-233f-433c-a7c2-f7df894e8d1e
+    resourceVersion: "1793114447412367007"
+    uid: d0d165e4-5c1a-4c53-b802-0ea9fea218b2
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - appProtocol: http
+      name: target-port-8000
+      port: 54321
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      giigl.io/inference-pool: giigl-qwen-pool
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"giigl-vllm-a","app.kubernetes.io/name":"giigl-vllm-a","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab","giigl.io/endpoint-id":"pod-a"},"name":"giigl-vllm-a","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"http","port":8000,"protocol":"TCP","targetPort":8000}],"selector":{"app":"giigl-vllm-a"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:20:29Z"
+    labels:
+      app: giigl-vllm-a
+      app.kubernetes.io/name: giigl-vllm-a
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      giigl.io/endpoint-id: pod-a
+    name: giigl-vllm-a
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114429366191013"
+    uid: c590126f-6e4a-49fd-9cbe-e9aae34446ae
+  spec:
+    clusterIP: 10.30.12.163
+    clusterIPs:
+    - 10.30.12.163
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8000
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      app: giigl-vllm-a
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"giigl-vllm-b","app.kubernetes.io/name":"giigl-vllm-b","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab","giigl.io/endpoint-id":"pod-b"},"name":"giigl-vllm-b","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"http","port":8000,"protocol":"TCP","targetPort":8000}],"selector":{"app":"giigl-vllm-b"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:20:31Z"
+    labels:
+      app: giigl-vllm-b
+      app.kubernetes.io/name: giigl-vllm-b
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+      giigl.io/endpoint-id: pod-b
+    name: giigl-vllm-b
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114431290271017"
+    uid: bd57d248-8933-45ec-9542-aa46193bb603
+  spec:
+    clusterIP: 10.30.8.20
+    clusterIPs:
+    - 10.30.8.20
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8000
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      app: giigl-vllm-b
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-vllm-headless","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"clusterIP":"None","ports":[{"name":"http","port":8000,"protocol":"TCP","targetPort":8000}],"selector":{"giigl.io/inference-pool":"giigl-qwen-pool"}}}
+    creationTimestamp: "2026-10-27T15:20:29Z"
+    labels:
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-vllm-headless
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114430000927020"
+    uid: 8cb17b48-350a-4b68-a34b-6dd8795a1a12
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8000
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      giigl.io/inference-pool: giigl-qwen-pool
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"giigl-web","app.kubernetes.io/name":"giigl-web","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-web","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"http","port":8080,"targetPort":8080}],"selector":{"app":"giigl-web"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:22:13Z"
+    labels:
+      app: giigl-web
+      app.kubernetes.io/name: giigl-web
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-web
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114533644031001"
+    uid: 57e11723-d545-44cb-97f6-ad5d029c22f1
+  spec:
+    clusterIP: 10.30.13.125
+    clusterIPs:
+    - 10.30.13.125
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: giigl-web
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"jaeger","app.kubernetes.io/name":"jaeger","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"jaeger","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"otlp-grpc","port":4317,"targetPort":4317},{"name":"otlp-http","port":4318,"targetPort":4318},{"name":"query-http","port":16686,"targetPort":16686}],"selector":{"app":"jaeger"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:20:25Z"
+    labels:
+      app: jaeger
+      app.kubernetes.io/name: jaeger
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: jaeger
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114425864751015"
+    uid: f2c71b60-3a99-4729-bc99-039e6b05d482
+  spec:
+    clusterIP: 10.30.12.195
+    clusterIPs:
+    - 10.30.12.195
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: otlp-grpc
+      port: 4317
+      protocol: TCP
+      targetPort: 4317
+    - name: otlp-http
+      port: 4318
+      protocol: TCP
+      targetPort: 4318
+    - name: query-http
+      port: 16686
+      protocol: TCP
+      targetPort: 16686
+    selector:
+      app: jaeger
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"otel-collector","app.kubernetes.io/name":"otel-collector","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"otel-collector","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"otlp-grpc","port":4317,"targetPort":4317},{"name":"otlp-http","port":4318,"targetPort":4318}],"selector":{"app":"otel-collector"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:20:24Z"
+    labels:
+      app: otel-collector
+      app.kubernetes.io/name: otel-collector
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: otel-collector
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114424580287003"
+    uid: 2bf80cac-1032-41d0-b8db-0c45bc1acf2e
+  spec:
+    clusterIP: 10.30.9.149
+    clusterIPs:
+    - 10.30.9.149
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: otlp-grpc
+      port: 4317
+      protocol: TCP
+      targetPort: 4317
+    - name: otlp-http
+      port: 4318
+      protocol: TCP
+      targetPort: 4318
+    selector:
+      app: otel-collector
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      cloud.google.com/neg: '{"ingress":true}'
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"prometheus","app.kubernetes.io/name":"prometheus","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"prometheus","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"ports":[{"name":"http","port":9090,"targetPort":9090}],"selector":{"app":"prometheus"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-10-27T15:20:22Z"
+    labels:
+      app: prometheus
+      app.kubernetes.io/name: prometheus
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: prometheus
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114422656895013"
+    uid: 0b92d202-81b0-4fee-b772-b280003ee8c4
+  spec:
+    clusterIP: 10.30.10.38
+    clusterIPs:
+    - 10.30.10.38
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 9090
+      protocol: TCP
+      targetPort: 9090
+    selector:
+      app: prometheus
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: Gateway
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"Gateway","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-inference-gateway","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-inference-gateway","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"gatewayClassName":"gke-l7-rilb","listeners":[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]}}
+      networking.gke.io/addresses: /projects/123456789012/regions/us-west1/addresses/gkegw1-fp1d-gke-intelligent-inferen-giigl-inferenc-j47ok8uihj2j
+      networking.gke.io/backend-services: /projects/123456789012/regions/us-west1/backendServices/gkegw1-fp1d-gke-intelligent-in-giigl-qwen-po-54321-gjcdf4tx2ett,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-fp1d-gke-intelligent-infe-giigl-body-b-9004-8o0t6cma7gxv,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-fp1d-gke-intelligent-infere-giigl-qwen-9002-v4y6ixy1z00k,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-fp1d-gke-intelligent-inference-g-gw-serv-80-0p28maz4un1u,
+        /projects/123456789012/regions/us-west1/backendServices/gkegw1-fp1d-gke-intelligent-inference-g-gw-serv-80-wn4frwdv1j8n
+      networking.gke.io/firewalls: /projects/123456789012/global/firewalls/gkegw1-fp1d-l7-giigl-vpc-us-west1
+      networking.gke.io/forwarding-rules: /projects/123456789012/regions/us-west1/forwardingRules/gkegw1-fp1d-gke-intelligent-inferen-giigl-inferenc-pqj8kbf13o8w
+      networking.gke.io/health-checks: /projects/123456789012/regions/us-west1/healthChecks/gkegw1-fp1d-gke-intelligent-in-giigl-qwen-po-54321-gjcdf4tx2ett,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-fp1d-gke-intelligent-infe-giigl-body-b-9004-8o0t6cma7gxv,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-fp1d-gke-intelligent-infere-giigl-qwen-9002-v4y6ixy1z00k,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-fp1d-gke-intelligent-inference-g-gw-serv-80-0p28maz4un1u,
+        /projects/123456789012/regions/us-west1/healthChecks/gkegw1-fp1d-gke-intelligent-inference-g-gw-serv-80-wn4frwdv1j8n
+      networking.gke.io/last-reconcile-time: "2026-10-27T15:28:21Z"
+      networking.gke.io/lb-edge-extensions: ""
+      networking.gke.io/lb-route-extensions: projects/123456789012/locations/us-west1/lbRouteExtensions/gkegw1-fp1d-gke-intelligent-inferen-giigl-inferenc-srbyer6e1xro
+      networking.gke.io/lb-traffic-extensions: projects/123456789012/locations/us-west1/lbTrafficExtensions/gkegw1-fp1d-gke-intelligent-inferen-giigl-inferenc-li44zlif248z,
+        projects/123456789012/locations/us-west1/lbTrafficExtensions/gkegw1-fp1d-gke-intelligent-inferen-trf-ext-giigl--10cm6fom81he
+      networking.gke.io/service-lb-policies: ""
+      networking.gke.io/ssl-certificates: ""
+      networking.gke.io/target-http-proxies: /projects/123456789012/regions/us-west1/targetHttpProxies/gkegw1-fp1d-gke-intelligent-inferen-giigl-inferenc-t4w40ne3g3yp
+      networking.gke.io/target-https-proxies: ""
+      networking.gke.io/target-tcp-proxies: ""
+      networking.gke.io/url-maps: /projects/123456789012/regions/us-west1/urlMaps/gkegw1-fp1d-gke-intelligent-inferen-giigl-inferenc-t4w40ne3g3yp
+      networking.gke.io/wasm-plugin-versions: ""
+      networking.gke.io/wasm-plugins: ""
+    creationTimestamp: "2026-10-27T15:20:53Z"
+    finalizers:
+    - gateway.finalizer.networking.gke.io
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-inference-gateway
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-inference-gateway
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114902113391000"
+    uid: 1b7e0785-a655-4364-a875-9438a2a65521
+  spec:
+    gatewayClassName: gke-l7-rilb
+    listeners:
+    - allowedRoutes:
+        namespaces:
+          from: Same
+      name: http
+      port: 80
+      protocol: HTTP
+  status:
+    addresses:
+    - type: IPAddress
+      value: 10.10.0.5
+    conditions:
+    - lastTransitionTime: "2026-10-27T15:21:23Z"
+      message: The OSS Gateway API has deprecated this condition, do not depend on
+        it.
+      observedGeneration: 1
+      reason: Scheduled
+      status: "True"
+      type: Scheduled
+    - lastTransitionTime: "2026-10-27T15:21:23Z"
+      message: ""
+      observedGeneration: 1
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    - lastTransitionTime: "2026-10-27T15:28:21Z"
+      message: ""
+      observedGeneration: 1
+      reason: Programmed
+      status: "True"
+      type: Programmed
+    - lastTransitionTime: "2026-10-27T15:28:21Z"
+      message: The OSS Gateway API has altered the "Ready" condition semantics and
+        reserved it for future use.  GKE Gateway will stop emitting it in a future
+        update, use "Programmed" instead.
+      observedGeneration: 1
+      reason: Ready
+      status: "True"
+      type: Ready
+    - lastTransitionTime: "2026-10-27T15:28:21Z"
+      message: ""
+      observedGeneration: 1
+      reason: Healthy
+      status: "True"
+      type: networking.gke.io/GatewayHealthy
+    listeners:
+    - attachedRoutes: 1
+      conditions:
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-10-27T15:28:21Z"
+        message: ""
+        observedGeneration: 1
+        reason: Programmed
+        status: "True"
+        type: Programmed
+      - lastTransitionTime: "2026-10-27T15:28:21Z"
+        message: The OSS Gateway API has altered the "Ready" condition semantics and
+          reserved it for future use.  GKE Gateway will stop emitting it in a future
+          update, use "Programmed" instead.
+        observedGeneration: 1
+        reason: Ready
+        status: "True"
+        type: Ready
+      name: http
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-inference-route","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-inference-route","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"parentRefs":[{"group":"gateway.networking.k8s.io","kind":"Gateway","name":"giigl-inference-gateway"}],"rules":[{"backendRefs":[{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool","weight":1}],"matches":[{"headers":[{"name":"X-Gateway-Model-Name","type":"Exact","value":"Qwen/Qwen2.5-0.5B-Instruct"}],"path":{"type":"PathPrefix","value":"/v1"}},{"headers":[{"name":"X-Gateway-Model-Name","type":"Exact","value":"xsum-lora"}],"path":{"type":"PathPrefix","value":"/v1"}},{"headers":[{"name":"X-Gateway-Model-Name","type":"Exact","value":"receipt-extractor"}],"path":{"type":"PathPrefix","value":"/v1"}}]},{"backendRefs":[{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool","weight":1}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/v1","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/benchmark-no-armor/v1"}}]},{"backendRefs":[{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool","weight":1}],"matches":[{"path":{"type":"PathPrefix","value":"/v1"}}]}]}}
+    creationTimestamp: "2026-10-27T15:20:53Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/name: giigl-inference-route
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-inference-route
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114902195295022"
+    uid: 4d910a63-502c-4036-aa87-b2f61586019e
+  spec:
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: giigl-inference-gateway
+    rules:
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: giigl-qwen-pool
+        weight: 1
+      matches:
+      - headers:
+        - name: X-Gateway-Model-Name
+          type: Exact
+          value: Qwen/Qwen2.5-0.5B-Instruct
+        path:
+          type: PathPrefix
+          value: /v1
+      - headers:
+        - name: X-Gateway-Model-Name
+          type: Exact
+          value: xsum-lora
+        path:
+          type: PathPrefix
+          value: /v1
+      - headers:
+        - name: X-Gateway-Model-Name
+          type: Exact
+          value: receipt-extractor
+        path:
+          type: PathPrefix
+          value: /v1
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: giigl-qwen-pool
+        weight: 1
+      filters:
+      - type: URLRewrite
+        urlRewrite:
+          path:
+            replacePrefixMatch: /v1
+            type: ReplacePrefixMatch
+      matches:
+      - path:
+          type: PathPrefix
+          value: /benchmark-no-armor/v1
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: giigl-qwen-pool
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /v1
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-10-27T15:24:55Z"
+        message: ""
+        observedGeneration: 2
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T15:24:55Z"
+        message: ""
+        observedGeneration: 2
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-10-27T15:28:11Z"
+        message: ""
+        observedGeneration: 2
+        reason: ReconciliationSucceeded
+        status: "True"
+        type: Reconciled
+      controllerName: networking.gke.io/gateway
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+- apiVersion: inference.networking.k8s.io/v1
+  kind: InferencePool
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.k8s.io/v1","kind":"InferencePool","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-qwen-pool-epp","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-qwen-pool","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"appProtocol":"http","endpointPickerRef":{"failureMode":"FailOpen","name":"giigl-qwen-pool-epp","port":{"number":9002}},"selector":{"matchLabels":{"giigl.io/inference-pool":"giigl-qwen-pool"}},"targetPorts":[{"number":8000}]}}
+    creationTimestamp: "2026-10-27T15:20:43Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-qwen-pool-epp
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-qwen-pool
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114485471311002"
+    uid: 15aa47f0-233f-433c-a7c2-f7df894e8d1e
+  spec:
+    appProtocol: http
+    endpointPickerRef:
+      failureMode: FailOpen
+      group: ""
+      kind: Service
+      name: giigl-qwen-pool-epp
+      port:
+        number: 9002
+    selector:
+      matchLabels:
+        giigl.io/inference-pool: giigl-qwen-pool
+    targetPorts:
+    - number: 8000
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+        namespace: gke-intelligent-inference-gateway-lab
+- apiVersion: inference.networking.x-k8s.io/v1alpha2
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.x-k8s.io/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"qwen-base-objective","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"poolRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"},"priority":10}}
+    creationTimestamp: "2026-10-27T15:20:49Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: qwen-base-objective
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114449376447009"
+    uid: 4eeacd54-128e-41a7-84d3-62f3087a6bd9
+  spec:
+    poolRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+    priority: 10
+- apiVersion: inference.networking.x-k8s.io/v1alpha2
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.x-k8s.io/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"receipt-extractor","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"poolRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"},"priority":20}}
+    creationTimestamp: "2026-10-27T15:20:50Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: receipt-extractor
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114450636543002"
+    uid: 10bd005a-96da-4099-9735-607e17b9f05d
+  spec:
+    poolRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+    priority: 20
+- apiVersion: inference.networking.x-k8s.io/v1alpha2
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"inference.networking.x-k8s.io/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"xsum-lora","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"poolRef":{"group":"inference.networking.k8s.io","kind":"InferencePool","name":"giigl-qwen-pool"},"priority":20}}
+    creationTimestamp: "2026-10-27T15:20:49Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: xsum-lora
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114450005375005"
+    uid: 53e9418d-1862-466d-81f3-16ecd5862f7a
+  spec:
+    poolRef:
+      group: inference.networking.k8s.io
+      kind: InferencePool
+      name: giigl-qwen-pool
+    priority: 20
+- apiVersion: networking.gke.io/v1
+  kind: GCPTrafficExtension
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.gke.io/v1","kind":"GCPTrafficExtension","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-model-armor-extension","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-model-armor-extension","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"extensionChains":[{"extensions":[{"failOpen":false,"googleAPIServiceName":"modelarmor.us-west1.rep.googleapis.com","metadata":{"model_armor_settings":"[{\"model\":\"Qwen/Qwen2.5-0.5B-Instruct\",\"user_prompt_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\",\"model_response_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\"},{\"model\":\"xsum-lora\",\"user_prompt_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\",\"model_response_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\"},{\"model\":\"receipt-extractor\",\"user_prompt_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\",\"model_response_template_id\":\"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety\"}]"},"name":"giigl-model-armor-service","supportedEvents":["RequestHeaders","RequestBody","RequestTrailers","ResponseHeaders","ResponseBody","ResponseTrailers"],"timeout":"5s"}],"matchCondition":{"celExpressions":[{"celMatcher":"request.path.startsWith(\"/v1/\")"}]},"name":"giigl-model-armor-chain"}],"targetRefs":[{"group":"gateway.networking.k8s.io","kind":"Gateway","name":"giigl-inference-gateway"}]}}
+    creationTimestamp: "2026-10-27T15:20:54Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-model-armor-extension
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-model-armor-extension
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114902272207021"
+    uid: 5fcd322a-7d1f-4c72-946a-b31b946fb724
+  spec:
+    extensionChains:
+    - extensions:
+      - failOpen: false
+        googleAPIServiceName: modelarmor.us-west1.rep.googleapis.com
+        metadata:
+          model_armor_settings: '[{"model":"Qwen/Qwen2.5-0.5B-Instruct","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"},{"model":"xsum-lora","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"},{"model":"receipt-extractor","user_prompt_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety","model_response_template_id":"projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"}]'
+        name: giigl-model-armor-service
+        supportedEvents:
+        - RequestHeaders
+        - RequestBody
+        - RequestTrailers
+        - ResponseHeaders
+        - ResponseBody
+        - ResponseTrailers
+        timeout: 5s
+      matchCondition:
+        celExpressions:
+        - celMatcher: request.path.startsWith("/v1/")
+      name: giigl-model-armor-chain
+    targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: giigl-inference-gateway
+  status:
+    ancestors:
+    - ancestorRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+        namespace: gke-intelligent-inference-gateway-lab
+      conditions:
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T15:28:21Z"
+        message: ""
+        observedGeneration: 1
+        reason: ProgrammingSucceeded
+        status: "True"
+        type: Programmed
+      controllerName: networking.gke.io/gateway
+- apiVersion: networking.gke.io/v1
+  kind: GCPRoutingExtension
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.gke.io/v1","kind":"GCPRoutingExtension","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"giigl-body-based-router","app.kubernetes.io/part-of":"gke-intelligent-inference-gateway-lab"},"name":"giigl-body-based-router","namespace":"gke-intelligent-inference-gateway-lab"},"spec":{"extensionChains":[{"extensions":[{"authority":"giigl-bbr.local","backendRef":{"group":"","kind":"Service","name":"giigl-body-based-router","port":9004},"name":"bbr-ext","requestBodySendMode":"FullDuplexStreamed","supportedEvents":["RequestHeaders","RequestBody","RequestTrailers"],"timeout":"2s"}],"name":"bbr-chain"}],"targetRefs":[{"group":"gateway.networking.k8s.io","kind":"Gateway","name":"giigl-inference-gateway"}]}}
+    creationTimestamp: "2026-10-27T15:20:48Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: giigl-body-based-router
+      app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    name: giigl-body-based-router
+    namespace: gke-intelligent-inference-gateway-lab
+    resourceVersion: "1793114902341407007"
+    uid: bdce2df0-4404-4811-a929-5ff62879ea39
+  spec:
+    extensionChains:
+    - extensions:
+      - authority: giigl-bbr.local
+        backendRef:
+          group: ""
+          kind: Service
+          name: giigl-body-based-router
+          port: 9004
+        name: bbr-ext
+        requestBodySendMode: FullDuplexStreamed
+        supportedEvents:
+        - RequestHeaders
+        - RequestBody
+        - RequestTrailers
+        timeout: 2s
+      name: bbr-chain
+    targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: giigl-inference-gateway
+  status:
+    ancestors:
+    - ancestorRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: giigl-inference-gateway
+        namespace: gke-intelligent-inference-gateway-lab
+      conditions:
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-10-27T15:21:23Z"
+        message: ""
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-10-27T15:28:21Z"
+        message: ""
+        observedGeneration: 1
+        reason: ProgrammingSucceeded
+        status: "True"
+        type: Programmed
+      controllerName: networking.gke.io/gateway
+kind: List
+metadata:
+  resourceVersion: ""

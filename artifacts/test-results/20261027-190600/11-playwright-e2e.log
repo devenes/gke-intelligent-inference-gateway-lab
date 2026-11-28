@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › e2e/lab.spec.ts:16:3 › GKE Intelligent Inference Gateway Lab E2E › completes full task -> LoRA routing -> Model Armor -> benchmark workflow (17.3s)
+
+  1 passed (18.4s)

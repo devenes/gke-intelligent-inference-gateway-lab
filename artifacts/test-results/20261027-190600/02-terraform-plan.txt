@@ -1,0 +1,953 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_project_service.required_apis["artifactregistry.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "artifactregistry.googleapis.com"
+    }
+
+  # google_project_service.required_apis["cloudtrace.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "cloudtrace.googleapis.com"
+    }
+
+  # google_project_service.required_apis["compute.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "compute.googleapis.com"
+    }
+
+  # google_project_service.required_apis["container.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "container.googleapis.com"
+    }
+
+  # google_project_service.required_apis["dlp.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "dlp.googleapis.com"
+    }
+
+  # google_project_service.required_apis["iam.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "iam.googleapis.com"
+    }
+
+  # google_project_service.required_apis["logging.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "logging.googleapis.com"
+    }
+
+  # google_project_service.required_apis["modelarmor.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "modelarmor.googleapis.com"
+    }
+
+  # google_project_service.required_apis["monitoring.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "monitoring.googleapis.com"
+    }
+
+  # google_project_service.required_apis["networkservices.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "networkservices.googleapis.com"
+    }
+
+  # google_project_service.required_apis["serviceusage.googleapis.com"] will be created
+  + resource "google_project_service" "required_apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "your-gcp-project-id"
+      + service            = "serviceusage.googleapis.com"
+    }
+
+  # module.artifact_registry.google_artifact_registry_repository.repo will be created
+  + resource "google_artifact_registry_repository" "repo" {
+      + create_time      = (known after apply)
+      + deletion_policy  = "DELETE"
+      + description      = "Docker repository for GKE Intelligent Inference Gateway Lab"
+      + effective_labels = {
+          + "environment"                = "lab"
+          + "goog-terraform-provisioned" = "true"
+          + "managed-by"                 = "terraform"
+          + "project"                    = "gke-intelligent-inference-gateway-lab"
+          + "stack"                      = "giigl"
+        }
+      + format           = "DOCKER"
+      + id               = (known after apply)
+      + labels           = {
+          + "environment" = "lab"
+          + "managed-by"  = "terraform"
+          + "project"     = "gke-intelligent-inference-gateway-lab"
+          + "stack"       = "giigl"
+        }
+      + location         = "us-west1"
+      + mode             = "STANDARD_REPOSITORY"
+      + name             = (known after apply)
+      + project          = "your-gcp-project-id"
+      + registry_uri     = (known after apply)
+      + repository_id    = "giigl-repo"
+      + terraform_labels = {
+          + "environment"                = "lab"
+          + "goog-terraform-provisioned" = "true"
+          + "managed-by"                 = "terraform"
+          + "project"                    = "gke-intelligent-inference-gateway-lab"
+          + "stack"                      = "giigl"
+        }
+      + update_time      = (known after apply)
+
+      + vulnerability_scanning_config (known after apply)
+    }
+
+  # module.gke.google_container_cluster.primary will be created
+  + resource "google_container_cluster" "primary" {
+      + autopilot_privileged_admission           = (known after apply)
+      + cluster_ipv4_cidr                        = (known after apply)
+      + datapath_provider                        = (known after apply)
+      + default_max_pods_per_node                = (known after apply)
+      + deletion_policy                          = "DELETE"
+      + deletion_protection                      = false
+      + disable_l4_lb_firewall_reconciliation    = false
+      + effective_labels                         = {
+          + "environment"                = "lab"
+          + "goog-terraform-provisioned" = "true"
+          + "managed-by"                 = "terraform"
+          + "project"                    = "gke-intelligent-inference-gateway-lab"
+          + "stack"                      = "giigl"
+        }
+      + emulated_version                         = (known after apply)
+      + enable_cilium_clusterwide_network_policy = false
+      + enable_fqdn_network_policy               = false
+      + enable_intranode_visibility              = (known after apply)
+      + enable_kubernetes_alpha                  = false
+      + enable_l4_ilb_subsetting                 = (known after apply)
+      + enable_legacy_abac                       = false
+      + enable_multi_networking                  = false
+      + enable_shielded_nodes                    = true
+      + endpoint                                 = (known after apply)
+      + id                                       = (known after apply)
+      + initial_node_count                       = 1
+      + label_fingerprint                        = (known after apply)
+      + location                                 = "us-west1-a"
+      + logging_service                          = (known after apply)
+      + master_version                           = (known after apply)
+      + monitoring_service                       = (known after apply)
+      + name                                     = "giigl-cluster"
+      + network                                  = (known after apply)
+      + networking_mode                          = "VPC_NATIVE"
+      + node_locations                           = (known after apply)
+      + node_version                             = (known after apply)
+      + operation                                = (known after apply)
+      + private_ipv6_google_access               = (known after apply)
+      + project                                  = "your-gcp-project-id"
+      + remove_default_node_pool                 = true
+      + resource_labels                          = {
+          + "environment" = "lab"
+          + "managed-by"  = "terraform"
+          + "project"     = "gke-intelligent-inference-gateway-lab"
+          + "stack"       = "giigl"
+        }
+      + self_link                                = (known after apply)
+      + services_ipv4_cidr                       = (known after apply)
+      + subnetwork                               = (known after apply)
+      + terraform_labels                         = {
+          + "environment"                = "lab"
+          + "goog-terraform-provisioned" = "true"
+          + "managed-by"                 = "terraform"
+          + "project"                    = "gke-intelligent-inference-gateway-lab"
+          + "stack"                      = "giigl"
+        }
+      + tpu_ipv4_cidr_block                      = (known after apply)
+
+      + addons_config {
+          + agent_sandbox_config (known after apply)
+          + cloudrun_config (known after apply)
+          + config_connector_config (known after apply)
+          + dns_cache_config (known after apply)
+          + gce_persistent_disk_csi_driver_config (known after apply)
+          + gcp_filestore_csi_driver_config (known after apply)
+          + gcs_fuse_csi_driver_config (known after apply)
+          + gke_backup_agent_config (known after apply)
+          + high_scale_checkpointing_config (known after apply)
+          + horizontal_pod_autoscaling {
+              + disabled = false
+            }
+          + http_load_balancing {
+              + disabled = false
+            }
+          + lustre_csi_driver_config (known after apply)
+          + network_policy_config (known after apply)
+          + node_readiness_config (known after apply)
+          + parallelstore_csi_driver_config (known after apply)
+          + pod_snapshot_config (known after apply)
+          + ray_operator_config (known after apply)
+          + slice_controller_config (known after apply)
+          + slurm_operator_config (known after apply)
+          + stateful_ha_config (known after apply)
+        }
+
+      + anonymous_authentication_config (known after apply)
+
+      + authenticator_groups_config (known after apply)
+
+      + autopilot_cluster_policy_config (known after apply)
+
+      + cluster_autoscaling (known after apply)
+
+      + confidential_nodes (known after apply)
+
+      + control_plane_endpoints_config (known after apply)
+
+      + cost_management_config (known after apply)
+
+      + database_encryption (known after apply)
+
+      + default_snat_status (known after apply)
+
+      + enterprise_config (known after apply)
+
+      + gateway_api_config {
+          + channel = "CHANNEL_STANDARD"
+        }
+
+      + gke_auto_upgrade_config (known after apply)
+
+      + identity_service_config (known after apply)
+
+      + ip_allocation_policy {
+          + cluster_ipv4_cidr_block       = (known after apply)
+          + cluster_secondary_range_name  = "pods"
+          + services_ipv4_cidr_block      = (known after apply)
+          + services_secondary_range_name = "services"
+          + stack_type                    = "IPV4"
+
+          + auto_ipam_config (known after apply)
+
+          + network_tier_config (known after apply)
+
+          + pod_cidr_overprovision_config (known after apply)
+        }
+
+      + logging_config {
+          + enable_components = [
+              + "SYSTEM_COMPONENTS",
+              + "WORKLOADS",
+            ]
+        }
+
+      + master_auth (known after apply)
+
+      + master_authorized_networks_config (known after apply)
+
+      + mesh_certificates (known after apply)
+
+      + monitoring_config {
+          + enable_components = [
+              + "SYSTEM_COMPONENTS",
+            ]
+
+          + advanced_datapath_observability_config (known after apply)
+
+          + managed_prometheus {
+              + enabled = true
+
+              + auto_monitoring_config (known after apply)
+            }
+        }
+
+      + node_config (known after apply)
+
+      + node_creation_config (known after apply)
+
+      + node_pool (known after apply)
+
+      + node_pool_auto_config (known after apply)
+
+      + node_pool_defaults (known after apply)
+
+      + notification_config (known after apply)
+
+      + pod_autoscaling (known after apply)
+
+      + rbac_binding_config (known after apply)
+
+      + release_channel {
+          + channel = "REGULAR"
+        }
+
+      + security_posture_config (known after apply)
+
+      + service_external_ips_config (known after apply)
+
+      + vertical_pod_autoscaling (known after apply)
+
+      + workload_identity_config {
+          + workload_pool = "your-gcp-project-id.svc.id.goog"
+        }
+    }
+
+  # module.gke.google_container_node_pool.cpu_pool will be created
+  + resource "google_container_node_pool" "cpu_pool" {
+      + cluster                     = "giigl-cluster"
+      + deletion_policy             = "DELETE"
+      + id                          = (known after apply)
+      + initial_node_count          = (known after apply)
+      + instance_group_urls         = (known after apply)
+      + location                    = "us-west1-a"
+      + managed_instance_group_urls = (known after apply)
+      + max_pods_per_node           = (known after apply)
+      + name                        = "giigl-cpu-pool"
+      + name_prefix                 = (known after apply)
+      + node_count                  = 1
+      + node_locations              = (known after apply)
+      + operation                   = (known after apply)
+      + project                     = "your-gcp-project-id"
+      + version                     = (known after apply)
+
+      + management {
+          + auto_repair  = true
+          + auto_upgrade = true
+        }
+
+      + network_config (known after apply)
+
+      + node_config {
+          + disk_size_gb       = 100
+          + disk_type          = "pd-balanced"
+          + effective_taints   = (known after apply)
+          + gpudirect_strategy = (known after apply)
+          + image_type         = "COS_CONTAINERD"
+          + labels             = {
+              + "environment"         = "lab"
+              + "giigl.io/node-pool"  = "cpu-inference"
+              + "llm-d.ai/cpu-family" = "intel-sapphire-rapids"
+              + "llm-d.ai/node-role"  = "inference"
+              + "managed-by"          = "terraform"
+              + "project"             = "gke-intelligent-inference-gateway-lab"
+              + "role"                = "cpu-inference"
+              + "stack"               = "giigl"
+            }
+          + local_ssd_count    = (known after apply)
+          + logging_variant    = (known after apply)
+          + machine_type       = "c3-standard-8"
+          + metadata           = (known after apply)
+          + min_cpu_platform   = (known after apply)
+          + oauth_scopes       = [
+              + "https://www.googleapis.com/auth/cloud-platform",
+            ]
+          + preemptible        = false
+          + service_account    = "giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+          + spot               = false
+          + tags               = [
+              + "giigl-node",
+            ]
+
+          + boot_disk (known after apply)
+
+          + confidential_nodes (known after apply)
+
+          + containerd_config (known after apply)
+
+          + gcfs_config (known after apply)
+
+          + guest_accelerator (known after apply)
+
+          + gvnic {
+              + enabled = true
+            }
+
+          + kubelet_config (known after apply)
+
+          + linux_node_config (known after apply)
+
+          + node_image_config (known after apply)
+
+          + shielded_instance_config {
+              + enable_integrity_monitoring = true
+              + enable_secure_boot          = true
+            }
+
+          + windows_node_config (known after apply)
+
+          + workload_metadata_config {
+              + mode = "GKE_METADATA"
+            }
+        }
+
+      + node_drain_config (known after apply)
+
+      + upgrade_settings (known after apply)
+    }
+
+  # module.gke.google_service_account_iam_member.observer_workload_identity will be created
+  + resource "google_service_account_iam_member" "observer_workload_identity" {
+      + etag               = (known after apply)
+      + id                 = (known after apply)
+      + member             = "serviceAccount:your-gcp-project-id.svc.id.goog[gke-intelligent-inference-gateway-lab/giigl-observer-api]"
+      + role               = "roles/iam.workloadIdentityUser"
+      + service_account_id = (known after apply)
+    }
+
+  # module.iam.google_project_iam_member.dep_service_agent_model_armor["roles/container.admin"] will be created
+  + resource "google_project_iam_member" "dep_service_agent_model_armor" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:service-123456789012@gcp-sa-dep.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/container.admin"
+    }
+
+  # module.iam.google_project_iam_member.dep_service_agent_model_armor["roles/modelarmor.calloutUser"] will be created
+  + resource "google_project_iam_member" "dep_service_agent_model_armor" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:service-123456789012@gcp-sa-dep.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/modelarmor.calloutUser"
+    }
+
+  # module.iam.google_project_iam_member.dep_service_agent_model_armor["roles/modelarmor.user"] will be created
+  + resource "google_project_iam_member" "dep_service_agent_model_armor" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:service-123456789012@gcp-sa-dep.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/modelarmor.user"
+    }
+
+  # module.iam.google_project_iam_member.dep_service_agent_model_armor["roles/serviceusage.serviceUsageConsumer"] will be created
+  + resource "google_project_iam_member" "dep_service_agent_model_armor" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:service-123456789012@gcp-sa-dep.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/serviceusage.serviceUsageConsumer"
+    }
+
+  # module.iam.google_project_iam_member.node_sa_bindings["roles/artifactregistry.reader"] will be created
+  + resource "google_project_iam_member" "node_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/artifactregistry.reader"
+    }
+
+  # module.iam.google_project_iam_member.node_sa_bindings["roles/cloudtrace.agent"] will be created
+  + resource "google_project_iam_member" "node_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/cloudtrace.agent"
+    }
+
+  # module.iam.google_project_iam_member.node_sa_bindings["roles/container.defaultNodeServiceAccount"] will be created
+  + resource "google_project_iam_member" "node_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/container.defaultNodeServiceAccount"
+    }
+
+  # module.iam.google_project_iam_member.node_sa_bindings["roles/logging.logWriter"] will be created
+  + resource "google_project_iam_member" "node_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/logging.logWriter"
+    }
+
+  # module.iam.google_project_iam_member.node_sa_bindings["roles/monitoring.metricWriter"] will be created
+  + resource "google_project_iam_member" "node_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/monitoring.metricWriter"
+    }
+
+  # module.iam.google_project_iam_member.node_sa_bindings["roles/monitoring.viewer"] will be created
+  + resource "google_project_iam_member" "node_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/monitoring.viewer"
+    }
+
+  # module.iam.google_project_iam_member.node_sa_bindings["roles/stackdriver.resourceMetadata.writer"] will be created
+  + resource "google_project_iam_member" "node_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/stackdriver.resourceMetadata.writer"
+    }
+
+  # module.iam.google_project_iam_member.observer_sa_bindings["roles/cloudtrace.agent"] will be created
+  + resource "google_project_iam_member" "observer_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/cloudtrace.agent"
+    }
+
+  # module.iam.google_project_iam_member.observer_sa_bindings["roles/logging.viewer"] will be created
+  + resource "google_project_iam_member" "observer_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/logging.viewer"
+    }
+
+  # module.iam.google_project_iam_member.observer_sa_bindings["roles/modelarmor.viewer"] will be created
+  + resource "google_project_iam_member" "observer_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/modelarmor.viewer"
+    }
+
+  # module.iam.google_project_iam_member.observer_sa_bindings["roles/monitoring.viewer"] will be created
+  + resource "google_project_iam_member" "observer_sa_bindings" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + project = "your-gcp-project-id"
+      + role    = "roles/monitoring.viewer"
+    }
+
+  # module.iam.google_project_service_identity.networkservices will be created
+  + resource "google_project_service_identity" "networkservices" {
+      + email   = (known after apply)
+      + id      = (known after apply)
+      + member  = (known after apply)
+      + project = "your-gcp-project-id"
+      + service = "networkservices.googleapis.com"
+    }
+
+  # module.iam.google_service_account.node_sa will be created
+  + resource "google_service_account" "node_sa" {
+      + account_id      = "giigl-node-sa"
+      + deletion_policy = "DELETE"
+      + description     = "Least-privilege GKE node pool service account for gke-intelligent-inference-gateway-lab"
+      + disabled        = false
+      + display_name    = "GKE Node SA for giigl"
+      + email           = "giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + id              = (known after apply)
+      + member          = "serviceAccount:giigl-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + name            = (known after apply)
+      + project         = "your-gcp-project-id"
+      + unique_id       = (known after apply)
+    }
+
+  # module.iam.google_service_account.observer_sa will be created
+  + resource "google_service_account" "observer_sa" {
+      + account_id      = "giigl-observer-sa"
+      + deletion_policy = "DELETE"
+      + description     = "Workload Identity service account for Go Observer API telemetry and Model Armor inspection status"
+      + disabled        = false
+      + display_name    = "Observer API Workload Identity SA for giigl"
+      + email           = "giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + id              = (known after apply)
+      + member          = "serviceAccount:giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+      + name            = (known after apply)
+      + project         = "your-gcp-project-id"
+      + unique_id       = (known after apply)
+    }
+
+  # module.model_armor.google_model_armor_template.llm_safety will be created
+  + resource "google_model_armor_template" "llm_safety" {
+      + create_time      = (known after apply)
+      + deletion_policy  = "DELETE"
+      + effective_labels = {
+          + "environment"                = "lab"
+          + "goog-terraform-provisioned" = "true"
+          + "managed-by"                 = "terraform"
+          + "project"                    = "gke-intelligent-inference-gateway-lab"
+          + "stack"                      = "giigl"
+        }
+      + id               = (known after apply)
+      + labels           = {
+          + "environment" = "lab"
+          + "managed-by"  = "terraform"
+          + "project"     = "gke-intelligent-inference-gateway-lab"
+          + "stack"       = "giigl"
+        }
+      + location         = "us-west1"
+      + name             = (known after apply)
+      + project          = "your-gcp-project-id"
+      + template_id      = "giigl-llm-safety"
+      + terraform_labels = {
+          + "environment"                = "lab"
+          + "goog-terraform-provisioned" = "true"
+          + "managed-by"                 = "terraform"
+          + "project"                    = "gke-intelligent-inference-gateway-lab"
+          + "stack"                      = "giigl"
+        }
+      + update_time      = (known after apply)
+
+      + filter_config {
+          + malicious_uri_filter_settings {
+              + filter_enforcement = "ENABLED"
+            }
+          + pi_and_jailbreak_filter_settings {
+              + confidence_level   = "LOW_AND_ABOVE"
+              + filter_enforcement = "ENABLED"
+            }
+          + rai_settings {
+              + rai_filters {
+                  + confidence_level = "MEDIUM_AND_ABOVE"
+                  + filter_type      = "HATE_SPEECH"
+                }
+              + rai_filters {
+                  + confidence_level = "MEDIUM_AND_ABOVE"
+                  + filter_type      = "DANGEROUS"
+                }
+              + rai_filters {
+                  + confidence_level = "MEDIUM_AND_ABOVE"
+                  + filter_type      = "HARASSMENT"
+                }
+              + rai_filters {
+                  + confidence_level = "MEDIUM_AND_ABOVE"
+                  + filter_type      = "SEXUALLY_EXPLICIT"
+                }
+            }
+          + sdp_settings {
+              + basic_config {
+                  + filter_enforcement = "ENABLED"
+                }
+            }
+        }
+
+      + template_metadata {
+          + enforcement_type        = "INSPECT_AND_BLOCK"
+          + log_sanitize_operations = true
+          + log_template_operations = true
+        }
+    }
+
+  # module.network.google_compute_firewall.allow_gateway_and_hc will be created
+  + resource "google_compute_firewall" "allow_gateway_and_hc" {
+      + creation_timestamp = (known after apply)
+      + deletion_policy    = "DELETE"
+      + description        = "Allow GKE Gateway regional managed proxies and GCP health check ranges to reach vLLM, EPP, and BBR"
+      + destination_ranges = [
+          + "10.10.0.0/24",
+          + "10.20.0.0/16",
+        ]
+      + direction          = "INGRESS"
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "giigl-allow-gateway-hc"
+      + network            = "giigl-vpc"
+      + priority           = 1000
+      + project            = "your-gcp-project-id"
+      + self_link          = (known after apply)
+      + source_ranges      = [
+          + "10.10.1.0/24",
+          + "130.211.0.0/22",
+          + "35.191.0.0/16",
+        ]
+
+      + allow {
+          + ports    = [
+              + "8000",
+              + "8080",
+              + "8081",
+              + "9002",
+              + "9003",
+              + "9004",
+              + "9005",
+              + "9090",
+              + "19001",
+            ]
+          + protocol = "tcp"
+        }
+    }
+
+  # module.network.google_compute_firewall.allow_internal will be created
+  + resource "google_compute_firewall" "allow_internal" {
+      + creation_timestamp = (known after apply)
+      + deletion_policy    = "DELETE"
+      + description        = "Allow internal traffic between nodes, pods, and services"
+      + destination_ranges = (known after apply)
+      + direction          = "INGRESS"
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "giigl-allow-internal"
+      + network            = "giigl-vpc"
+      + priority           = 1000
+      + project            = "your-gcp-project-id"
+      + self_link          = (known after apply)
+      + source_ranges      = [
+          + "10.10.0.0/24",
+          + "10.20.0.0/16",
+          + "10.30.0.0/20",
+        ]
+
+      + allow {
+          + ports    = [
+              + "80",
+              + "443",
+              + "4317",
+              + "4318",
+              + "5556",
+              + "5559",
+              + "8000",
+              + "8080",
+              + "8081",
+              + "9002",
+              + "9003",
+              + "9004",
+              + "9005",
+              + "9090",
+              + "16686",
+              + "19001",
+            ]
+          + protocol = "tcp"
+        }
+      + allow {
+          + ports    = []
+          + protocol = "icmp"
+        }
+      + allow {
+          + ports    = []
+          + protocol = "udp"
+        }
+    }
+
+  # module.network.google_compute_network.vpc will be created
+  + resource "google_compute_network" "vpc" {
+      + auto_create_subnetworks                   = false
+      + bgp_always_compare_med                    = (known after apply)
+      + bgp_best_path_selection_mode              = (known after apply)
+      + bgp_inter_region_cost                     = (known after apply)
+      + delete_bgp_always_compare_med             = false
+      + delete_default_routes_on_create           = false
+      + deletion_policy                           = "DELETE"
+      + description                               = "Dedicated VPC for GKE Intelligent Inference Gateway Lab"
+      + gateway_ipv4                              = (known after apply)
+      + id                                        = (known after apply)
+      + internal_ipv6_range                       = (known after apply)
+      + mtu                                       = (known after apply)
+      + name                                      = "giigl-vpc"
+      + network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL"
+      + network_id                                = (known after apply)
+      + numeric_id                                = (known after apply)
+      + project                                   = "your-gcp-project-id"
+      + routing_mode                              = "REGIONAL"
+      + self_link                                 = (known after apply)
+    }
+
+  # module.network.google_compute_router.router will be created
+  + resource "google_compute_router" "router" {
+      + creation_timestamp = (known after apply)
+      + deletion_policy    = "DELETE"
+      + id                 = (known after apply)
+      + name               = "giigl-router"
+      + network            = (known after apply)
+      + project            = "your-gcp-project-id"
+      + region             = "us-west1"
+      + self_link          = (known after apply)
+    }
+
+  # module.network.google_compute_router_nat.nat will be created
+  + resource "google_compute_router_nat" "nat" {
+      + auto_network_tier                   = (known after apply)
+      + deletion_policy                     = "DELETE"
+      + drain_nat_ips                       = (known after apply)
+      + enable_dynamic_port_allocation      = (known after apply)
+      + enable_endpoint_independent_mapping = (known after apply)
+      + endpoint_types                      = (known after apply)
+      + icmp_idle_timeout_sec               = 30
+      + id                                  = (known after apply)
+      + min_ports_per_vm                    = (known after apply)
+      + name                                = "giigl-nat"
+      + nat_ip_allocate_option              = "AUTO_ONLY"
+      + nat_ips                             = (known after apply)
+      + project                             = "your-gcp-project-id"
+      + region                              = "us-west1"
+      + router                              = "giigl-router"
+      + source_subnetwork_ip_ranges_to_nat  = "LIST_OF_SUBNETWORKS"
+      + tcp_established_idle_timeout_sec    = 1200
+      + tcp_time_wait_timeout_sec           = 120
+      + tcp_transitory_idle_timeout_sec     = 30
+      + type                                = "PUBLIC"
+      + udp_idle_timeout_sec                = 30
+
+      + log_config {
+          + enable = true
+          + filter = "ERRORS_ONLY"
+        }
+
+      + subnetwork {
+          + name                     = (known after apply)
+          + secondary_ip_range_names = []
+          + source_ip_ranges_to_nat  = [
+              + "ALL_IP_RANGES",
+            ]
+        }
+    }
+
+  # module.network.google_compute_subnetwork.nodes will be created
+  + resource "google_compute_subnetwork" "nodes" {
+      + allow_subnet_cidr_routes_overlap = (known after apply)
+      + creation_timestamp               = (known after apply)
+      + deletion_policy                  = "DELETE"
+      + external_ipv6_prefix             = (known after apply)
+      + fingerprint                      = (known after apply)
+      + gateway_address                  = (known after apply)
+      + id                               = (known after apply)
+      + internal_ipv6_prefix             = (known after apply)
+      + ip_cidr_range                    = "10.10.0.0/24"
+      + ipv6_cidr_range                  = (known after apply)
+      + ipv6_gce_endpoint                = (known after apply)
+      + name                             = "giigl-nodes-subnet"
+      + network                          = (known after apply)
+      + private_ip_google_access         = true
+      + private_ipv6_google_access       = (known after apply)
+      + project                          = "your-gcp-project-id"
+      + purpose                          = (known after apply)
+      + region                           = "us-west1"
+      + self_link                        = (known after apply)
+      + stack_type                       = (known after apply)
+      + state                            = (known after apply)
+      + subnetwork_id                    = (known after apply)
+
+      + secondary_ip_range {
+          + ip_cidr_range = "10.20.0.0/16"
+          + range_name    = "pods"
+        }
+      + secondary_ip_range {
+          + ip_cidr_range = "10.30.0.0/20"
+          + range_name    = "services"
+        }
+    }
+
+  # module.network.google_compute_subnetwork.proxy_only will be created
+  + resource "google_compute_subnetwork" "proxy_only" {
+      + allow_subnet_cidr_routes_overlap = (known after apply)
+      + creation_timestamp               = (known after apply)
+      + deletion_policy                  = "DELETE"
+      + external_ipv6_prefix             = (known after apply)
+      + fingerprint                      = (known after apply)
+      + gateway_address                  = (known after apply)
+      + id                               = (known after apply)
+      + internal_ipv6_prefix             = (known after apply)
+      + ip_cidr_range                    = "10.10.1.0/24"
+      + ipv6_cidr_range                  = (known after apply)
+      + ipv6_gce_endpoint                = (known after apply)
+      + name                             = "giigl-proxy-only"
+      + network                          = (known after apply)
+      + private_ip_google_access         = (known after apply)
+      + private_ipv6_google_access       = (known after apply)
+      + project                          = "your-gcp-project-id"
+      + purpose                          = "REGIONAL_MANAGED_PROXY"
+      + region                           = "us-west1"
+      + role                             = "ACTIVE"
+      + self_link                        = (known after apply)
+      + stack_type                       = (known after apply)
+      + state                            = (known after apply)
+      + subnetwork_id                    = (known after apply)
+
+      + secondary_ip_range (known after apply)
+    }
+
+  # module.observability.google_logging_metric.model_armor_blocks will be created
+  + resource "google_logging_metric" "model_armor_blocks" {
+      + deletion_policy = "DELETE"
+      + description     = "Count of Model Armor policy blocks observed by the Go Observer API in gke-intelligent-inference-gateway-lab"
+      + filter          = "resource.type=\"k8s_container\" AND resource.labels.namespace_name=\"gke-intelligent-inference-gateway-lab\" AND resource.labels.container_name=\"observer-api\" AND jsonPayload.armor_outcome=\"blocked\""
+      + id              = (known after apply)
+      + name            = "giigl_model_armor_blocks_total"
+      + project         = "your-gcp-project-id"
+
+      + metric_descriptor {
+          + display_name = "GIIGL Model Armor Blocked Requests"
+          + metric_kind  = "DELTA"
+          + unit         = "1"
+          + value_type   = "INT64"
+        }
+    }
+
+  # module.observability.google_logging_metric.observer_inference_requests will be created
+  + resource "google_logging_metric" "observer_inference_requests" {
+      + deletion_policy = "DELETE"
+      + description     = "Count of structured inference request events emitted by Go Observer API in gke-intelligent-inference-gateway-lab"
+      + filter          = "resource.type=\"k8s_container\" AND resource.labels.namespace_name=\"gke-intelligent-inference-gateway-lab\" AND resource.labels.container_name=\"observer-api\" AND jsonPayload.msg=\"inference_completed\""
+      + id              = (known after apply)
+      + name            = "giigl_observer_inference_requests_total"
+      + project         = "your-gcp-project-id"
+
+      + metric_descriptor {
+          + display_name = "GIIGL Observer Inference Requests"
+          + metric_kind  = "DELTA"
+          + unit         = "1"
+          + value_type   = "INT64"
+        }
+    }
+
+Plan: 43 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + artifact_registry_url        = "us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo"
+  + cluster_name                 = "giigl-cluster"
+  + model_armor_regional_service = "modelarmor.us-west1.rep.googleapis.com"
+  + model_armor_template_id      = "giigl-llm-safety"
+  + model_armor_template_name    = (known after apply)
+  + node_pool_name               = "giigl-cpu-pool"
+  + observer_sa_email            = "giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+  + project_id                   = "your-gcp-project-id"
+  + region                       = "us-west1"
+  + vpc_name                     = "giigl-vpc"
+  + zone                         = "us-west1-a"

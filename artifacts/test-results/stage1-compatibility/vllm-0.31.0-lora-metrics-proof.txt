@@ -1,0 +1,32 @@
+vLLM version: 0.31.0
+LoRAConfig OK: max_loras=1, max_cpu_loras=2, max_lora_rank=16
+PrometheusStatLogger source snippet (vllm/v1/metrics/loggers.py):
+  # LoRA metrics
+  self.gauge_lora_info: Gauge | None = None
+  if vllm_config.lora_config is not None:
+      self.labelname_max_lora = "max_lora"
+      self.labelname_waiting_lora_adapters = "waiting_lora_adapters"
+      self.labelname_running_lora_adapters = "running_lora_adapters"
+      self.max_lora = vllm_config.lora_config.max_loras
+      self.gauge_lora_info = self._gauge_cls(
+          name="vllm:lora_requests_info",
+          documentation="Running stats on lora requests.",
+          labelnames=[
+              self.labelname_max_lora,
+              self.labelname_waiting_lora_adapters,
+              self.labelname_running_lora_adapters,
+          ],
+      )
+      if self.gauge_lora_info is not None:
+          running_lora_adapters = ",".join(
+              scheduler_stats.running_lora_adapters.keys()
+          )
+          waiting_lora_adapters = ",".join(
+              scheduler_stats.waiting_lora_adapters.keys()
+          )
+          lora_info_labels = {
+              self.labelname_running_lora_adapters: running_lora_adapters,
+              self.labelname_waiting_lora_adapters: waiting_lora_adapters,
+              self.labelname_max_lora: self.max_lora,
+          }
+          self.gauge_lora_info.labels(**lora_info_labels).set_to_current_time()

@@ -1,0 +1,71 @@
+# Terraform state, plan binaries, and provider caches
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfplan
+tfplan
+plan.bin
+plan.out
+
+# Secrets, credentials, and environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+*.crt
+*credentials*.json
+*service-account*.json
+kubeconfig
+*.kubeconfig
+
+# Model weights, Hugging Face caches, and large binary artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+.cache/
+huggingface-cache/
+models/
+
+# Go build outputs and test caches
+apps/api/bin/
+apps/api/observer
+apps/api/benchmark
+*.test
+*.out
+coverage.txt
+
+# Node / Frontend dependencies and build outputs
+node_modules/
+apps/web/node_modules/
+apps/web/dist/
+apps/web/playwright-report/
+apps/web/test-results/
+*.tsbuildinfo
+.pnpm-store/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary scratch files
+tmp/
+.tmp/

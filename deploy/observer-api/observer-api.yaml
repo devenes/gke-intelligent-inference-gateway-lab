@@ -1,0 +1,163 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: giigl-observer-api
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-observer-api
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+  annotations:
+    iam.gke.io/gcp-service-account: giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: giigl-observer-api-reader
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-observer-api
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services", "configmaps", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["gateway.networking.k8s.io"]
+    resources: ["gateways", "httproutes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["inference.networking.k8s.io"]
+    resources: ["inferencepools"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["inference.networking.x-k8s.io"]
+    resources: ["inferenceobjectives"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.gke.io"]
+    resources: ["gcptrafficextensions", "gcproutingextensions", "healthcheckpolicies", "gcpbackendpolicies"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: giigl-observer-api-reader
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: giigl-observer-api
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+subjects:
+  - kind: ServiceAccount
+    name: giigl-observer-api
+    namespace: gke-intelligent-inference-gateway-lab
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: giigl-observer-api-reader
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: giigl-observer-api
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: giigl-observer-api
+    app.kubernetes.io/name: giigl-observer-api
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: giigl-observer-api
+  template:
+    metadata:
+      labels:
+        app: giigl-observer-api
+        app.kubernetes.io/name: giigl-observer-api
+        app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    spec:
+      serviceAccountName: giigl-observer-api
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+      containers:
+        - name: observer-api
+          image: us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api:v0.1.0
+          imagePullPolicy: Always
+          env:
+            - name: OBSERVER_LISTEN_ADDR
+              value: ":8080"
+            - name: OBSERVER_MOCK_MODE
+              value: "false"
+            - name: K8S_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: GCP_PROJECT_ID
+              value: "your-gcp-project-id"
+            - name: GCP_REGION
+              value: "us-west1"
+            - name: OBSERVER_GATEWAY_NAME
+              value: "giigl-inference-gateway"
+            - name: OBSERVER_INFERENCE_POOL_NAME
+              value: "giigl-qwen-pool"
+            - name: OBSERVER_MODEL_ARMOR_TEMPLATE_ID
+              value: "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"
+            - name: OBSERVER_PROMETHEUS_URL
+              value: "http://prometheus.gke-intelligent-inference-gateway-lab.svc.cluster.local:9090"
+            - name: OBSERVER_EPP_METRICS_URL
+              value: "http://giigl-qwen-pool-epp.gke-intelligent-inference-gateway-lab.svc.cluster.local:9090/metrics"
+            - name: OBSERVER_VLLM_POD_A_URL
+              value: "http://giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000"
+            - name: OBSERVER_VLLM_POD_B_URL
+              value: "http://giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000"
+            - name: OBSERVER_JAEGER_URL
+              value: "http://jaeger.gke-intelligent-inference-gateway-lab.svc.cluster.local:16686"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector.gke-intelligent-inference-gateway-lab.svc.cluster.local:4318"
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: giigl-observer-api
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: giigl-observer-api
+    app.kubernetes.io/name: giigl-observer-api
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: giigl-observer-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

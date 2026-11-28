@@ -1,0 +1,304 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: giigl-vllm-b
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: giigl-vllm-b
+    app.kubernetes.io/name: giigl-vllm-b
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    giigl.io/inference-pool: giigl-qwen-pool
+    giigl.io/endpoint-id: pod-b
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: giigl-vllm-b
+      giigl.io/inference-pool: giigl-qwen-pool
+      giigl.io/endpoint-id: pod-b
+  template:
+    metadata:
+      labels:
+        app: giigl-vllm-b
+        app.kubernetes.io/name: giigl-vllm-b
+        app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+        giigl.io/inference-pool: giigl-qwen-pool
+        giigl.io/endpoint-id: pod-b
+    spec:
+      nodeSelector:
+        giigl.io/node-pool: cpu-inference
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        - name: model-and-adapter-bootstrap
+          image: docker.io/vllm/vllm-openai-cpu:v0.31.0@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+          imagePullPolicy: IfNotPresent
+          command: ["/opt/venv/bin/python", "-c"]
+          args:
+            - |
+              import fcntl, pathlib
+              from huggingface_hub import snapshot_download
+
+              root = pathlib.Path("/var/cache/huggingface")
+              root.mkdir(parents=True, exist_ok=True)
+              lock_file = open(root / ".download.lock", "w")
+              print("[bootstrap] Acquiring node-level Hugging Face download lock...", flush=True)
+              fcntl.flock(lock_file, fcntl.LOCK_EX)
+
+              mw_code = '''import collections, datetime, json, os, urllib.parse
+
+              class PodHeaderMiddleware:
+                  def __init__(self, app):
+                      self.app = app
+                      self.pod_name_str = os.environ.get("POD_NAME", "unknown")
+                      self.endpoint_str = f"{os.environ.get('POD_IP', 'unknown')}:{os.environ.get('POD_PORT', '8000')}"
+                      self.endpoint_id_str = os.environ.get("ENDPOINT_ID", "pod-b")
+                      self.pod_name = self.pod_name_str.encode("utf-8")
+                      self.endpoint = self.endpoint_str.encode("utf-8")
+                      self.endpoint_id = self.endpoint_id_str.encode("utf-8")
+                      self.audit_log = collections.deque(maxlen=250)
+
+                  async def __call__(self, scope, receive, send):
+                      if scope.get("type") != "http":
+                          await self.app(scope, receive, send)
+                          return
+
+                      path = scope.get("path", "")
+                      req_headers = {k.decode("latin1").lower(): v.decode("latin1") for k, v in scope.get("headers", [])}
+
+                      if path == "/giigl/audit/requests":
+                          qs = urllib.parse.parse_qs(scope.get("query_string", b"").decode("latin1"))
+                          target_id = (qs.get("request_id") or [""])[0].strip()
+                          items = list(self.audit_log)
+                          matched_rec = None
+                          if target_id:
+                              for item in reversed(items):
+                                  if item.get("request_id") == target_id or item.get("giigl_request_id") == target_id:
+                                      matched_rec = item
+                                      break
+                          payload = json.dumps({
+                              "pod_name": self.pod_name_str,
+                              "endpoint": self.endpoint_str,
+                              "endpoint_id": self.endpoint_id_str,
+                              "queried_request_id": target_id,
+                              "matched": matched_rec is not None,
+                              "record": matched_rec,
+                              "total_recorded": len(items),
+                              "recent_requests": items[-25:],
+                          }).encode("utf-8")
+                          await send({
+                              "type": "http.response.start",
+                              "status": 200,
+                              "headers": [
+                                  (b"content-type", b"application/json"),
+                                  (b"x-giigl-served-by-pod", self.pod_name),
+                                  (b"x-giigl-served-by-endpoint", self.endpoint),
+                                  (b"x-giigl-endpoint-id", self.endpoint_id),
+                              ],
+                          })
+                          await send({"type": "http.response.body", "body": payload})
+                          return
+
+                      audit_entry = None
+                      if path.startswith("/v1/chat/completions") or path.startswith("/v1/completions"):
+                          req_id = req_headers.get("x-giigl-request-id") or req_headers.get("x-request-id") or ""
+                          audit_entry = {
+                              "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                              "pod_name": self.pod_name_str,
+                              "endpoint": self.endpoint_str,
+                              "endpoint_id": self.endpoint_id_str,
+                              "method": scope.get("method", "POST"),
+                              "path": path,
+                              "request_id": req_id,
+                              "giigl_request_id": req_headers.get("x-giigl-request-id", ""),
+                              "envoy_request_id": req_headers.get("x-request-id", ""),
+                              "traceparent": req_headers.get("traceparent", ""),
+                              "gateway_model_name": req_headers.get("x-gateway-model-name", ""),
+                              "status_code": 0,
+                          }
+                          self.audit_log.append(audit_entry)
+                          print(f"[vllm-request-audit] {json.dumps(audit_entry)}", flush=True)
+
+                      async def send_wrapper(message):
+                          if message.get("type") == "http.response.start":
+                              if audit_entry is not None:
+                                  audit_entry["status_code"] = message.get("status", 200)
+                              headers = list(message.get("headers", []))
+                              headers.append((b"x-giigl-served-by-pod", self.pod_name))
+                              headers.append((b"x-giigl-served-by-endpoint", self.endpoint))
+                              headers.append((b"x-giigl-endpoint-id", self.endpoint_id))
+                              headers.append((b"x-gateway-destination-endpoint", self.endpoint))
+                              message["headers"] = headers
+                          await send(message)
+
+                      await self.app(scope, receive, send_wrapper)
+              '''
+              (root / "pod_header_middleware.py").write_text(mw_code)
+
+              base_dir = root / "models" / "Qwen2.5-0.5B-Instruct"
+              base_rev = "7ae557604adf67be50417f59c2c2f167def9a775"
+              if not (base_dir / ".ready").exists():
+                  snapshot_download(
+                      repo_id="Qwen/Qwen2.5-0.5B-Instruct",
+                      revision=base_rev,
+                      local_dir=str(base_dir),
+                      ignore_patterns=["*.msgpack", "*.h5", "*.ot"],
+                  )
+                  (base_dir / ".ready").write_text(base_rev)
+
+              adapters = [
+                  ("xsum-lora", "MarkFirst/qwen2.5-0.5b-instruct-xsum-lora-r4", "ad6fae3a05b54585de622291dda3eea45ed0c543"),
+                  ("receipt-extractor", "avatar63/qwen-receipt-extractor", "804fa33114143abac0df50c9ec140ce5ce628318"),
+              ]
+              for name, repo_id, rev in adapters:
+                  adir = root / "adapters" / name
+                  if not (adir / ".ready").exists():
+                      snapshot_download(
+                          repo_id=repo_id,
+                          revision=rev,
+                          local_dir=str(adir),
+                          allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
+                      )
+                      (adir / ".ready").write_text(rev)
+
+              print("[bootstrap] Model and LoRA adapters verified ready for Pod B.", flush=True)
+              fcntl.flock(lock_file, fcntl.LOCK_UN)
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 2Gi
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /var/cache/huggingface
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-openai-cpu:v0.31.0@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b
+          imagePullPolicy: IfNotPresent
+          command: ["vllm", "serve"]
+          args:
+            - "/var/cache/huggingface/models/Qwen2.5-0.5B-Instruct"
+            - "--served-model-name"
+            - "Qwen/Qwen2.5-0.5B-Instruct"
+            - "--enable-lora"
+            - "--max-loras=1"
+            - "--max-cpu-loras=2"
+            - "--max-lora-rank=16"
+            - "--lora-modules"
+            - "xsum-lora=/var/cache/huggingface/adapters/xsum-lora"
+            - "receipt-extractor=/var/cache/huggingface/adapters/receipt-extractor"
+            - "--max-model-len=2048"
+            - "--block-size=64"
+            - "--dtype=bfloat16"
+            - "--enable-prefix-caching"
+            - "--disable-hybrid-kv-cache-manager"
+            - "--disable-access-log-for-endpoints=/health,/metrics,/v1/models"
+            - "--middleware"
+            - "pod_header_middleware.PodHeaderMiddleware"
+            - "--port=8000"
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: POD_PORT
+              value: "8000"
+            - name: ENDPOINT_ID
+              value: "pod-b"
+            - name: PYTHONPATH
+              value: "/var/cache/huggingface"
+            - name: HF_HOME
+              value: "/var/cache/huggingface"
+            - name: DO_NOT_TRACK
+              value: "1"
+            - name: VLLM_CPU_KVCACHE_SPACE
+              value: "2"
+            - name: VLLM_CPU_NUM_OF_RESERVED_CPU
+              value: "1"
+            - name: OTEL_SERVICE_NAME
+              value: "giigl-vllm-b"
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sleep", "10"]
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /v1/models
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /v1/models
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 90
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: Unconfined
+            capabilities:
+              add:
+                - SYS_NICE
+          resources:
+            requests:
+              cpu: "2500m"
+              memory: 6Gi
+            limits:
+              cpu: "4"
+              memory: 10Gi
+          volumeMounts:
+            - name: hf-cache
+              mountPath: /var/cache/huggingface
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: hf-cache
+          hostPath:
+            path: /var/cache/huggingface
+            type: DirectoryOrCreate
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: giigl-vllm-b
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app: giigl-vllm-b
+    app.kubernetes.io/name: giigl-vllm-b
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    giigl.io/endpoint-id: pod-b
+spec:
+  type: ClusterIP
+  selector:
+    app: giigl-vllm-b
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+      protocol: TCP

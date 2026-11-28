@@ -1,0 +1,92 @@
+{
+  "request_id": "req-81d3e3bba45026ae",
+  "correlation_id": "req-81d3e3bba45026ae",
+  "trace_id": "624fed7d221bba143c624d49ddd5b034",
+  "span_id": "ded59285dcb55f4b",
+  "traceparent": "00-624fed7d221bba143c624d49ddd5b034-ded59285dcb55f4b-01",
+  "timestamp": "2026-10-27T15:30:16.972200208Z",
+  "status": "blocked",
+  "http_status": 403,
+  "prompt_hash": "bc354897e8ef677d5425aab4",
+  "prompt_length": 159,
+  "completion_text": "",
+  "error_message": "{\"error\":{\"type\":\"bad_request_error\",\"message\":\"Error: sensitive data not allowed; Dangerous content not allowed\",\"param\":\"\",\"code\":\"bad_request_error\"}}",
+  "provenance": "observed",
+  "routing": {
+    "application_task_id": "receipt_extraction",
+    "mapped_model_id": "receipt-extractor",
+    "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "is_lora_adapter": true,
+    "adapter_revision": "804fa33114143abac0df50c9ec140ce5ce628318",
+    "bbr_header_model": "receipt-extractor",
+    "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "gateway_name": "giigl-inference-gateway",
+    "gateway_route_path": "/v1/chat/completions",
+    "target_inference_pool": "giigl-qwen-pool",
+    "selected_pod": "",
+    "selected_endpoint": "",
+    "selected_endpoint_id": "",
+    "endpoint_provenance": "unavailable",
+    "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+    "candidate_lora_scores": {
+      "pod-a": 0.8,
+      "pod-b": 0.8
+    },
+    "candidate_scores_provenance": "derived",
+    "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+  },
+  "security": {
+    "protected": true,
+    "security_mode": "model_armor_enforced",
+    "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+    "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+    "input_outcome": "blocked",
+    "output_outcome": "not_evaluated",
+    "overall_outcome": "blocked",
+    "backend_invoked": false,
+    "backend_delta_count": 0,
+    "http_status": 403,
+    "reason": "Blocked at GKE Inference Gateway by Model Armor (HTTP 403, backend_invoked=false): {\"error\":{\"type\":\"bad_request_error\",\"message\":\"Error: sensitive data not allowed; Dangerous content not allowed\",\"param\":\"\",\"code\":\"bad_request_error\"}}",
+    "provenance": "observed"
+  },
+  "timings": {
+    "upstream_headers_ms": {
+      "value": 237.86,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "ttft_ms": {
+      "value": null,
+      "unit": "ms",
+      "provenance": "unavailable",
+      "note": "No tokens generated on non-200 response"
+    },
+    "total_duration_ms": {
+      "value": 237.876,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "mean_itl_ms": {
+      "value": null,
+      "unit": "ms",
+      "provenance": "unavailable"
+    },
+    "p95_itl_ms": {
+      "value": null,
+      "unit": "ms",
+      "provenance": "unavailable"
+    },
+    "decode_tokens_per_sec": {
+      "value": null,
+      "unit": "tok/s",
+      "provenance": "unavailable"
+    },
+    "e2e_tokens_per_sec": {
+      "value": null,
+      "unit": "tok/s",
+      "provenance": "unavailable"
+    },
+    "output_tokens": 0,
+    "prompt_tokens": 0
+  }
+}

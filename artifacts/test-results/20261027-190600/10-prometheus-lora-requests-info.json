@@ -1,0 +1,68 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "vllm:lora_requests_info",
+          "component": "vllm",
+          "endpoint_id": "pod-a",
+          "instance": "giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+          "job": "vllm-pod-a",
+          "max_lora": "1"
+        },
+        "value": [
+          1793129701.213,
+          "1793129617.1838396"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "vllm:lora_requests_info",
+          "component": "vllm",
+          "endpoint_id": "pod-a",
+          "instance": "giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+          "job": "vllm-pod-a",
+          "max_lora": "1",
+          "running_lora_adapters": "receipt-extractor",
+          "waiting_lora_adapters": "receipt-extractor"
+        },
+        "value": [
+          1793129701.213,
+          "1793129617.0983179"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "vllm:lora_requests_info",
+          "component": "vllm",
+          "endpoint_id": "pod-b",
+          "instance": "giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+          "job": "vllm-pod-b",
+          "max_lora": "1"
+        },
+        "value": [
+          1793129701.213,
+          "1793129621.288332"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "vllm:lora_requests_info",
+          "component": "vllm",
+          "endpoint_id": "pod-b",
+          "instance": "giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+          "job": "vllm-pod-b",
+          "max_lora": "1",
+          "running_lora_adapters": "xsum-lora",
+          "waiting_lora_adapters": "xsum-lora"
+        },
+        "value": [
+          1793129701.213,
+          "1793129611.9996524"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/name: gke-intelligent-inference-gateway-lab
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    giigl.io/stack: lab

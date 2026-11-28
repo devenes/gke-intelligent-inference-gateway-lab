@@ -1,0 +1,57 @@
+{
+  "artifact_registry_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo"
+  },
+  "cluster_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "giigl-cluster"
+  },
+  "model_armor_regional_service": {
+    "sensitive": false,
+    "type": "string",
+    "value": "modelarmor.us-west1.rep.googleapis.com"
+  },
+  "model_armor_template_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "giigl-llm-safety"
+  },
+  "model_armor_template_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety"
+  },
+  "node_pool_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "giigl-cpu-pool"
+  },
+  "observer_sa_email": {
+    "sensitive": false,
+    "type": "string",
+    "value": "giigl-observer-sa@your-gcp-project-id.iam.gserviceaccount.com"
+  },
+  "project_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "your-gcp-project-id"
+  },
+  "region": {
+    "sensitive": false,
+    "type": "string",
+    "value": "us-west1"
+  },
+  "vpc_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "giigl-vpc"
+  },
+  "zone": {
+    "sensitive": false,
+    "type": "string",
+    "value": "us-west1-a"
+  }
+}

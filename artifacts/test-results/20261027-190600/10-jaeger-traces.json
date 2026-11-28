@@ -1,0 +1,1772 @@
+{
+  "trace_count": 10,
+  "sample_traces": [
+    {
+      "traceID": "27626aa56b2da1020ade88897ea3d6bd",
+      "spans": [
+        {
+          "operationName": "request_orchestration",
+          "spanID": "c0adb5a33ed2aa1f",
+          "duration": 660,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/requestcontrol"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "request_prio",
+              "value": 0
+            },
+            {
+              "key": "span.kind",
+              "value": "server"
+            },
+            {
+              "key": "target_model",
+              "value": "Qwen/Qwen2.5-0.5B-Instruct"
+            }
+          ]
+        },
+        {
+          "operationName": "filter_endpoints",
+          "spanID": "fd4e7ae172efa5a5",
+          "duration": 40,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-55e6ecad81b5dac2"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "Qwen/Qwen2.5-0.5B-Instruct"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.filter.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.filter.filtered_endpoints",
+              "value": 1
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.kv-cache-utilization-scorer",
+          "spanID": "a048af93ab721d0e",
+          "duration": 4,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "kv-cache-utilization-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "kv-cache-utilization-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scoring",
+          "spanID": "0034d54b28b91c43",
+          "duration": 155,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-55e6ecad81b5dac2"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "Qwen/Qwen2.5-0.5B-Instruct"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.count",
+              "value": 4
+            },
+            {
+              "key": "llm_d.epp.scoring.candidate_endpoints",
+              "value": 1
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "request",
+          "spanID": "ee2526475e08b281",
+          "duration": 2506470,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/handlers"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "server"
+            }
+          ]
+        },
+        {
+          "operationName": "tokenize",
+          "spanID": "a0d6296fe465c945",
+          "duration": 7,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-55e6ecad81b5dac2"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "Qwen/Qwen2.5-0.5B-Instruct"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.token_producer.backend",
+              "value": "estimate"
+            },
+            {
+              "key": "llm_d.epp.token_producer.token_count",
+              "value": 49
+            },
+            {
+              "key": "mm.hash_count",
+              "value": 0
+            },
+            {
+              "key": "mm.modality",
+              "value": "none"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/framework/plugins/requestcontrol"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.lora-affinity-scorer",
+          "spanID": "dceb7134e72bae20",
+          "duration": 5,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "lora-affinity-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 0.8
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 0.8
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "lora-affinity-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 4
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.queue-scorer",
+          "spanID": "9b61b04574b344df",
+          "duration": 4,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "queue-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "queue-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.prefix-cache-scorer",
+          "spanID": "99857e085f08502b",
+          "duration": 7,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "prefix-cache-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "prefix-cache-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "mm.hash_count",
+              "value": 0
+            },
+            {
+              "key": "mm.modality",
+              "value": "none"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "pick_endpoints",
+          "spanID": "258d5a94355734eb",
+          "duration": 50,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-55e6ecad81b5dac2"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "Qwen/Qwen2.5-0.5B-Instruct"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.picker.candidate_endpoints",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.picker.top_endpoints",
+              "value": "[\"gke-intelligent-inference-gateway-lab/giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\"]"
+            },
+            {
+              "key": "llm_d.epp.picker.top_scores",
+              "value": "[9.2]"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "run_scheduler_profile",
+          "spanID": "1189859319835e15",
+          "duration": 362,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scheduling.profile.name",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "gateway.inference.Qwen/Qwen2.5-0.5B-Instruct",
+          "spanID": "80e7e40add95f609",
+          "duration": 2701307,
+          "tags": [
+            {
+              "key": "giigl.armor_outcome",
+              "value": "allowed"
+            },
+            {
+              "key": "giigl.model",
+              "value": "Qwen/Qwen2.5-0.5B-Instruct"
+            },
+            {
+              "key": "giigl.request_id",
+              "value": "req-55e6ecad81b5dac2"
+            },
+            {
+              "key": "giigl.selected_pod",
+              "value": "giigl-vllm-a-6bcf4b4d89-vz88c"
+            },
+            {
+              "key": "giigl.task_id",
+              "value": "general_chat"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "span.kind",
+              "value": "client"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "traceID": "70b8b962d0f438abfdf3a42dd47ba506",
+      "spans": [
+        {
+          "operationName": "request_orchestration",
+          "spanID": "1cea07e7bff71c17",
+          "duration": 821,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/requestcontrol"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "request_prio",
+              "value": 0
+            },
+            {
+              "key": "span.kind",
+              "value": "server"
+            },
+            {
+              "key": "target_model",
+              "value": "xsum-lora"
+            }
+          ]
+        },
+        {
+          "operationName": "tokenize",
+          "spanID": "9f68cd1bae631873",
+          "duration": 10,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-6956988f858cf1c9"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "xsum-lora"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.token_producer.backend",
+              "value": "estimate"
+            },
+            {
+              "key": "llm_d.epp.token_producer.token_count",
+              "value": 96
+            },
+            {
+              "key": "mm.hash_count",
+              "value": 0
+            },
+            {
+              "key": "mm.modality",
+              "value": "none"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/framework/plugins/requestcontrol"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "run_scheduler_profile",
+          "spanID": "25909228eba6fc80",
+          "duration": 511,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scheduling.profile.name",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scoring",
+          "spanID": "3161df2926111eb1",
+          "duration": 251,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-6956988f858cf1c9"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "xsum-lora"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.count",
+              "value": 4
+            },
+            {
+              "key": "llm_d.epp.scoring.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "pick_endpoints",
+          "spanID": "5b0d54c9ed7b1a89",
+          "duration": 61,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-6956988f858cf1c9"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "xsum-lora"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.picker.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.picker.top_endpoints",
+              "value": "[\"gke-intelligent-inference-gateway-lab/giigl-vllm-b-6fd8776fc5-mpj25-rank-0\",\"gke-intelligent-inference-gateway-lab/giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\"]"
+            },
+            {
+              "key": "llm_d.epp.picker.top_scores",
+              "value": "[9.2,7.2]"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "gateway.inference.xsum-lora",
+          "spanID": "e4599658d8f98606",
+          "duration": 2678165,
+          "tags": [
+            {
+              "key": "giigl.armor_outcome",
+              "value": "allowed"
+            },
+            {
+              "key": "giigl.model",
+              "value": "xsum-lora"
+            },
+            {
+              "key": "giigl.request_id",
+              "value": "req-6956988f858cf1c9"
+            },
+            {
+              "key": "giigl.selected_pod",
+              "value": "giigl-vllm-b-6fd8776fc5-mpj25"
+            },
+            {
+              "key": "giigl.task_id",
+              "value": "news_summarization"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "span.kind",
+              "value": "client"
+            }
+          ]
+        },
+        {
+          "operationName": "filter_endpoints",
+          "spanID": "2362c8ea1801d74d",
+          "duration": 54,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-6956988f858cf1c9"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "xsum-lora"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.filter.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.filter.filtered_endpoints",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.lora-affinity-scorer",
+          "spanID": "e3d8b334aae0fba0",
+          "duration": 7,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "lora-affinity-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 0.8
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 0.8
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "lora-affinity-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 4
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.queue-scorer",
+          "spanID": "a811d46032723c63",
+          "duration": 6,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "queue-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "queue-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.kv-cache-utilization-scorer",
+          "spanID": "d57300b3bfbfa712",
+          "duration": 6,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "kv-cache-utilization-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "kv-cache-utilization-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.prefix-cache-scorer",
+          "spanID": "f8c38e0af839c0b6",
+          "duration": 8,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "prefix-cache-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 0.5
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "prefix-cache-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "mm.hash_count",
+              "value": 0
+            },
+            {
+              "key": "mm.modality",
+              "value": "none"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "request",
+          "spanID": "5a258e2ba6b2d1d2",
+          "duration": 2492684,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/handlers"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "server"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "traceID": "b3def2b3811e8ee2258e80377649c014",
+      "spans": [
+        {
+          "operationName": "filter_endpoints",
+          "spanID": "ff4ea4f1e6dc4936",
+          "duration": 48,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-5c6185825c502231"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "receipt-extractor"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.filter.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.filter.filtered_endpoints",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.lora-affinity-scorer",
+          "spanID": "f90a0052d84160aa",
+          "duration": 5,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "lora-affinity-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 0.8
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 0.8
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "lora-affinity-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 4
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.queue-scorer",
+          "spanID": "cf9d8774d82a3803",
+          "duration": 4,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "queue-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "queue-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.kv-cache-utilization-scorer",
+          "spanID": "080a655e37f7f70f",
+          "duration": 5,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "kv-cache-utilization-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "kv-cache-utilization-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "scorer.prefix-cache-scorer",
+          "spanID": "f32f27bc23f81236",
+          "duration": 7,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.endpoints_scored",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.scorer.name",
+              "value": "prefix-cache-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.score.avg",
+              "value": 0.5
+            },
+            {
+              "key": "llm_d.epp.scorer.score.max",
+              "value": 1
+            },
+            {
+              "key": "llm_d.epp.scorer.type",
+              "value": "prefix-cache-scorer"
+            },
+            {
+              "key": "llm_d.epp.scorer.weight",
+              "value": 2
+            },
+            {
+              "key": "mm.hash_count",
+              "value": 0
+            },
+            {
+              "key": "mm.modality",
+              "value": "none"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "request_orchestration",
+          "spanID": "3c87059e2e18313f",
+          "duration": 752,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/requestcontrol"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "request_prio",
+              "value": 0
+            },
+            {
+              "key": "span.kind",
+              "value": "server"
+            },
+            {
+              "key": "target_model",
+              "value": "receipt-extractor"
+            }
+          ]
+        },
+        {
+          "operationName": "tokenize",
+          "spanID": "ae139c3c070349ea",
+          "duration": 8,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-5c6185825c502231"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "receipt-extractor"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.token_producer.backend",
+              "value": "estimate"
+            },
+            {
+              "key": "llm_d.epp.token_producer.token_count",
+              "value": 84
+            },
+            {
+              "key": "mm.hash_count",
+              "value": 0
+            },
+            {
+              "key": "mm.modality",
+              "value": "none"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/framework/plugins/requestcontrol"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "run_scheduler_profile",
+          "spanID": "f6b4f6ac1d0be0af",
+          "duration": 432,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scheduling.profile.name",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "gateway.inference.receipt-extractor",
+          "spanID": "3723af4519a994c2",
+          "duration": 5705265,
+          "tags": [
+            {
+              "key": "giigl.armor_outcome",
+              "value": "allowed"
+            },
+            {
+              "key": "giigl.model",
+              "value": "receipt-extractor"
+            },
+            {
+              "key": "giigl.request_id",
+              "value": "req-5c6185825c502231"
+            },
+            {
+              "key": "giigl.selected_pod",
+              "value": "giigl-vllm-a-6bcf4b4d89-vz88c"
+            },
+            {
+              "key": "giigl.task_id",
+              "value": "receipt_extraction"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "span.kind",
+              "value": "client"
+            }
+          ]
+        },
+        {
+          "operationName": "request",
+          "spanID": "242041c45a497fee",
+          "duration": 5537236,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/handlers"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "server"
+            }
+          ]
+        },
+        {
+          "operationName": "scoring",
+          "spanID": "f3af9d697165a3de",
+          "duration": 199,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-5c6185825c502231"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "receipt-extractor"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.scorer.count",
+              "value": 4
+            },
+            {
+              "key": "llm_d.epp.scoring.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        },
+        {
+          "operationName": "pick_endpoints",
+          "spanID": "e13b202ec836498b",
+          "duration": 58,
+          "tags": [
+            {
+              "key": "gen_ai.request.id",
+              "value": "req-5c6185825c502231"
+            },
+            {
+              "key": "gen_ai.request.model",
+              "value": "receipt-extractor"
+            },
+            {
+              "key": "internal.span.format",
+              "value": "otlp"
+            },
+            {
+              "key": "llm_d.epp.fairness.id",
+              "value": "default-flow"
+            },
+            {
+              "key": "llm_d.epp.fairness.source",
+              "value": "default"
+            },
+            {
+              "key": "llm_d.epp.picker.candidate_endpoints",
+              "value": 2
+            },
+            {
+              "key": "llm_d.epp.picker.top_endpoints",
+              "value": "[\"gke-intelligent-inference-gateway-lab/giigl-vllm-a-6bcf4b4d89-vz88c-rank-0\",\"gke-intelligent-inference-gateway-lab/giigl-vllm-b-6fd8776fc5-mpj25-rank-0\"]"
+            },
+            {
+              "key": "llm_d.epp.picker.top_scores",
+              "value": "[9.2,7.2]"
+            },
+            {
+              "key": "otel.scope.name",
+              "value": "llm-d-router/pkg/epp/scheduling"
+            },
+            {
+              "key": "otel.scope.version",
+              "value": "v1.0.0"
+            },
+            {
+              "key": "span.kind",
+              "value": "internal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

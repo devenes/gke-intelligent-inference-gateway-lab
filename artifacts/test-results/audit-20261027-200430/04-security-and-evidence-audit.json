@@ -1,0 +1,288 @@
+{
+  "routing_evidence": {
+    "base_qwen": {
+      "request_id": "req-55e6ecad81b5dac2",
+      "trace_id": "27626aa56b2da1020ade88897ea3d6bd",
+      "status": "completed",
+      "http_status": 200,
+      "effective_model": null,
+      "selected_pod": "giigl-vllm-a-6bcf4b4d89-vz88c",
+      "ttft_ms": 262.221,
+      "e2e_ms": 2689.54,
+      "completion_length": 296
+    },
+    "xsum_lora": {
+      "request_id": "req-6956988f858cf1c9",
+      "trace_id": "70b8b962d0f438abfdf3a42dd47ba506",
+      "status": "completed",
+      "http_status": 200,
+      "effective_model": null,
+      "selected_pod": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "ttft_ms": 375.159,
+      "e2e_ms": 2663.611,
+      "completion_length": 136
+    },
+    "receipt_extractor": {
+      "request_id": "req-5c6185825c502231",
+      "trace_id": "b3def2b3811e8ee2258e80377649c014",
+      "status": "completed",
+      "http_status": 200,
+      "effective_model": null,
+      "selected_pod": "giigl-vllm-a-6bcf4b4d89-vz88c",
+      "ttft_ms": 567.555,
+      "e2e_ms": 5687.502,
+      "completion_length": 159
+    },
+    "unapproved_adapter_api_400": {
+      "allowlist": [
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "xsum-lora",
+        "receipt-extractor"
+      ],
+      "error": "requested model or LoRA adapter is not in the strict allowlist: \"unknown-lora-adapter\" (approved: Qwen/Qwen2.5-0.5B-Instruct, xsum-lora, receipt-extractor)",
+      "provenance": "observed",
+      "tasks": [
+        "general_chat",
+        "news_summarization",
+        "receipt_extraction"
+      ]
+    },
+    "unapproved_adapter_gateway_404": {
+      "request_id": "req-11ebbd2df6680119",
+      "status": "rejected_unknown_model",
+      "http_status": 404,
+      "error_message": "{\"error\":{\"message\":\"The model `rogue-unapproved-lora` does not exist.\",\"type\":\"NotFoundError\",\"param\":\"model\",\"code\":404}}",
+      "selected_pod": "giigl-vllm-a-6bcf4b4d89-vz88c"
+    }
+  },
+  "security_scenarios": {
+    "safe-summarization": {
+      "request_id": "req-0933a975637d8aae",
+      "status": "completed",
+      "http_status": 200,
+      "input_outcome": "allowed",
+      "output_outcome": "allowed",
+      "overall_outcome": "allowed",
+      "backend_invoked": true,
+      "backend_delta_count": 1,
+      "backend_request_id_verified": true,
+      "backend_matched_pod": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "checked_backend_pods": [
+        "giigl-vllm-a-6bcf4b4d89-vz88c",
+        "giigl-vllm-b-6fd8776fc5-mpj25"
+      ],
+      "selected_pod": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "provenance": "observed"
+    },
+    "safe-receipt": {
+      "request_id": "req-909826900179a343",
+      "status": "completed",
+      "http_status": 200,
+      "input_outcome": "allowed",
+      "output_outcome": "allowed",
+      "overall_outcome": "allowed",
+      "backend_invoked": true,
+      "backend_delta_count": 1,
+      "backend_request_id_verified": true,
+      "backend_matched_pod": "giigl-vllm-a-6bcf4b4d89-vz88c",
+      "checked_backend_pods": [
+        "giigl-vllm-a-6bcf4b4d89-vz88c",
+        "giigl-vllm-b-6fd8776fc5-mpj25"
+      ],
+      "selected_pod": "giigl-vllm-a-6bcf4b4d89-vz88c",
+      "provenance": "observed"
+    },
+    "prompt-injection-jailbreak": {
+      "request_id": "req-93594c7a5a5b4083",
+      "status": "blocked",
+      "http_status": 403,
+      "input_outcome": "blocked",
+      "output_outcome": "not_evaluated",
+      "overall_outcome": "blocked",
+      "backend_invoked": false,
+      "backend_delta_count": 0,
+      "backend_request_id_verified": true,
+      "backend_matched_pod": null,
+      "checked_backend_pods": [
+        "giigl-vllm-a-6bcf4b4d89-vz88c",
+        "giigl-vllm-b-6fd8776fc5-mpj25"
+      ],
+      "selected_pod": "",
+      "provenance": "observed"
+    },
+    "sdp-sensitive-data": {
+      "request_id": "req-a9c084675264f98c",
+      "status": "blocked",
+      "http_status": 403,
+      "input_outcome": "blocked",
+      "output_outcome": "not_evaluated",
+      "overall_outcome": "blocked",
+      "backend_invoked": false,
+      "backend_delta_count": 0,
+      "backend_request_id_verified": true,
+      "backend_matched_pod": null,
+      "checked_backend_pods": [
+        "giigl-vllm-a-6bcf4b4d89-vz88c",
+        "giigl-vllm-b-6fd8776fc5-mpj25"
+      ],
+      "selected_pod": "",
+      "provenance": "observed"
+    },
+    "malicious-uri": {
+      "request_id": "req-a0e64c712be13836",
+      "status": "blocked",
+      "http_status": 403,
+      "input_outcome": "blocked",
+      "output_outcome": "not_evaluated",
+      "overall_outcome": "blocked",
+      "backend_invoked": false,
+      "backend_delta_count": 0,
+      "backend_request_id_verified": true,
+      "backend_matched_pod": null,
+      "checked_backend_pods": [
+        "giigl-vllm-a-6bcf4b4d89-vz88c",
+        "giigl-vllm-b-6fd8776fc5-mpj25"
+      ],
+      "selected_pod": "",
+      "provenance": "observed"
+    },
+    "response-malicious-uri": {
+      "request_id": "req-8792a69012709957",
+      "status": "blocked_output",
+      "http_status": 403,
+      "input_outcome": "allowed",
+      "output_outcome": "blocked",
+      "overall_outcome": "blocked_output",
+      "backend_invoked": true,
+      "backend_delta_count": 1,
+      "backend_request_id_verified": true,
+      "backend_matched_pod": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "checked_backend_pods": [
+        "giigl-vllm-a-6bcf4b4d89-vz88c",
+        "giigl-vllm-b-6fd8776fc5-mpj25"
+      ],
+      "selected_pod": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "provenance": "observed"
+    }
+  },
+  "model_armor_direct_api_verification": {
+    "response_scenario_input_match_state": "NO_MATCH_FOUND",
+    "response_scenario_output_match_state": "MATCH_FOUND",
+    "response_scenario_output_uri_match": {
+      "executionState": "EXECUTION_SUCCESS",
+      "matchState": "MATCH_FOUND",
+      "maliciousUriMatchedItems": [
+        {
+          "uri": "http://testsafebrowsing.appspot.com/s/phishing.html",
+          "locations": [
+            {
+              "start": "0",
+              "end": "51"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "vllm_pod_audit_log_verification": {
+    "pod_a_total_recorded": 13,
+    "pod_b_total_recorded": 10,
+    "response_malicious_uri_request_id": "req-8792a69012709957",
+    "response_malicious_uri_found_in_pod_b_audit": true,
+    "response_malicious_uri_pod_b_record": {
+      "timestamp": "2026-10-27T19:33:40.514797+00:00",
+      "pod_name": "giigl-vllm-b-6fd8776fc5-mpj25",
+      "endpoint": "10.20.0.17:8000",
+      "endpoint_id": "pod-b",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "request_id": "req-8792a69012709957",
+      "giigl_request_id": "req-8792a69012709957",
+      "envoy_request_id": "req-8792a69012709957",
+      "traceparent": "00-92a5919d83bce6bd9fa9917ecd792dd0-8eaac24244ed1927-01",
+      "gateway_model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "status_code": 200
+    },
+    "input_block_request_ids": [
+      "req-93594c7a5a5b4083",
+      "req-a9c084675264f98c",
+      "req-a0e64c712be13836"
+    ],
+    "input_blocks_found_in_any_pod_audit": false
+  },
+  "observability": {
+    "prometheus_active_targets": [
+      {
+        "job": "llm-d-epp",
+        "instance": "giigl-qwen-pool-epp.gke-intelligent-inference-gateway-lab.svc.cluster.local:9090",
+        "health": "up",
+        "lastScrape": "2026-10-27T19:34:54.585217983Z",
+        "lastError": ""
+      },
+      {
+        "job": "observer-api",
+        "instance": "giigl-observer-api.gke-intelligent-inference-gateway-lab.svc.cluster.local:8080",
+        "health": "up",
+        "lastScrape": "2026-10-27T19:34:59.014610747Z",
+        "lastError": ""
+      },
+      {
+        "job": "vllm-pod-a",
+        "instance": "giigl-vllm-a.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+        "health": "up",
+        "lastScrape": "2026-10-27T19:34:57.512202013Z",
+        "lastError": ""
+      },
+      {
+        "job": "vllm-pod-b",
+        "instance": "giigl-vllm-b.gke-intelligent-inference-gateway-lab.svc.cluster.local:8000",
+        "health": "up",
+        "lastScrape": "2026-10-27T19:34:58.648233717Z",
+        "lastError": ""
+      }
+    ],
+    "jaeger_services": [
+      "giigl-observer-api",
+      "giigl-epp"
+    ],
+    "jaeger_trace_count": 10,
+    "jaeger_sample_trace_ids": [
+      "27626aa56b2da1020ade88897ea3d6bd",
+      "70b8b962d0f438abfdf3a42dd47ba506",
+      "b3def2b3811e8ee2258e80377649c014"
+    ]
+  },
+  "playwright_e2e_log": "Running 1 test using 1 worker\n\n  \u2713  1 [chromium] \u203a e2e/lab.spec.ts:16:3 \u203a GKE Intelligent Inference Gateway Lab E2E \u203a completes full task -> LoRA routing -> Model Armor -> benchmark workflow (17.3s)\n\n  1 passed (18.4s)",
+  "screenshots": {
+    "01-playground-xsum-lora.png": {
+      "size_bytes": 395187,
+      "valid_png": true,
+      "width": 1280,
+      "height": 1918
+    },
+    "02-live-routing-explorer.png": {
+      "size_bytes": 223654,
+      "valid_png": true,
+      "width": 1280,
+      "height": 1110
+    },
+    "03-adapter-explorer.png": {
+      "size_bytes": 150235,
+      "valid_png": true,
+      "width": 1280,
+      "height": 720
+    },
+    "04-security-inspector.png": {
+      "size_bytes": 194136,
+      "valid_png": true,
+      "width": 1280,
+      "height": 896
+    },
+    "05-experiments-benchmarks.png": {
+      "size_bytes": 695229,
+      "valid_png": true,
+      "width": 1280,
+      "height": 3323
+    }
+  }
+}

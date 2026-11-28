@@ -1,0 +1,28 @@
+## Reference Helm values for llm-d Endpoint Picker (v1.0.0) with GKE InferencePool
+inferencePool:
+  name: giigl-qwen-pool
+  namespace: gke-intelligent-inference-gateway-lab
+  targetPorts:
+    - number: 8000
+  appProtocol: http
+  selector:
+    matchLabels:
+      giigl.io/inference-pool: giigl-qwen-pool
+
+epp:
+  name: giigl-qwen-pool-epp
+  replicas: 1
+  image:
+    registry: ghcr.io/llm-d
+    repository: llm-d-router-endpoint-picker
+    tag: v1.0.0
+    digest: sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c
+  flags:
+    v: 4
+    metricsEndpointAuth: false
+    refreshMetricsInterval: 500ms
+    metricsStalenessThreshold: 15s
+    emitEndpointScores: true
+    enableGrpcStreamMetrics: true
+    tracing: true
+  activeProfileConfig: lora-affinity-plugins.yaml

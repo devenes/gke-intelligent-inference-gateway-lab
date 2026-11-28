@@ -1,0 +1,126 @@
+{
+  "pod": "giigl-body-based-router-575674dc4d-w7p2l",
+  "ip": "10.20.0.19",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "bbr",
+      "image": "sha256:089b008cb6a5f0c37570e58c2c99489601a89d0ecd531e57da0693ca0382763d",
+      "imageID": "registry.k8s.io/gateway-api-inference-extension/bbr@sha256:7b7fc8739fab501f0fc9f73bc6d5be8a27f135f570e1555fae6914494298a24d",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "giigl-observer-api-84845dd9f6-bmcmr",
+  "ip": "10.20.0.20",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "observer-api",
+      "image": "us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api:v0.1.0",
+      "imageID": "us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/observer-api@sha256:04e829af142d1a9377d161f2d2b9549f48d9af9e1b8630ce88355769578816ae",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "giigl-qwen-pool-epp-5cf48bb7c7-8tjqp",
+  "ip": "10.20.0.18",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "epp",
+      "image": "sha256:5e4353ff49007f3a7e862b89515b53f2b3a857e2a1edcddba4f5b22c9d69522b",
+      "imageID": "ghcr.io/llm-d/llm-d-router-endpoint-picker@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "giigl-vllm-a-6bcf4b4d89-vz88c",
+  "ip": "10.20.0.16",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "vllm",
+      "image": "sha256:6aa6cc8e006aae4f26206d526507c6fbf177085aceac8196c6356205af277ad3",
+      "imageID": "docker.io/vllm/vllm-openai-cpu@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "giigl-vllm-b-6fd8776fc5-mpj25",
+  "ip": "10.20.0.17",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "vllm",
+      "image": "sha256:6aa6cc8e006aae4f26206d526507c6fbf177085aceac8196c6356205af277ad3",
+      "imageID": "docker.io/vllm/vllm-openai-cpu@sha256:8024248339dc6878daa5349344ed29d49c8a6732f6bdf7400fda32ce33e4b30b",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "giigl-web-7c6b49d778-wst59",
+  "ip": "10.20.0.21",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "web",
+      "image": "us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web:v0.1.0",
+      "imageID": "us-west1-docker.pkg.dev/your-gcp-project-id/giigl-repo/web@sha256:d80be1d8044db1984ef2c745e93868a29935e066253b0763d80b9c4c17317f46",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "jaeger-67689dcb59-twqqh",
+  "ip": "10.20.0.15",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "jaeger",
+      "image": "docker.io/jaegertracing/all-in-one:1.62.0",
+      "imageID": "docker.io/jaegertracing/all-in-one@sha256:836e9b69c88afbedf7683ea7162e179de63b1f981662e83f5ebb68badadc710f",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "otel-collector-7bd9b46464-wbl2p",
+  "ip": "10.20.0.14",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "otel-collector",
+      "image": "docker.io/otel/opentelemetry-collector-contrib:0.114.0",
+      "imageID": "docker.io/otel/opentelemetry-collector-contrib@sha256:37fa87091cfaaec7234a27e4e395a40c31c2bfaea97a349a4afef6d9e9681197",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}
+{
+  "pod": "prometheus-5f569886b4-wt7xd",
+  "ip": "10.20.0.13",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "prometheus",
+      "image": "docker.io/prom/prometheus:v2.54.1",
+      "imageID": "docker.io/prom/prometheus@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94",
+      "ready": true,
+      "restartCount": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: giigl-qwen-adapters
+  namespace: gke-intelligent-inference-gateway-lab
+  labels:
+    app.kubernetes.io/part-of: gke-intelligent-inference-gateway-lab
+    inference.networking.k8s.io/bbr-managed: "true"
+data:
+  baseModel: Qwen/Qwen2.5-0.5B-Instruct
+  adapters: |
+    - xsum-lora
+    - receipt-extractor

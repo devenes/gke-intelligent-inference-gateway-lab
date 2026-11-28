@@ -1,0 +1,36 @@
+[
+  {
+    "createTime": "2026-10-27T19:06:48.169902227Z",
+    "description": "Count of Model Armor policy blocks observed by the Go Observer API in gke-intelligent-inference-gateway-lab",
+    "filter": "resource.type=\"k8s_container\" AND resource.labels.namespace_name=\"gke-intelligent-inference-gateway-lab\" AND resource.labels.container_name=\"observer-api\" AND jsonPayload.armor_outcome=\"blocked\"",
+    "metricDescriptor": {
+      "description": "Count of Model Armor policy blocks observed by the Go Observer API in gke-intelligent-inference-gateway-lab",
+      "displayName": "GIIGL Model Armor Blocked Requests",
+      "metricKind": "DELTA",
+      "name": "projects/your-gcp-project-id/metricDescriptors/logging.googleapis.com/user/giigl_model_armor_blocks_total",
+      "type": "logging.googleapis.com/user/giigl_model_armor_blocks_total",
+      "unit": "1",
+      "valueType": "INT64"
+    },
+    "name": "giigl_model_armor_blocks_total",
+    "resourceName": "projects/your-gcp-project-id/metrics/giigl_model_armor_blocks_total",
+    "updateTime": "2026-10-27T19:06:48.169902227Z"
+  },
+  {
+    "createTime": "2026-10-27T19:06:49.985653482Z",
+    "description": "Count of structured inference request events emitted by Go Observer API in gke-intelligent-inference-gateway-lab",
+    "filter": "resource.type=\"k8s_container\" AND resource.labels.namespace_name=\"gke-intelligent-inference-gateway-lab\" AND resource.labels.container_name=\"observer-api\" AND jsonPayload.msg=\"inference_completed\"",
+    "metricDescriptor": {
+      "description": "Count of structured inference request events emitted by Go Observer API in gke-intelligent-inference-gateway-lab",
+      "displayName": "GIIGL Observer Inference Requests",
+      "metricKind": "DELTA",
+      "name": "projects/your-gcp-project-id/metricDescriptors/logging.googleapis.com/user/giigl_observer_inference_requests_total",
+      "type": "logging.googleapis.com/user/giigl_observer_inference_requests_total",
+      "unit": "1",
+      "valueType": "INT64"
+    },
+    "name": "giigl_observer_inference_requests_total",
+    "resourceName": "projects/your-gcp-project-id/metrics/giigl_observer_inference_requests_total",
+    "updateTime": "2026-10-27T19:06:49.985653482Z"
+  }
+]

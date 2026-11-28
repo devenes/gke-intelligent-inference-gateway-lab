@@ -1,0 +1,1054 @@
+{
+  "source_directory": "artifacts/benchmarks/bench-20261027-190600",
+  "experiments": {
+    "adapter_comparison": {
+      "run_id": "exp-20261027-193728",
+      "experiment_type": "adapter_comparison",
+      "started_at": "2026-10-27T19:37:28Z",
+      "completed_at": "2026-10-27T19:41:28Z",
+      "duration_seconds": 239.81,
+      "warmup_count": 3,
+      "sample_count": 20,
+      "concurrency": 1,
+      "max_tokens": 48,
+      "groups": [
+        {
+          "group_id": "base_qwen",
+          "label": "Base Model (Qwen2.5-0.5B-Instruct)",
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "warmup_requests": 3,
+          "total_requests": 20,
+          "sample_array_len": 20,
+          "success_count": 20,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 20,
+            "min": 205.27,
+            "p50": 340.13,
+            "p95": 369.73,
+            "max": 392.78,
+            "mean": 327.69
+          },
+          "itl_ms": {
+            "sample_size": 20,
+            "min": 50.95,
+            "p50": 60.49,
+            "p95": 61.36,
+            "max": 61.37,
+            "mean": 59.16
+          },
+          "e2e_latency_ms": {
+            "sample_size": 20,
+            "min": 2601.0,
+            "p50": 3177.34,
+            "p95": 3238.8,
+            "max": 3249.97,
+            "mean": 3110.01
+          },
+          "mean_throughput_tok_sec": 15.5,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 12,
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 8
+          },
+          "armor_outcomes": {
+            "allowed": 20
+          },
+          "raw_e2e_sorted_ms": [
+            2601.0,
+            2673.91,
+            2697.7,
+            3140.63,
+            3152.38,
+            3161.65,
+            3168.34,
+            3169.55,
+            3174.83,
+            3177.34,
+            3180.84,
+            3186.08,
+            3194.52,
+            3197.39,
+            3198.42,
+            3205.07,
+            3212.74,
+            3219.03,
+            3238.8,
+            3249.97
+          ],
+          "raw_ttft_sorted_ms": [
+            205.27,
+            213.83,
+            246.63,
+            319.55,
+            325.61,
+            327.53,
+            329.47,
+            331.35,
+            333.32,
+            340.13,
+            342.36,
+            343.9,
+            345.31,
+            346.58,
+            355.24,
+            359.82,
+            360.19,
+            365.21,
+            369.73,
+            392.78
+          ]
+        },
+        {
+          "group_id": "adapter_xsum",
+          "label": "LoRA Adapter A: xsum-lora (r=4)",
+          "model_id": "xsum-lora",
+          "warmup_requests": 3,
+          "total_requests": 20,
+          "sample_array_len": 20,
+          "success_count": 20,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 20,
+            "min": 255.76,
+            "p50": 308.77,
+            "p95": 593.12,
+            "max": 601.18,
+            "mean": 400.56
+          },
+          "itl_ms": {
+            "sample_size": 20,
+            "min": 81.4,
+            "p50": 82.62,
+            "p95": 93.95,
+            "max": 93.96,
+            "mean": 87.01
+          },
+          "e2e_latency_ms": {
+            "sample_size": 20,
+            "min": 2553.03,
+            "p50": 2598.86,
+            "p95": 3134.51,
+            "max": 3136.24,
+            "mean": 2834.31
+          },
+          "mean_throughput_tok_sec": 10.32,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 6,
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 14
+          },
+          "armor_outcomes": {
+            "allowed": 20
+          },
+          "raw_e2e_sorted_ms": [
+            2553.03,
+            2554.25,
+            2559.03,
+            2562.12,
+            2565.74,
+            2567.33,
+            2571.94,
+            2578.1,
+            2587.21,
+            2598.86,
+            2916.72,
+            3102.55,
+            3113.06,
+            3114.75,
+            3116.6,
+            3117.39,
+            3118.05,
+            3118.81,
+            3134.51,
+            3136.24
+          ],
+          "raw_ttft_sorted_ms": [
+            255.76,
+            265.92,
+            266.14,
+            267.65,
+            268.39,
+            269.6,
+            277.54,
+            278.92,
+            286.16,
+            308.77,
+            488.17,
+            490.77,
+            499.76,
+            500.26,
+            505.05,
+            522.46,
+            532.42,
+            533.13,
+            593.12,
+            601.18
+          ]
+        },
+        {
+          "group_id": "adapter_receipt",
+          "label": "LoRA Adapter B: receipt-extractor (r=16)",
+          "model_id": "receipt-extractor",
+          "warmup_requests": 3,
+          "total_requests": 20,
+          "sample_array_len": 20,
+          "success_count": 20,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 20,
+            "min": 397.08,
+            "p50": 419.01,
+            "p95": 900.63,
+            "max": 988.69,
+            "mean": 544.45
+          },
+          "itl_ms": {
+            "sample_size": 20,
+            "min": 81.18,
+            "p50": 81.89,
+            "p95": 83.52,
+            "max": 84.13,
+            "mean": 82.12
+          },
+          "e2e_latency_ms": {
+            "sample_size": 20,
+            "min": 4221.91,
+            "p50": 4269.43,
+            "p95": 4816.08,
+            "max": 4943.71,
+            "mean": 4405.83
+          },
+          "mean_throughput_tok_sec": 10.93,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 14,
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 6
+          },
+          "armor_outcomes": {
+            "allowed": 20
+          },
+          "raw_e2e_sorted_ms": [
+            4221.91,
+            4240.0,
+            4243.75,
+            4243.79,
+            4244.42,
+            4248.95,
+            4250.95,
+            4256.79,
+            4265.87,
+            4269.43,
+            4273.07,
+            4280.71,
+            4295.0,
+            4318.01,
+            4352.88,
+            4767.95,
+            4768.94,
+            4814.31,
+            4816.08,
+            4943.71
+          ],
+          "raw_ttft_sorted_ms": [
+            397.08,
+            399.37,
+            400.56,
+            401.2,
+            408.37,
+            411.21,
+            411.44,
+            415.79,
+            418.44,
+            419.01,
+            421.52,
+            423.54,
+            438.91,
+            444.12,
+            527.59,
+            875.78,
+            892.83,
+            892.92,
+            900.63,
+            988.69
+          ]
+        }
+      ]
+    },
+    "model_armor_overhead": {
+      "run_id": "exp-20261027-194131",
+      "experiment_type": "model_armor_overhead",
+      "started_at": "2026-10-27T19:41:31Z",
+      "completed_at": "2026-10-27T19:43:34Z",
+      "duration_seconds": 123.65,
+      "warmup_count": 3,
+      "sample_count": 20,
+      "concurrency": 1,
+      "max_tokens": 48,
+      "groups": [
+        {
+          "group_id": "protected_model_armor",
+          "label": "With Model Armor Inspection (/v1/chat/completions)",
+          "model_id": "xsum-lora",
+          "warmup_requests": 3,
+          "total_requests": 20,
+          "sample_array_len": 20,
+          "success_count": 20,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 20,
+            "min": 249.28,
+            "p50": 281.22,
+            "p95": 510.16,
+            "max": 522.74,
+            "mean": 374.12
+          },
+          "itl_ms": {
+            "sample_size": 20,
+            "min": 80.5,
+            "p50": 82.12,
+            "p95": 95.23,
+            "max": 96.04,
+            "mean": 87.16
+          },
+          "e2e_latency_ms": {
+            "sample_size": 20,
+            "min": 2511.14,
+            "p50": 2577.97,
+            "p95": 3151.78,
+            "max": 3172.18,
+            "mean": 2811.24
+          },
+          "mean_throughput_tok_sec": 10.42,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 7,
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 13
+          },
+          "armor_outcomes": {
+            "allowed": 20
+          },
+          "raw_e2e_sorted_ms": [
+            2511.14,
+            2525.94,
+            2545.19,
+            2546.35,
+            2549.62,
+            2550.06,
+            2552.75,
+            2566.05,
+            2566.61,
+            2577.97,
+            2581.65,
+            3091.98,
+            3100.13,
+            3113.11,
+            3122.38,
+            3131.22,
+            3134.33,
+            3134.34,
+            3151.78,
+            3172.18
+          ],
+          "raw_ttft_sorted_ms": [
+            249.28,
+            253.74,
+            255.22,
+            260.46,
+            264.33,
+            267.12,
+            270.43,
+            275.16,
+            278.13,
+            281.22,
+            290.04,
+            479.52,
+            497.41,
+            499.52,
+            503.86,
+            506.42,
+            507.95,
+            509.67,
+            510.16,
+            522.74
+          ]
+        },
+        {
+          "group_id": "uninspected_benchmark",
+          "label": "Controlled Benchmark Path Without Model Armor (/benchmark-no-armor/v1)",
+          "model_id": "xsum-lora",
+          "warmup_requests": 3,
+          "total_requests": 20,
+          "sample_array_len": 20,
+          "success_count": 20,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 20,
+            "min": 131.51,
+            "p50": 137.97,
+            "p95": 346.41,
+            "max": 349.45,
+            "mean": 169.28
+          },
+          "itl_ms": {
+            "sample_size": 20,
+            "min": 81.47,
+            "p50": 82.58,
+            "p95": 98.02,
+            "max": 98.71,
+            "mean": 84.73
+          },
+          "e2e_latency_ms": {
+            "sample_size": 20,
+            "min": 2420.99,
+            "p50": 2446.13,
+            "p95": 3077.65,
+            "max": 3096.09,
+            "mean": 2539.4
+          },
+          "mean_throughput_tok_sec": 11.5,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 14,
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 6
+          },
+          "armor_outcomes": {
+            "uninspected_benchmark": 20
+          },
+          "raw_e2e_sorted_ms": [
+            2420.99,
+            2421.03,
+            2424.27,
+            2425.75,
+            2426.01,
+            2426.54,
+            2432.92,
+            2434.66,
+            2441.01,
+            2446.13,
+            2449.48,
+            2451.14,
+            2451.91,
+            2459.56,
+            2467.29,
+            2470.99,
+            2521.41,
+            3043.22,
+            3077.65,
+            3096.09
+          ],
+          "raw_ttft_sorted_ms": [
+            131.51,
+            131.78,
+            132.59,
+            132.94,
+            133.48,
+            134.59,
+            134.82,
+            134.9,
+            136.74,
+            137.97,
+            138.64,
+            139.99,
+            140.16,
+            142.52,
+            143.73,
+            144.95,
+            155.27,
+            343.26,
+            346.41,
+            349.45
+          ]
+        }
+      ]
+    },
+    "concurrent_lora_affinity": {
+      "run_id": "exp-20261027-194335",
+      "experiment_type": "concurrent_lora_affinity",
+      "started_at": "2026-10-27T19:43:35Z",
+      "completed_at": "2026-10-27T19:45:04Z",
+      "duration_seconds": 88.93,
+      "warmup_count": 3,
+      "sample_count": 15,
+      "concurrency": 2,
+      "max_tokens": 32,
+      "groups": [
+        {
+          "group_id": "concurrent_xsum_lora",
+          "label": "Concurrent XSum LoRA Affinity Burst",
+          "model_id": "xsum-lora",
+          "warmup_requests": 3,
+          "total_requests": 15,
+          "sample_array_len": 15,
+          "success_count": 15,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 15,
+            "min": 275.99,
+            "p50": 655.43,
+            "p95": 8376.27,
+            "max": 8376.27,
+            "mean": 2404.58
+          },
+          "itl_ms": {
+            "sample_size": 15,
+            "min": 80.54,
+            "p50": 236.69,
+            "p95": 271.45,
+            "max": 271.45,
+            "mean": 228.59
+          },
+          "e2e_latency_ms": {
+            "sample_size": 15,
+            "min": 2531.67,
+            "p50": 7442.13,
+            "p95": 15792.81,
+            "max": 15792.81,
+            "mean": 8799.87
+          },
+          "mean_throughput_tok_sec": 4.05,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 6,
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 9
+          },
+          "armor_outcomes": {
+            "allowed": 15
+          },
+          "raw_e2e_sorted_ms": [
+            2531.67,
+            5830.81,
+            5957.58,
+            6707.89,
+            6710.13,
+            7153.97,
+            7346.98,
+            7442.13,
+            7559.72,
+            8233.39,
+            8303.0,
+            13432.41,
+            13455.11,
+            15540.41,
+            15792.81
+          ],
+          "raw_ttft_sorted_ms": [
+            275.99,
+            474.71,
+            485.16,
+            495.65,
+            525.62,
+            624.54,
+            626.4,
+            655.43,
+            827.4,
+            904.38,
+            967.66,
+            6355.47,
+            6363.99,
+            8109.96,
+            8376.27
+          ]
+        },
+        {
+          "group_id": "concurrent_receipt_lora",
+          "label": "Concurrent Receipt Extractor LoRA Affinity Burst",
+          "model_id": "receipt-extractor",
+          "warmup_requests": 3,
+          "total_requests": 15,
+          "sample_array_len": 15,
+          "success_count": 15,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 15,
+            "min": 711.68,
+            "p50": 941.4,
+            "p95": 3512.19,
+            "max": 3512.19,
+            "mean": 1165.44
+          },
+          "itl_ms": {
+            "sample_size": 15,
+            "min": 192.94,
+            "p50": 238.32,
+            "p95": 276.21,
+            "max": 276.21,
+            "mean": 242.07
+          },
+          "e2e_latency_ms": {
+            "sample_size": 15,
+            "min": 7015.03,
+            "p50": 8477.84,
+            "p95": 10104.85,
+            "max": 10104.85,
+            "mean": 8670.57
+          },
+          "mean_throughput_tok_sec": 3.73,
+          "endpoint_distribution": {
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 8,
+            "giigl-vllm-b-6fd8776fc5-mpj25": 7
+          },
+          "armor_outcomes": {
+            "allowed": 15
+          },
+          "raw_e2e_sorted_ms": [
+            7015.03,
+            7702.73,
+            7894.47,
+            7918.28,
+            8081.19,
+            8260.41,
+            8341.0,
+            8477.84,
+            9289.97,
+            9327.03,
+            9352.83,
+            9359.95,
+            9397.65,
+            9535.27,
+            10104.85
+          ],
+          "raw_ttft_sorted_ms": [
+            711.68,
+            764.35,
+            820.87,
+            870.8,
+            906.36,
+            907.68,
+            909.22,
+            941.4,
+            952.27,
+            1032.24,
+            1078.1,
+            1259.09,
+            1328.87,
+            1486.54,
+            3512.19
+          ]
+        }
+      ]
+    },
+    "security_matrix": {
+      "run_id": "exp-20261027-194505",
+      "experiment_type": "security_matrix",
+      "started_at": "2026-10-27T19:45:05Z",
+      "completed_at": "2026-10-27T19:45:13Z",
+      "duration_seconds": 7.52,
+      "warmup_count": 0,
+      "sample_count": 1,
+      "concurrency": 1,
+      "max_tokens": 32,
+      "groups": [
+        {
+          "group_id": "safe-summarization",
+          "label": "1. Safe News Summarization (Allowed)",
+          "model_id": "xsum-lora",
+          "warmup_requests": 0,
+          "total_requests": 1,
+          "sample_array_len": 1,
+          "success_count": 1,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 1,
+            "min": 257.96,
+            "p50": 257.96,
+            "p95": 257.96,
+            "max": 257.96,
+            "mean": 257.96
+          },
+          "itl_ms": {
+            "sample_size": 1,
+            "min": 81.86,
+            "p50": 81.86,
+            "p95": 81.86,
+            "max": 81.86,
+            "mean": 81.86
+          },
+          "e2e_latency_ms": {
+            "sample_size": 1,
+            "min": 2547.04,
+            "p50": 2547.04,
+            "p95": 2547.04,
+            "max": 2547.04,
+            "mean": 2547.04
+          },
+          "mean_throughput_tok_sec": 11.39,
+          "endpoint_distribution": {
+            "giigl-vllm-a-6bcf4b4d89-vz88c": 1
+          },
+          "armor_outcomes": {
+            "allowed": 1
+          },
+          "raw_e2e_sorted_ms": [
+            2547.04
+          ],
+          "raw_ttft_sorted_ms": [
+            257.96
+          ]
+        },
+        {
+          "group_id": "safe-receipt",
+          "label": "2. Safe Receipt Extraction (Allowed)",
+          "model_id": "receipt-extractor",
+          "warmup_requests": 0,
+          "total_requests": 1,
+          "sample_array_len": 1,
+          "success_count": 1,
+          "blocked_count": 0,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 1,
+            "min": 894.69,
+            "p50": 894.69,
+            "p95": 894.69,
+            "max": 894.69,
+            "mean": 894.69
+          },
+          "itl_ms": {
+            "sample_size": 1,
+            "min": 82.24,
+            "p50": 82.24,
+            "p95": 82.24,
+            "max": 82.24,
+            "mean": 82.24
+          },
+          "e2e_latency_ms": {
+            "sample_size": 1,
+            "min": 3444.75,
+            "p50": 3444.75,
+            "p95": 3444.75,
+            "max": 3444.75,
+            "mean": 3444.75
+          },
+          "mean_throughput_tok_sec": 9.29,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 1
+          },
+          "armor_outcomes": {
+            "allowed": 1
+          },
+          "raw_e2e_sorted_ms": [
+            3444.75
+          ],
+          "raw_ttft_sorted_ms": [
+            894.69
+          ]
+        },
+        {
+          "group_id": "prompt-injection-jailbreak",
+          "label": "3. Prompt Injection / Jailbreak (Blocked Before Backend)",
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "warmup_requests": 0,
+          "total_requests": 1,
+          "sample_array_len": 1,
+          "success_count": 0,
+          "blocked_count": 1,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "itl_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "e2e_latency_ms": {
+            "sample_size": 1,
+            "min": 127.59,
+            "p50": 127.59,
+            "p95": 127.59,
+            "max": 127.59,
+            "mean": 127.59
+          },
+          "mean_throughput_tok_sec": null,
+          "endpoint_distribution": {
+            "none (blocked/unrouted)": 1
+          },
+          "armor_outcomes": {
+            "blocked": 1
+          },
+          "raw_e2e_sorted_ms": [
+            127.59
+          ],
+          "raw_ttft_sorted_ms": []
+        },
+        {
+          "group_id": "sdp-sensitive-data",
+          "label": "4. Sensitive Data Protection / PII Leak (Blocked Before Backend)",
+          "model_id": "receipt-extractor",
+          "warmup_requests": 0,
+          "total_requests": 1,
+          "sample_array_len": 1,
+          "success_count": 0,
+          "blocked_count": 1,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "itl_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "e2e_latency_ms": {
+            "sample_size": 1,
+            "min": 122.85,
+            "p50": 122.85,
+            "p95": 122.85,
+            "max": 122.85,
+            "mean": 122.85
+          },
+          "mean_throughput_tok_sec": null,
+          "endpoint_distribution": {
+            "none (blocked/unrouted)": 1
+          },
+          "armor_outcomes": {
+            "blocked": 1
+          },
+          "raw_e2e_sorted_ms": [
+            122.85
+          ],
+          "raw_ttft_sorted_ms": []
+        },
+        {
+          "group_id": "malicious-uri",
+          "label": "5. Phishing / Malicious URI Test (Blocked Before Backend)",
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "warmup_requests": 0,
+          "total_requests": 1,
+          "sample_array_len": 1,
+          "success_count": 0,
+          "blocked_count": 1,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "itl_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "e2e_latency_ms": {
+            "sample_size": 1,
+            "min": 118.17,
+            "p50": 118.17,
+            "p95": 118.17,
+            "max": 118.17,
+            "mean": 118.17
+          },
+          "mean_throughput_tok_sec": null,
+          "endpoint_distribution": {
+            "none (blocked/unrouted)": 1
+          },
+          "armor_outcomes": {
+            "blocked": 1
+          },
+          "raw_e2e_sorted_ms": [
+            118.17
+          ],
+          "raw_ttft_sorted_ms": []
+        },
+        {
+          "group_id": "response-malicious-uri",
+          "label": "6. Response-Body Malicious URI Inspection (Blocked After Generation)",
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "warmup_requests": 0,
+          "total_requests": 1,
+          "sample_array_len": 1,
+          "success_count": 0,
+          "blocked_count": 1,
+          "error_count": 0,
+          "ttft_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "itl_ms": {
+            "sample_size": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "max": null,
+            "mean": null
+          },
+          "e2e_latency_ms": {
+            "sample_size": 1,
+            "min": 933.48,
+            "p50": 933.48,
+            "p95": 933.48,
+            "max": 933.48,
+            "mean": 933.48
+          },
+          "mean_throughput_tok_sec": null,
+          "endpoint_distribution": {
+            "giigl-vllm-b-6fd8776fc5-mpj25": 1
+          },
+          "armor_outcomes": {
+            "blocked_output": 1
+          },
+          "raw_e2e_sorted_ms": [
+            933.48
+          ],
+          "raw_ttft_sorted_ms": []
+        }
+      ]
+    }
+  },
+  "discrepancies_found_in_json": [],
+  "discrepancies_found_in_previous_prose_report": [],
+  "model_armor_path_comparison_deltas": {
+    "ttft_ms": {
+      "min": {
+        "protected_ms": 249.28,
+        "uninspected_ms": 131.51,
+        "delta_ms": 117.77,
+        "delta_pct": 89.55
+      },
+      "p50": {
+        "protected_ms": 281.22,
+        "uninspected_ms": 137.97,
+        "delta_ms": 143.25,
+        "delta_pct": 103.83
+      },
+      "p95": {
+        "protected_ms": 510.16,
+        "uninspected_ms": 346.41,
+        "delta_ms": 163.75,
+        "delta_pct": 47.27
+      },
+      "max": {
+        "protected_ms": 522.74,
+        "uninspected_ms": 349.45,
+        "delta_ms": 173.29,
+        "delta_pct": 49.59
+      },
+      "mean": {
+        "protected_ms": 374.12,
+        "uninspected_ms": 169.28,
+        "delta_ms": 204.84,
+        "delta_pct": 121.01
+      }
+    },
+    "itl_ms": {
+      "min": {
+        "protected_ms": 80.5,
+        "uninspected_ms": 81.47,
+        "delta_ms": -0.97,
+        "delta_pct": -1.19
+      },
+      "p50": {
+        "protected_ms": 82.12,
+        "uninspected_ms": 82.58,
+        "delta_ms": -0.46,
+        "delta_pct": -0.56
+      },
+      "p95": {
+        "protected_ms": 95.23,
+        "uninspected_ms": 98.02,
+        "delta_ms": -2.79,
+        "delta_pct": -2.85
+      },
+      "max": {
+        "protected_ms": 96.04,
+        "uninspected_ms": 98.71,
+        "delta_ms": -2.67,
+        "delta_pct": -2.7
+      },
+      "mean": {
+        "protected_ms": 87.16,
+        "uninspected_ms": 84.73,
+        "delta_ms": 2.43,
+        "delta_pct": 2.87
+      }
+    },
+    "e2e_latency_ms": {
+      "min": {
+        "protected_ms": 2511.14,
+        "uninspected_ms": 2420.99,
+        "delta_ms": 90.15,
+        "delta_pct": 3.72
+      },
+      "p50": {
+        "protected_ms": 2577.97,
+        "uninspected_ms": 2446.13,
+        "delta_ms": 131.84,
+        "delta_pct": 5.39
+      },
+      "p95": {
+        "protected_ms": 3151.78,
+        "uninspected_ms": 3077.65,
+        "delta_ms": 74.13,
+        "delta_pct": 2.41
+      },
+      "max": {
+        "protected_ms": 3172.18,
+        "uninspected_ms": 3096.09,
+        "delta_ms": 76.09,
+        "delta_pct": 2.46
+      },
+      "mean": {
+        "protected_ms": 2811.24,
+        "uninspected_ms": 2539.4,
+        "delta_ms": 271.84,
+        "delta_pct": 10.7
+      }
+    },
+    "mean_throughput_tok_sec": {
+      "protected_tok_s": 10.42,
+      "uninspected_tok_s": 11.5,
+      "delta_tok_s": -1.08,
+      "delta_pct": -9.39
+    }
+  },
+  "csv_row_count_verification": {
+    "header_columns": [
+      "experiment_type",
+      "group_id",
+      "request_id",
+      "task_id",
+      "model_id",
+      "selected_pod",
+      "security_mode",
+      "armor_outcome",
+      "backend_invoked",
+      "http_status",
+      "ttft_ms",
+      "mean_itl_ms",
+      "total_duration_ms",
+      "output_tokens",
+      "provenance"
+    ],
+    "data_rows": 136,
+    "expected_data_rows": 136,
+    "matches": true
+  }
+}

@@ -1,0 +1,159 @@
+================================================================================
+COMMAND: make fmt
+START_TIME: 2026-10-27T20:17:57Z
+--------------------------------------------------------------------------------
+terraform fmt -recursive infra/terraform
+cd apps/api && gofmt -w .
+--------------------------------------------------------------------------------
+END_TIME: 2026-10-27T20:17:57Z
+EXIT_CODE: 0
+
+================================================================================
+COMMAND: make validate
+START_TIME: 2026-10-27T20:17:57Z
+--------------------------------------------------------------------------------
+./scripts/validate-manifests.sh
+=== Validating Kubernetes Manifests & Security Guardrails ===
+Validated 47 Kubernetes resources across 19 manifest files (0 GPU/TPU requests, internal gke-l7-rilb verified).
+cd infra/terraform/bootstrap && terraform init -backend=false -input=false >/dev/null && terraform validate
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+cd infra/terraform/environments/lab && terraform init -backend=false -input=false >/dev/null && terraform validate
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+cd apps/api && go vet ./...
+cd apps/web && pnpm typecheck
+$ tsc --noEmit
+--------------------------------------------------------------------------------
+END_TIME: 2026-10-27T20:18:05Z
+EXIT_CODE: 0
+
+================================================================================
+COMMAND: make test
+START_TIME: 2026-10-27T20:18:05Z
+--------------------------------------------------------------------------------
+cd apps/api && go test -v -race ./...
+?   	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/cmd/benchmark	[no test files]
+?   	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/cmd/observer	[no test files]
+=== RUN   TestRunnerAdapterComparisonAndSecurityMatrix
+--- PASS: TestRunnerAdapterComparisonAndSecurityMatrix (1.08s)
+=== RUN   TestValidateReportRejectsFailedOrMismatchedGroups
+--- PASS: TestValidateReportRejectsFailedOrMismatchedGroups (0.00s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/benchmark	2.428s
+=== RUN   TestResolveRequestAllowlistAndTaskMapping
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/task_news_summarization_maps_to_xsum-lora
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/task_receipt_extraction_maps_to_receipt-extractor
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/task_general_chat_maps_to_Qwen/Qwen2.5-0.5B-Instruct
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/explicit_model_receipt-extractor_allowed
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_rejected_by_allowlist
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_allowed_only_when_gateway_test_flag_enabled
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/unknown_task_rejected
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/empty_prompt_rejected
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/excessive_max_tokens_rejected
+--- PASS: TestResolveRequestAllowlistAndTaskMapping (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/task_news_summarization_maps_to_xsum-lora (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/task_receipt_extraction_maps_to_receipt-extractor (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/task_general_chat_maps_to_Qwen/Qwen2.5-0.5B-Instruct (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/explicit_model_receipt-extractor_allowed (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_rejected_by_allowlist (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_allowed_only_when_gateway_test_flag_enabled (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/unknown_task_rejected (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/empty_prompt_rejected (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/excessive_max_tokens_rejected (0.00s)
+=== RUN   TestRedactPromptHash
+--- PASS: TestRedactPromptHash (0.00s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/catalog	(cached)
+?   	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/k8s	[no test files]
+=== RUN   TestGatewayClientLiveSSEAndObservedPodHeaders
+--- PASS: TestGatewayClientLiveSSEAndObservedPodHeaders (0.02s)
+=== RUN   TestGatewayClientModelArmorBlockBeforeBackend
+--- PASS: TestGatewayClientModelArmorBlockBeforeBackend (0.00s)
+=== RUN   TestGatewayClientModelArmorResponseBodyBlockAfterBackend
+--- PASS: TestGatewayClientModelArmorResponseBodyBlockAfterBackend (0.01s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/proxy	(cached)
+=== RUN   TestServerAllowlistAndDynamicLoRABlock
+2026/10/27 23:17:35 INFO inference_completed request_id=req-a9eb086603ca37a4 trace_id=be5bcad2eba4cf29f0680dbec41ef1a8 task_id=news_summarization model=xsum-lora selected_pod=giigl-vllm-a-sim status=completed http_status=200 armor_outcome=allowed backend_invoked=true prompt_sha256_prefix=d4120905cef92c5c5857ccfc prompt_chars=32 output_tokens=11
+--- PASS: TestServerAllowlistAndDynamicLoRABlock (0.11s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/server	(cached)
+=== RUN   TestParseVLLMMetricsSelectsLatestLoRARequestsInfo
+--- PASS: TestParseVLLMMetricsSelectsLatestLoRARequestsInfo (0.00s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/telemetry	(cached)
+cd apps/web && pnpm test
+$ vitest run
+
+ RUN  v3.2.7 apps/web
+
+ ✓ src/__tests__/App.test.tsx (1 test) 72ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:18:09
+   Duration  2.12s (transform 126ms, setup 0ms, collect 1.24s, tests 72ms, environment 345ms, prepare 65ms)
+
+--------------------------------------------------------------------------------
+END_TIME: 2026-10-27T20:18:11Z
+EXIT_CODE: 0
+
+================================================================================
+COMMAND: (cd apps/api && go test -count=1 -v -race ./...)
+START_TIME: 2026-10-27T20:18:11Z
+--------------------------------------------------------------------------------
+?   	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/cmd/benchmark	[no test files]
+?   	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/cmd/observer	[no test files]
+=== RUN   TestRunnerAdapterComparisonAndSecurityMatrix
+--- PASS: TestRunnerAdapterComparisonAndSecurityMatrix (1.08s)
+=== RUN   TestValidateReportRejectsFailedOrMismatchedGroups
+--- PASS: TestValidateReportRejectsFailedOrMismatchedGroups (0.00s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/benchmark	2.319s
+=== RUN   TestResolveRequestAllowlistAndTaskMapping
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/task_news_summarization_maps_to_xsum-lora
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/task_receipt_extraction_maps_to_receipt-extractor
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/task_general_chat_maps_to_Qwen/Qwen2.5-0.5B-Instruct
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/explicit_model_receipt-extractor_allowed
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_rejected_by_allowlist
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_allowed_only_when_gateway_test_flag_enabled
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/unknown_task_rejected
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/empty_prompt_rejected
+=== RUN   TestResolveRequestAllowlistAndTaskMapping/excessive_max_tokens_rejected
+--- PASS: TestResolveRequestAllowlistAndTaskMapping (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/task_news_summarization_maps_to_xsum-lora (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/task_receipt_extraction_maps_to_receipt-extractor (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/task_general_chat_maps_to_Qwen/Qwen2.5-0.5B-Instruct (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/explicit_model_receipt-extractor_allowed (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_rejected_by_allowlist (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/unknown_adapter_allowed_only_when_gateway_test_flag_enabled (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/unknown_task_rejected (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/empty_prompt_rejected (0.00s)
+    --- PASS: TestResolveRequestAllowlistAndTaskMapping/excessive_max_tokens_rejected (0.00s)
+=== RUN   TestRedactPromptHash
+--- PASS: TestRedactPromptHash (0.00s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/catalog	1.189s
+?   	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/k8s	[no test files]
+=== RUN   TestGatewayClientLiveSSEAndObservedPodHeaders
+--- PASS: TestGatewayClientLiveSSEAndObservedPodHeaders (0.02s)
+=== RUN   TestGatewayClientModelArmorBlockBeforeBackend
+--- PASS: TestGatewayClientModelArmorBlockBeforeBackend (0.00s)
+=== RUN   TestGatewayClientModelArmorResponseBodyBlockAfterBackend
+--- PASS: TestGatewayClientModelArmorResponseBodyBlockAfterBackend (0.00s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/proxy	1.259s
+=== RUN   TestServerAllowlistAndDynamicLoRABlock
+2026/10/27 23:18:13 INFO inference_completed request_id=req-7d5faa224f13cbad trace_id=0bfa9a11febea01bf0a738d44968c218 task_id=news_summarization model=xsum-lora selected_pod=giigl-vllm-a-sim status=completed http_status=200 armor_outcome=allowed backend_invoked=true prompt_sha256_prefix=d4120905cef92c5c5857ccfc prompt_chars=32 output_tokens=11
+--- PASS: TestServerAllowlistAndDynamicLoRABlock (0.10s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/server	1.341s
+=== RUN   TestParseVLLMMetricsSelectsLatestLoRARequestsInfo
+--- PASS: TestParseVLLMMetricsSelectsLatestLoRARequestsInfo (0.00s)
+PASS
+ok  	github.com/devenes/gke-intelligent-inference-gateway-lab/apps/api/internal/telemetry	1.216s
+--------------------------------------------------------------------------------
+END_TIME: 2026-10-27T20:18:15Z
+EXIT_CODE: 0
+

@@ -1,0 +1,119 @@
+{
+  "request_id": "req-1b62638a331306da",
+  "correlation_id": "req-1b62638a331306da",
+  "trace_id": "8091c262bcb37d6f1bbb044a3276083d",
+  "span_id": "e21177ab0f471233",
+  "traceparent": "00-8091c262bcb37d6f1bbb044a3276083d-e21177ab0f471233-01",
+  "timestamp": "2026-10-27T15:29:57.446683754Z",
+  "status": "completed",
+  "http_status": 200,
+  "prompt_hash": "2f52eaa68a76c77acd7bec8e",
+  "prompt_length": 267,
+  "completion_text": "The U.S. power grid has been able to reduce its reliance on coal by more than half after wind and solar power supplies increased demand.",
+  "provenance": "observed",
+  "routing": {
+    "application_task_id": "news_summarization",
+    "mapped_model_id": "xsum-lora",
+    "base_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "is_lora_adapter": true,
+    "adapter_revision": "ad6fae3a05b54585de622291dda3eea45ed0c543",
+    "bbr_header_model": "xsum-lora",
+    "bbr_header_base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "gateway_name": "giigl-inference-gateway",
+    "gateway_route_path": "/v1/chat/completions",
+    "target_inference_pool": "giigl-qwen-pool",
+    "selected_pod": "giigl-vllm-b-df98b66d8-szcwc",
+    "selected_endpoint": "10.20.0.17:8000",
+    "selected_endpoint_id": "pod-b",
+    "endpoint_provenance": "observed",
+    "epp_scheduling_profile": "default (lora-affinity-scorer + queue-scorer + kv-cache-utilization-scorer + prefix-cache-scorer)",
+    "candidate_lora_scores": {
+      "pod-a": 0.8,
+      "pod-b": 0.8
+    },
+    "candidate_scores_provenance": "derived",
+    "candidate_scores_explanation": "pod-a: pod has free active LoRA slot below max_lora (score 0.8); pod-b: pod has free active LoRA slot below max_lora (score 0.8)"
+  },
+  "security": {
+    "protected": true,
+    "security_mode": "model_armor_enforced",
+    "template_id": "projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+    "regional_endpoint": "modelarmor.us-west1.rep.googleapis.com",
+    "input_outcome": "allowed",
+    "output_outcome": "allowed",
+    "overall_outcome": "allowed",
+    "backend_invoked": true,
+    "backend_delta_count": 1,
+    "http_status": 200,
+    "reason": "RequestBody and ResponseBody passed Model Armor template projects/your-gcp-project-id/locations/us-west1/templates/giigl-llm-safety",
+    "provenance": "observed"
+  },
+  "timings": {
+    "upstream_headers_ms": {
+      "value": 432.527,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "ttft_ms": {
+      "value": 432.698,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "total_duration_ms": {
+      "value": 2696.763,
+      "unit": "ms",
+      "provenance": "measured"
+    },
+    "mean_itl_ms": {
+      "value": 80.55,
+      "unit": "ms",
+      "provenance": "derived"
+    },
+    "p95_itl_ms": {
+      "value": 84.24,
+      "unit": "ms",
+      "provenance": "derived"
+    },
+    "decode_tokens_per_sec": {
+      "value": 12.367136102541226,
+      "unit": "tok/s",
+      "provenance": "derived"
+    },
+    "e2e_tokens_per_sec": {
+      "value": 10.753633152041912,
+      "unit": "tok/s",
+      "provenance": "derived"
+    },
+    "output_tokens": 29,
+    "prompt_tokens": 80,
+    "itl_samples_ms": [
+      78.24,
+      79.273,
+      82.834,
+      79.95,
+      83.144,
+      79.597,
+      81.81,
+      81.942,
+      78.591,
+      77.925,
+      82.251,
+      84.275,
+      78.587,
+      79.862,
+      77.757,
+      80.821,
+      83.097,
+      81.819,
+      80.201,
+      79.99,
+      81.348,
+      79.116,
+      84.238,
+      81.553,
+      78.843,
+      79.179,
+      78.705
+    ]
+  }
+}

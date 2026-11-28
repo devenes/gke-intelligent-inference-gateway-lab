@@ -1,0 +1,14 @@
+{
+  "allowlist": [
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "xsum-lora",
+    "receipt-extractor"
+  ],
+  "error": "requested model or LoRA adapter is not in the strict allowlist: \"unknown-lora-adapter\" (approved: Qwen/Qwen2.5-0.5B-Instruct, xsum-lora, receipt-extractor)",
+  "provenance": "observed",
+  "tasks": [
+    "general_chat",
+    "news_summarization",
+    "receipt_extraction"
+  ]
+}
